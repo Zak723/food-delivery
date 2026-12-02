@@ -1,5 +1,5 @@
 """Research-assisted estimates. Never turn these into confirmed declarations."""
-import re, html, json
+import re, json
 
 TAXONOMY = {
  'gluten':'Глютен', 'crustaceans':'Ракообразные', 'eggs':'Яйца',
@@ -135,17 +135,6 @@ def enrich(menu):
 
 def sort_allergens(items):
     return sorted(items,key=lambda x:TAXONOMY[x['allergen_id']].casefold().replace('ё','е'))
-
-def names(items):
-    return ', '.join(TAXONOMY[x['allergen_id']] for x in sort_allergens(items))
-
-def variant_html(v):
-    text=names(v['allergen_estimate']['items'])
-    return '<small class="allergen-text">Аллергены: '+html.escape(text or 'состав нужно уточнить')+'</small>'
-
-def card_html(p):
-    # Variants already show their own line; do not repeat a combined list.
-    return variant_html(p['variants'][0]) if len(p['variants'])==1 else ''
 
 def write_research(out,menu):
     report={'researched_on':'2026-12-01','taxonomy':menu['allergen_taxonomy'],**menu['allergen_research'],'products':[{'id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'variants':[{'id':v['id'],'name':v['name'],**v['allergen_estimate']} for v in p['variants']]} for p in menu['products']]}

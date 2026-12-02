@@ -1,4 +1,4 @@
-import json, re, html, hashlib, zipfile
+import json, re, hashlib, zipfile
 from pathlib import Path
 from collections import Counter
 
@@ -410,9 +410,9 @@ for match in re.finditer(r'--- PAGE (\d+) ---\n(.*?)(?=\n--- PAGE |\Z)',source,r
     pages.append({'page':int(match[1]),'text':match[2].strip()})
 menu={'schema_version':'1.0.0','language':'ru','currency':'EUR','price_unit':'minor','source':{'filename':'menu_3.pdf','sha256':hashlib.sha256((ROOT/'source/menu_3.pdf').read_bytes()).hexdigest(),'page_count':17,'menu_effective_date':None,'transcribed_on':'2026-11-30','original_pages':pages},'merchant':{'name':None,'instagram_handle':'infood0501','phone':None},'categories':[{'id':k,'name':v,'sort_order':i} for i,(k,v) in enumerate(CATNAMES.items(),1)],'products':products,'service':{'delivery_zones':[{'city':c,'fee_minor':f,'source_pages':[1]} for c,f in [('Никосия',400),('Ларнака',400),('Лимассол',500),('Пафос',500)]],'summer_delivery':{'after_local_time':'18:00','date_range':None,'source_pages':[2]},'winter_delivery_note':'Время можно согласовать.','timezone':None,'payment_methods':['cash_on_receipt','card_transfer_on_receipt'],'payment_note':'Наличными или на карту после / во время получения. Онлайн-эквайринг не указан.','order_channels':['instagram','facebook','whatsapp'],'minimum_order_minor':None,'preparation_time_minutes':None,'delivery_duration_minutes':None,'holiday_preorders':True,'custom_dishes_on_request':True,'custom_pancake_fillings_on_request':True,'semifinished_products_note':'В заголовке мясных блюд указано наличие полуфабрикатов; применимость к отдельным блюдам и цены не определены.','source_pages':[1,2,7,9]},'editorial_notes':['Категории перераспределены для навигации приложения; исходная группировка доступна в original_pages.','Нормализованы пробелы, пунктуация и очевидные орфографические ошибки; цены сохранены.','Начинки оформлены как обязательный выбор одного варианта; цена варианта — полная цена, а не доплата.','Для единиц и объёма не применялось наследование от соседних строк или вариантов.','Одинаковая сосиска в тесте со страниц 7 и 17 объединена в одну карточку с двумя категориями.','Две позиции тыквенного кекса сохранены раздельно до подтверждения фасовки.','Пирожки и блины с начинками не получили штучную единицу автоматически: она не указана в источнике.','Наличие, рецептуры, аллергены, фото и актуальность цен требуют подтверждения владельца.']}
 OUT.mkdir(parents=True,exist_ok=True)
-from menu_allergens import enrich, card_html, variant_html, write_research, DISCLAIMER, SOURCES
-from menu_icons import category_html, write_icons
-write_icons(OUT,CATNAMES)
+from menu_allergens import enrich, write_research
+from menu_icons import build_icon_preview
+build_icon_preview(OUT,CATNAMES)
 for category in menu['categories']:category['icon_svg']='icons/'+category['id']+'.svg'
 enrich(menu)
 from menu_descriptions import add_descriptions
@@ -420,23 +420,7 @@ add_descriptions(menu)
 write_research(OUT,menu)
 (OUT/'menu.json').write_text(json.dumps(menu,ensure_ascii=False,indent=2),encoding='utf-8')
 
-def fmtport(p):
-    if not p:return 'Вес / объём / количество не указаны'
-    if p['unit']=='serving':return '1 порция · вес не указан'
-    if p['unit']=='ml' and p['min']==p['max']==1000:return '1 л'
-    if p['unit']=='g' and p['min']==p['max']==1000:return '1 кг'
-    a=str(p['min']) if p['min']==p['max'] else f"{p['min']}–{p['max']}"
-    return a+' '+{'g':'г','ml':'мл','piece':'шт.','serving':'порция'}[p['unit']]
-
-flags={'portion_missing':'Не указан вес / объём / количество','portion_weight_missing':'Указана порция, но нет веса','ambiguous_meat_variant':'Уточнить «свинина/свинина»','unusual_volume_unit':'В источнике указан 1 литр: подтвердить','possible_same_product_different_pack':'Уточнить фасовку двух тыквенных кексов','seasonal_availability_unconfirmed':'Проверить сезонную доступность'}
 stats={'products':len(products),'variants':sum(len(p['variants']) for p in products),'categories':len(CATNAMES),'products_with_portion_missing':sum('portion_missing' in p['review_flags'] for p in products),'products_with_unweighed_serving':sum('portion_weight_missing' in p['review_flags'] for p in products),'products_with_specific_review_flags':sum(any(f not in ['portion_missing','portion_weight_missing'] for f in p['review_flags']) for p in products)}
-
-cards=[]
-for p in products:
-    vs=''.join('<li class="variant-row"><span>'+html.escape(v['name'])+('<small class="portion-missing">' if v['portion'] is None or v['portion']['unit']=='serving' else '<small>')+fmtport(v['portion'])+'</small></span><div class="variant-price"><b>'+f"{v['price_minor']/100:.2f}".replace('.',',')+' €</b><span class="cart-badge" data-variant-id="'+v['id']+'" hidden></span></div>'+variant_html(v)+'</li>' for v in p['variants'])
-    notes=''.join('<span class="flag">'+flags[f]+'</span>' for f in p['review_flags'] if f not in ['portion_missing','portion_weight_missing'])
-    cats=''.join(category_html(c,CATNAMES[c]) for c in p['category_ids'])
-    cards.append(f'<article data-product-id="{p["id"]}" data-cats="{" ".join(p["category_ids"])}"><div class="meta">{cats}</div><h2>{html.escape(p["name"])}</h2><p class="dish-description">'+html.escape(p['description'])+f'</p><ul>{vs}</ul><div class="flags">{notes}</div></article>')
 
 report=f'''КАТАЛОГ ДОСТАВКИ — ПОДГОТОВКА К ИМПОРТУ
 Источник: menu_3.pdf, 17 страниц. Дата подготовки: 30.11.2026.
@@ -450,7 +434,10 @@ report=f'''КАТАЛОГ ДОСТАВКИ — ПОДГОТОВКА К ИМПО�
 
 ФАЙЛЫ
 menu.json — основной импортируемый каталог, UTF-8.
-catalog.html — автономный каталог с поиском, фильтром категории и проблемных карточек.
+catalog.html — каталог с поиском, категориями и фильтром проблемных карточек.
+assets/ — стили CSS и модули JavaScript; menu.json — источник данных интерфейса.
+Для просмотра запустите HTTP-сервер: python -m http.server 8080.
+Откройте http://localhost:8080/catalog.html из папки распакованного архива.
 review.json — список пропусков и неоднозначностей с ID карточек и страницами.
 README.txt — эта инструкция и анализ.
 
@@ -525,36 +512,8 @@ report+='\nОБНОВЛЕНИЕ 01.12.2026: АЛЛЕРГЕНЫ\nДобавлен
 (OUT/'README.txt').write_text(report,encoding='utf-8-sig')
 (OUT/'review.json').write_text(json.dumps({'summary':stats,'global_missing':['ingredients','allergens','availability','images','merchant_name','confirmed_price_date'],'items':[{'product_id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'flags':p['review_flags']} for p in products if p['review_flags']]},ensure_ascii=False,indent=2),encoding='utf-8')
 
-page='''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Меню доставки — каталог для проверки</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#1e302c;font:16px/1.5 system-ui,sans-serif}header{padding:40px max(20px,calc((100vw - 1280px)/2));background:#123e36;color:white}h1{font-size:clamp(26px,4vw,42px);margin:0 0 12px}header p{max-width:850px;color:#daebe4}main{max-width:1320px;margin:auto;padding:24px 20px}.bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}input[type=search],select{font:inherit;padding:12px;border:1px solid #9baea7;border-radius:8px;background:white;max-width:100%}input[type=search]{flex:1;min-width:220px}label{display:flex;align-items:center;gap:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}article{background:white;border:1px solid #dde5e0;border-radius:12px;padding:22px}article[hidden]{display:none}h2{font-size:20px;line-height:1.3;margin:10px 0 16px}.meta,small,code{font-size:12px;color:#50655d}ul{padding:0;list-style:none}li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid #eef1ee}small{display:block}b{white-space:nowrap}.flag{display:block;color:#78450e;background:#fff2db;padding:6px 10px;border-radius:5px;font-size:13px;margin:6px 0}.flags{margin:14px 0}details{background:#e4ece6;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:600}#count{color:#50655d;margin:14px 0}.pill{display:inline-block;border:1px solid #71968b;border-radius:20px;padding:4px 12px}a{color:inherit} @media print{.bar{display:none}header{padding:20px;background:white;color:black}.grid{display:block}article{break-inside:avoid;margin:10px 0}header p{color:black}}
-</style><header><span class="pill">Черновик · источник: 17 страниц PDF</span><h1>Меню для службы доставки</h1><p>__STATS__</p><p>Цены перенесены из исходника. Дата их действия неизвестна. Фасовка, состав, аллергены и наличие требуют подтверждения. Каталог предназначен для подготовки импорта.</p></header><main><details><summary>Условия доставки и вопросы перед публикацией</summary><p>Никосия и Ларнака — 4 €. Лимассол и Пафос — 5 €. Летом после 18:00; зимой время согласуется. Наличные или перевод на карту при / после получения.</p><p>Котлеты: в PDF «свинина/свинина». Бешбармак: 1 литр. Два тыквенных кекса: 2 €/шт. и 11 € без фасовки. Полуфабрикаты и произвольные начинки требуют согласования. Подробности в README.txt и review.json.</p><p>Фото и полные рецептуры отсутствуют. Пустое описание не означает отсутствие ингредиентов или аллергенов.</p></details><div class="bar"><input id="q" type="search" aria-label="Поиск блюда" placeholder="Найти блюдо или начинку"><select id="cat" aria-label="Категория"><option value="">Все категории</option>__OPTIONS__</select><label><input id="issues" type="checkbox">С вопросами к данным</label></div><div id="count" aria-live="polite"></div><div class="grid">__CARDS__</div><p id="empty" hidden>По запросу ничего не найдено.</p></main><script>
-const q=document.querySelector('#q'),c=document.querySelector('#cat'),f=document.querySelector('#issues'),cards=[...document.querySelectorAll('article')];function run(){let n=0;for(const a of cards){const show=a.textContent.toLocaleLowerCase('ru').replaceAll('ё','е').includes(q.value.toLocaleLowerCase('ru').replaceAll('ё','е'))&&(!c.value||a.dataset.cats.split(' ').includes(c.value))&&(!f.checked||a.querySelector('.flag'));a.hidden=!show;if(show)n++}document.querySelector('#count').textContent='Показано карточек: '+n+' / '+cards.length;document.querySelector('#empty').hidden=n>0}for(const el of [q,c,f])el.addEventListener('input',run);run();</script></html>'''
-page=page.replace('__STATS__',f"{stats['products']} блюд · {stats['variants']} вариантов покупки · {stats['categories']} категорий").replace('__OPTIONS__',''.join(f'<option value="{k}">{v}</option>' for k,v in CATNAMES.items())).replace('__CARDS__',''.join(cards))
-page=page.replace('</style>','label,summary{min-height:44px}summary{padding-block:8px}li>span{min-width:0;overflow-wrap:anywhere}input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b0731b;outline-offset:3px}</style>')
-allergen_css='''
-.allergen-panel{border-top:1px solid #d5e0dc;padding-top:14px;margin-top:12px}.allergen-panel h3{font-size:15px;line-height:1.4;margin:0 0 10px;color:#744512}.allergen-label{font-size:13px;margin:12px 0 6px}.allergen-chips{display:flex;flex-wrap:wrap;gap:6px}.allergen-chip{display:inline-block;background:#e8f0eb;border:1px solid #b1c6b8;color:#234b3a;border-radius:20px;padding:4px 9px;font-size:12px;white-space:nowrap}.allergen-help{font-size:12px;color:#50655d;margin:12px 0}.allergen-details{padding:10px;margin:12px 0 0;background:#f4f6f3}.allergen-details summary{font-size:13px}.allergen-details p{font-size:13px}.allergen-details a{overflow-wrap:anywhere}.allergen-details h4{font-size:14px}.variant-allergens{margin-top:5px;color:#744512;line-height:1.45}.allergen-notice{background:#fff2db;border:1px solid #cfb17d;padding:18px;border-radius:10px;margin-bottom:20px}.allergen-notice p{margin:6px 0;font-size:14px}.research-sources{margin-top:28px}.research-sources li{display:block;font-size:14px}.research-sources a{overflow-wrap:anywhere}
-'''
-page=page.replace('</style>',allergen_css+'</style>')
-notice='<aside class="allergen-notice"><strong>Аллергены: предварительная оценка по меню и типичным рецептам</strong><p>'+DISCLAIMER+'</p><p>В попапах блюд указан список аллергенов по тексту меню и типичным рецептам. Все отметки требуют проверки кухни. Рыба, ракообразные и моллюски показаны отдельно.</p><p><a href="#research-sources">Источники и метод оценки</a> · Обновлено 01.12.2026</p></aside>'
-page=page.replace('<main><details>','<main>'+notice+'<details>')
-source_html='<details id="research-sources" class="research-sources"><summary>Источники и метод оценки аллергенов</summary><p>Внешние рецепты — примеры, а не рецептуры продавца. Для остальных позиций применены предположения по типу блюда и словам в меню; каждое блюдо не проверялось по отдельному внешнему рецепту. Перекрёстный контакт неизвестен. Сульфиты в обработанном сырье требуют проверки концентрации в готовом блюде. Другие продукты вне справочника 14 аллергенов тоже могут вызывать реакцию.</p><ul>'+''.join('<li><a href="'+s['url']+'" target="_blank" rel="noopener noreferrer">'+html.escape(s['title'])+'</a><small>'+html.escape(s['scope'])+'</small></li>' for s in SOURCES)+'</ul></details>'
-page=page.replace('</main>',source_html+'</main>')
-page=page.replace('</style>','.allergen-text{display:block;font-size:12px;line-height:1.5;font-weight:400;color:#767676;margin:6px 0 0}</style>')
-page=page.replace('Фасовка, состав, аллергены и наличие','Фасовка, состав<span class="allergen-full-inline">, аллергены</span> и наличие')
-page=page.replace('<p>Фото и полные рецептуры отсутствуют.','<p class="allergen-full">Фото и полные рецептуры отсутствуют.')
-page=page.replace("a.querySelector('.flag')","a.querySelector('.flag,.portion-missing')")
-page=page.replace('</style>','.portion-missing{color:#946024}.flags:empty{display:none}</style>')
-page=page.replace('Пустое описание не означает отсутствие ингредиентов или аллергенов.','Краткое описание блюда не является полным составом.')
-page=page.replace('</style>','.dish-description{font-size:13px;line-height:1.5;color:#50655d;margin:8px 0 16px}.grid>article .dish-description,.grid>article .allergen-text,.grid>article .meta{display:none}article h2{margin-bottom:0}</style>')
-page=page.replace('</style>','.variant-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:0;align-items:start}.variant-row>.allergen-text{grid-column:1 / -1;min-width:0;overflow-wrap:anywhere}</style>')
-page=page.replace('</style>','.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.category-label{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%}.category-label>span{min-width:0}.category-icon{width:22px;height:22px;flex:none;color:currentColor}</style>')
-from menu_sheet import add_sheet
-from menu_categories import add_categories
-page=page.replace('</style>','.grid>article>ul{margin-bottom:0}.grid>article>h2{margin-top:0}</style>')
-page=add_categories(page,products,cards,CATNAMES)
-page=add_sheet(page,products,menu['service']['delivery_zones'])
-(OUT/'catalog.html').write_text(page,encoding='utf-8')
-(ROOT/'index.html').write_text(page,encoding='utf-8')
+from menu_frontend import build_frontend
+build_frontend(ROOT,OUT,menu,stats)
 
 # Structural validation independent of the viewer.
 saved=json.loads((OUT/'menu.json').read_text(encoding='utf-8'))
