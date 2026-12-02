@@ -30,7 +30,7 @@ export function initCategories() {
   }
   function queueCategorySync(){if(!scrollFrame)scrollFrame=requestAnimationFrame(syncCategory)}
   function run(){
-   const search=q.value.toLocaleLowerCase('ru').replaceAll('ё','е'),unique=new Set();
+   const search=q.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е'),unique=new Set();
    for(const card of cards){
      const show=card.textContent.toLocaleLowerCase('ru').replaceAll('ё','е').includes(search)&&(!f.checked||!!card.querySelector('.flag,.portion-missing'));
      card.hidden=!show;if(show)unique.add(card.dataset.productId);
@@ -40,7 +40,9 @@ export function initCategories() {
      categoryTabs.find(tab=>tab.dataset.category===section.dataset.category).hidden=section.hidden;
    }
    categoryNav.hidden=unique.size===0;
-   document.querySelector('#count').textContent='Показано блюд: '+unique.size+' / '+new Set(cards.map(card=>card.dataset.productId)).size;
+   const count=document.querySelector('#count');
+   count.hidden=search.length===0;
+   count.textContent=search?'Найдено: '+unique.size+' / '+new Set(cards.map(card=>card.dataset.productId)).size:'';
    document.querySelector('#empty').hidden=unique.size>0;
    queueCategorySync();requestAnimationFrame(updateArrows);
   }

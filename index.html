@@ -49,7 +49,7 @@
           </button>
         </nav>
       </div>
-      <div id="count" role="status" aria-live="polite">Загружаем меню…</div>
+      <div id="count" role="status" aria-live="polite" hidden></div>
       <p id="catalog-error" role="alert" hidden>
       </p>
       <div id="catalog" aria-busy="true">
@@ -149,15 +149,7 @@
               <div class="delivery-days">
               </div>
             </fieldset>
-            <fieldset class="delivery-period">
-              <legend>Время доставки</legend>
-              <label class="payment-choice"><span>Первая половина дня</span>
-                <input type="radio" name="delivery-period" value="first_half" required>
-              </label>
-              <label class="payment-choice"><span>Вторая половина дня</span>
-                <input type="radio" name="delivery-period" value="second_half" required>
-              </label>
-            </fieldset>
+            <p class="delivery-time-notice">Доставка после 18:00 зимой</p>
             <fieldset class="payment-options">
               <legend>Способ оплаты</legend>
               <label class="payment-choice"><span>Револют</span>

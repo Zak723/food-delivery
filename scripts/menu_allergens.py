@@ -23,8 +23,8 @@ SOURCES = [
 DISCLAIMER='Предварительная оценка. Кухня не подтвердила состав и перекрёстный контакт. Список может быть неполным; перед заказом при аллергии уточните состав у продавца.'
 
 def estimate(p,v):
-    n=p['name'].lower().replace('ё','е'); variant=v['name'].lower().replace('ё','е')
-    t=n+' '+(p['description'] or '').lower().replace('ё','е')+' '+variant
+    n=p.get('source_name',p['name']).lower().replace('ё','е'); variant=v['name'].lower().replace('ё','е')
+    t=p['name'].lower().replace('ё','е')+' '+(p['description'] or '').lower().replace('ё','е')+' '+variant
     found={}
     def add(ids, reason, basis='typical_recipe', source=None, ingredient=None):
         for aid in ids.split():

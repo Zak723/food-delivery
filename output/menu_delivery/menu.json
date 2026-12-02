@@ -884,7 +884,7 @@
     },
     {
       "id": "prd_5b8b4a3134ff",
-      "name": "Окрошка",
+      "name": "Окрошка на рассоле",
       "description": "Знакомый прохладный суп для обеда в тёплый день.",
       "category_ids": [
         "soups"
@@ -979,6 +979,7 @@
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
+      "source_name": "Окрошка",
       "allergen_estimate": {
         "status": "unconfirmed",
         "scope": "union_of_variants",

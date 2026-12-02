@@ -235,20 +235,16 @@
   font-size:20px;
   line-height:1.35;
 }
-.delivery-period {
-  border:0;
-  padding:0;
+.delivery-time-notice {
   margin:16px 0 0;
-  min-width:0;
-}
-.delivery-period legend {
+  padding:14px 16px;
+  border:1px solid #b1c6b8;
+  border-radius:10px;
+  background:#e8f0eb;
+  color:#294D30;
   font-size:14px;
+  line-height:1.5;
   font-weight:600;
-  padding:0;
-  margin-bottom:10px;
-}
-.delivery-period .payment-choice {
-  margin-bottom:8px;
 }
 .checkout-message {
   font-size:14px;

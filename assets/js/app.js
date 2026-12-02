@@ -6,7 +6,7 @@ async function start() {
   const catalog = document.querySelector('#catalog');
   try {
     const menuURL = new URL(document.body.dataset.menuUrl, document.baseURI);
-    const response = await fetch(menuURL);
+    const response = await fetch(menuURL, { cache: 'no-store' });
     if (!response.ok) throw new Error(`Menu request failed: ${response.status}`);
     const menu = await response.json();
     const stats = document.querySelector('#menu-stats');

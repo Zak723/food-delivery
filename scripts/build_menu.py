@@ -14,7 +14,7 @@ DATA='''
 Чечевичный суп|9|l1
 Сырный суп|9|l1
 Суп с фрикадельками|8|l1
-Окрошка|9|l1
+Окрошка на рассоле|9|l1
 Гаспачо|9|l1
 Фасолевый суп с беконом|9|l1
 Рассольник|9|l1
@@ -363,6 +363,9 @@ DATA='''
 
 CATNAMES={'soups':'Супы','sides':'Гарниры и овощи','hot':'Горячие блюда','pasta':'Паста и лазанья','fish':'Рыба','bakery':'Выпечка','pancakes':'Блины','pizza':'Пицца','dumplings':'Пельмени, вареники и хинкали','meat':'Мясо и птица','salads':'Салаты','snacks':'Закуски','desserts':'Десерты и торты','kids':'Детское меню'}
 
+# Keep the original identity and editorial references when renaming a dish.
+SOURCE_NAMES={'Окрошка на рассоле':'Окрошка'}
+
 def portion(code):
     if code=='?': return None
     unit='g' if code.startswith('g') else 'ml' if code.startswith('l') else 'piece' if code.startswith('pc') else 'serving'
@@ -385,7 +388,8 @@ for line in DATA.strip().splitlines():
     if name=='Сосиска в тесте' and pg==17:
         p=next(p for p in products if p['name']==name)
         p['category_ids'].append(cat); p['source_pages'].append(pg); continue
-    pid='prd_'+hashlib.sha256((str(pg)+':'+name).encode()).hexdigest()[:12]
+    source_name=SOURCE_NAMES.get(name,name)
+    pid='prd_'+hashlib.sha256((str(pg)+':'+source_name).encode()).hexdigest()[:12]
     variants=[]
     if choices:
         for i,c in enumerate(choices.split(';'),1):
@@ -403,6 +407,8 @@ for line in DATA.strip().splitlines():
     if name in ['Тыквенный кекс','Тыквенный кекс (штучный)']: issues.append('possible_same_product_different_pack')
     if name=='Клубничное тирамису': issues.append('seasonal_availability_unconfirmed')
     products.append({'id':pid,'name':name,'description':desc,'category_ids':[cat], 'source_pages':[pg], 'variants':variants,'selection':{'mode':'single','required':True},'ingredients':None,'allergens':None,'dietary_tags':None,'image_url':None,'availability':None,'publication_status':'draft','review_flags':issues})
+
+    if source_name!=name: products[-1]['source_name']=source_name
 
 pages=[]
 source=(ROOT/'source/menu.txt').read_text(encoding='utf-8')

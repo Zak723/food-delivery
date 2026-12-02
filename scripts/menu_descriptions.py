@@ -310,10 +310,10 @@ def add_descriptions(menu):
     pairs=[line.split('|',1) for line in COPY.strip().splitlines()]
     descriptions=dict(pairs)
     assert len(pairs)==len(descriptions), 'Duplicate description keys'
-    assert set(descriptions)=={p['name'] for p in menu['products']}, 'Descriptions must cover the whole menu'
+    assert set(descriptions)=={p.get('source_name',p['name']) for p in menu['products']}, 'Descriptions must cover the whole menu'
     assert all(0<len(t)<=120 for t in descriptions.values()), 'Description exceeds 120 characters'
     for p in menu['products']:
         p['source_description']=p['description']
-        p['description']=descriptions[p['name']]
+        p['description']=descriptions[p.get('source_name',p['name'])]
         p['description_origin']='editorial'
     menu['editorial_notes'].append('Краткие описания написаны для каталога в домашнем тоне; это не полный состав. Исходные описания сохранены в source_description.')
