@@ -434,10 +434,12 @@ report=f'''КАТАЛОГ ДОСТАВКИ — ПОДГОТОВКА К ИМПО�
 
 ФАЙЛЫ
 menu.json — основной импортируемый каталог, UTF-8.
-catalog.html — каталог с поиском, категориями и фильтром проблемных карточек.
-assets/ — стили CSS и модули JavaScript; menu.json — источник данных интерфейса.
+index.html в корне проекта / архива — единственная редактируемая страница каталога.
+assets/ в корне — единственные файлы стилей CSS и модулей JavaScript.
+Скрипт подготовки данных не перезаписывает index.html, CSS, JavaScript и SVG.
+menu.json в output/menu_delivery/ — источник данных интерфейса.
 Для просмотра запустите HTTP-сервер: python -m http.server 8080.
-Откройте http://localhost:8080/catalog.html из папки распакованного архива.
+Откройте http://localhost:8080/ из корня проекта или распакованного архива.
 review.json — список пропусков и неоднозначностей с ID карточек и страницами.
 README.txt — эта инструкция и анализ.
 
@@ -512,9 +514,6 @@ report+='\nОБНОВЛЕНИЕ 01.12.2026: АЛЛЕРГЕНЫ\nДобавлен
 (OUT/'README.txt').write_text(report,encoding='utf-8-sig')
 (OUT/'review.json').write_text(json.dumps({'summary':stats,'global_missing':['ingredients','allergens','availability','images','merchant_name','confirmed_price_date'],'items':[{'product_id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'flags':p['review_flags']} for p in products if p['review_flags']]},ensure_ascii=False,indent=2),encoding='utf-8')
 
-from menu_frontend import build_frontend
-build_frontend(ROOT,OUT,menu,stats)
-
 # Structural validation independent of the viewer.
 saved=json.loads((OUT/'menu.json').read_text(encoding='utf-8'))
 assert len(saved['source']['original_pages'])==17
@@ -530,7 +529,10 @@ for p in products:
 assert next(p for p in products if p['name']=='Сосиска в тесте')['category_ids']==['bakery','kids']
 assert [v['price_minor'] for p in products if p['name']=='Блины с начинкой' for v in p['variants']]==[120,150,120,120,100,150,120,150,100,100,100,150]
 with zipfile.ZipFile(ROOT/'output/menu_delivery.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for f in OUT.rglob('*'):
-        if f.is_file(): z.write(f,f.relative_to(OUT))
+    # Package the existing editable interface without generating another HTML copy.
+    z.write(ROOT/'index.html','index.html')
+    for folder in [ROOT/'assets',OUT]:
+        for f in folder.rglob('*'):
+            if f.is_file(): z.write(f,f.relative_to(ROOT))
 print(json.dumps(stats,ensure_ascii=False))
 print('Products by source page:',dict(sorted(Counter(p['source_pages'][0] for p in products).items())))

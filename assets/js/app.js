@@ -9,6 +9,11 @@ async function start() {
     const response = await fetch(menuURL);
     if (!response.ok) throw new Error(`Menu request failed: ${response.status}`);
     const menu = await response.json();
+    const stats = document.querySelector('#menu-stats');
+    if (stats) {
+      const variants = menu.products.reduce((count, product) => count + product.variants.length, 0);
+      stats.textContent = `${menu.products.length} блюд · ${variants} вариантов покупки · ${menu.categories.length} категорий`;
+    }
     renderCatalog(menu, menuURL);
     initCategories();
     initDishSheet(menu.products, menu.service.delivery_zones);

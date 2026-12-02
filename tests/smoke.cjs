@@ -107,12 +107,12 @@ const { chromium } = require('playwright');
     const data = JSON.parse(fs.readFileSync(path.join(root, 'output/menu_delivery/menu.json'), 'utf8'));
     assert.equal(data.products.length, 304);
     assert.equal(data.products.every(product => product.description.length <= 120), true);
-    // The exported catalog resolves the same data, modules and canonical SVGs.
-    await page.goto(`${baseURL}/output/menu_delivery/catalog.html`);
-    await page.waitForFunction(() => document.querySelectorAll('.category-tab').length === 14 && !document.querySelector('#q').disabled);
-    await page.waitForFunction(() => [...document.querySelectorAll('.category-heading > img')].every(image => image.complete && image.naturalWidth > 0));
-    assert.match(await page.locator('#count').innerText(), /304 \/ 304/);
+    // The editable index references the only CSS/JS files and canonical SVGs.
     assert.equal(await page.locator('style, script:not([src])').count(), 0);
+    assert.match(await page.locator('#menu-stats').innerText(), /304 блюд · 346 вариантов покупки · 14 категорий/);
+    assert.deepEqual(await page.locator('link[rel="stylesheet"], script[src]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || node.getAttribute('src'))), [
+      'assets/css/base.css', 'assets/css/categories.css', 'assets/css/dish.css', 'assets/css/cart.css', 'assets/js/app.js',
+    ]);
     const expectedIcons = data.categories.map(category => `${baseURL}/output/menu_delivery/${category.icon_svg}`).sort();
     assert.deepEqual(await page.locator('.category-heading > img').evaluateAll(images => images.map(image => image.src).sort()), expectedIcons);
     assert.deepEqual(errors, []);
@@ -121,7 +121,7 @@ const { chromium } = require('playwright');
     await page.reload();
     await page.locator('#catalog-error').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#catalog').getAttribute('aria-busy'), 'false');
-    console.log('PASS: both entry points, shared assets/data/icons, catalog, categories, popup, quantity, badges, editable cart, totals, checkout, retained fields, responsive layout, loading error');
+    console.log('PASS: single editable index, direct assets/data/icons, catalog, categories, popup, quantity, badges, editable cart, totals, checkout, retained fields, responsive layout, loading error');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

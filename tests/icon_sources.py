@@ -1,4 +1,4 @@
-"""A hand-edited SVG must survive rebuilding and serve both HTML entry points."""
+"""Data builds must preserve the editable index, styles, scripts and SVGs."""
 from html.parser import HTMLParser
 from pathlib import Path
 import os
@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 
 class IconReferences(HTMLParser):
@@ -38,19 +39,32 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     assert project.is_relative_to(temporary_root)
     shutil.copytree(root / 'scripts', project / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(root / 'source', project / 'source')
-    shutil.copytree(root / 'web', project / 'web')
+    shutil.copy2(root / 'index.html', project / 'index.html')
+    shutil.copytree(root / 'assets', project / 'assets')
     icons = project / 'output/menu_delivery/icons'
     shutil.copytree(root / 'output/menu_delivery/icons', icons)
     icon = icons / 'soups.svg'
     custom = icon.read_text(encoding='utf-8').replace('stroke-width="1.5"', 'stroke-width="2.75"') + '\n<!-- hand-edited icon -->\n'
     icon.write_text(custom, encoding='utf-8')
-    before = {path.name: path.read_bytes() for path in icons.glob('*.svg')}
+    edits = {
+        project / 'index.html': '\n<!-- hand-edited catalog -->\n',
+        project / 'assets/css/base.css': '\n/* hand-edited style */\n',
+        project / 'assets/js/app.js': '\n// hand-edited script\n',
+    }
+    for path, addition in edits.items():
+        with path.open('a', encoding='utf-8') as file:
+            file.write(addition)
+    editable = [project / 'index.html', *icons.glob('*.svg'), *[path for path in (project / 'assets').rglob('*') if path.is_file()]]
+    before = {path: path.read_bytes() for path in editable}
     subprocess.run(
         [sys.executable, str(project / 'scripts/build_menu.py')],
         cwd=project, check=True, capture_output=True, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'},
     )
-    assert before == {path.name: path.read_bytes() for path in icons.glob('*.svg')}
-    for entry in [project / 'index.html', project / 'output/menu_delivery/catalog.html', project / 'output/menu_delivery/icons.html']:
+    assert before == {path: path.read_bytes() for path in editable}
+    assert not (project / 'web').exists()
+    assert not (project / 'output/menu_delivery/catalog.html').exists()
+    assert not (project / 'output/menu_delivery/assets').exists()
+    for entry in [project / 'index.html', project / 'output/menu_delivery/icons.html']:
         parser = IconReferences()
         parser.feed(entry.read_text(encoding='utf-8'))
         if parser.menu_url:
@@ -65,8 +79,10 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
             referenced = {(entry.parent / source).resolve() for source in parser.sources}
         assert referenced == {path.resolve() for path in icons.glob('*.svg')}
         assert (icons / 'soups.svg').read_text(encoding='utf-8') == custom
-    for path in (project / 'web').rglob('*'):
-        if path.suffix in ['.css', '.js']:
-            built = project / 'output/menu_delivery/assets' / path.relative_to(project / 'web')
-            assert built.read_bytes() == path.read_bytes()
-print('PASS: edited SVG survives rebuild; both catalogs and preview reference the same 14 files')
+    with zipfile.ZipFile(project / 'output/menu_delivery.zip') as archive:
+        for path, content in before.items():
+            assert archive.read(path.relative_to(project).as_posix()) == content
+        assert archive.read('output/menu_delivery/menu.json') == (project / 'output/menu_delivery/menu.json').read_bytes()
+        assert 'catalog.html' not in archive.namelist()
+        assert 'web/index.html' not in archive.namelist()
+print('PASS: data build preserves edited HTML/CSS/JS/SVG, one icon source, archive contains the same editable files')
