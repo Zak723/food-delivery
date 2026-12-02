@@ -1,0 +1,17 @@
+{
+  "name": "food-delivery",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Домашняя еда: каталог, корзина и прототип оформления доставки",
+  "scripts": {
+    "build": "python scripts/build_menu.py",
+    "start": "python -m http.server 8080",
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

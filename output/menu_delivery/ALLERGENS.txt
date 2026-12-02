@@ -1,0 +1,63 @@
+﻿АЛЛЕРГЕНЫ — ИССЛЕДОВАНИЕ И ОГРАНИЧЕНИЯ
+01.12.2026
+
+Предварительная оценка. Кухня не подтвердила состав и перекрёстный контакт. Список может быть неполным; перед заказом при аллергии уточните состав у продавца.
+
+Справочник включает 14 групп. Это не полный список всех возможных пищевых аллергий.
+Молоко обозначает молочные белки, а не только лактозу. Рыба, ракообразные и моллюски разделены.
+Гречка, киноа, рис и нут не приравнены автоматически к глютену; кунжут и арахис не смешаны с орехами.
+Сульфиты у сухофруктов — только гипотеза; проверить сырьё и концентрацию в готовом продукте.
+
+МЕТОД
+Слова в меню + оценка по типам рецептур. Внешние рецепты — аналоги, а не рецептуры продавца. Не все типы блюд исследованы по отдельному рецепту.
+Каждый вариант оценён отдельно. Явный ингредиент отмечен как menu_text, предположение — typical_recipe.
+Все оценки unconfirmed, complete=false. Поле allergens осталось null для будущих подтверждённых данных.
+В продукте allergen_estimate — объединение вариантов; при заказе читать оценку выбранного SKU.
+Не использовать эти оценки для фильтра «без аллергенов» или обещаний безопасности.
+Перед публикацией нужны рецептуры, этикетки полуфабрикатов/соусов и оценка кухни.
+
+ИСТОЧНИКИ
+Allergy UK: Sulphites
+https://www.allergyuk.org/resources/sulphites-and-airway-symptoms-factsheet/
+Возможные сульфиты в обработанных сухофруктах; концентрация готового блюда неизвестна.
+
+Allergy UK: Soya allergy
+https://www.allergyuk.org/resources/soya-allergy-factsheet/
+Соя в соусах и лецитине; пшеница в обычном соевом соусе.
+
+Food Standards Agency: справочник 14 аллергенов и работа с рецептурами
+https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses
+Классификация аллергенов и необходимость проверки фактических ингредиентов; не рецепт конкретного продавца.
+
+Good Food: Spaghetti carbonara
+https://www.bbcgoodfood.com/recipes/ultimate-spaghetti-carbonara-recipe
+Пример пасты с яйцами, сыром и маслом.
+
+Good Food: Chicken Caesar salad
+https://www.bbcgoodfood.com/recipes/chicken-caesar-salad
+Пример салата с хлебом, сыром, майонезом и анчоусами.
+
+Good Food: Hummus
+https://www.bbcgoodfood.com/recipes/hummus
+Пример хумуса с тахини. Хлеб для подачи не включён в оценку самого хумуса.
+
+Good Food: Spaghetti puttanesca
+https://www.bbcgoodfood.com/recipes/spaghetti-puttanesca
+Пример соуса с анчоусами.
+
+Good Food: Easy pancakes
+https://www.bbcgoodfood.com/recipes/easy-pancakes
+Пример блинного теста с мукой, яйцами и молоком.
+
+Great British Chefs: Pierogi ruskie
+https://www.greatbritishchefs.com/recipes/pierogi-ruskie-recipe
+Пример теста с пшеничной мукой и яйцом; начинка и подача зависят от блюда.
+
+Good Food: Easy Russian salad
+https://www.bbcgoodfood.com/recipes/easy-russian-salad
+Пример салата с майонезом; состав конкретного майонеза нужно проверить.
+
+Good Food: Baklava
+https://www.bbcgoodfood.com/recipes/baklava
+Пример пахлавы с тестом фило, сливочным маслом и орехами.
+

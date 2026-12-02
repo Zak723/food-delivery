@@ -1,0 +1,1283 @@
+{
+  "summary": {
+    "products": 304,
+    "variants": 346,
+    "categories": 14,
+    "products_with_portion_missing": 122,
+    "products_with_unweighed_serving": 2,
+    "products_with_specific_review_flags": 5
+  },
+  "global_missing": [
+    "ingredients",
+    "allergens",
+    "availability",
+    "images",
+    "merchant_name",
+    "confirmed_price_date"
+  ],
+  "items": [
+    {
+      "product_id": "prd_40bf07c8fa21",
+      "name": "Рататуй",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_95ccaa9920a9",
+      "name": "Тушёная капуста с фасолью",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_884a9e1f020b",
+      "name": "Тушёная капуста с курицей",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_5dbf07a13c01",
+      "name": "Фунчоза с овощами",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_b845c658182a",
+      "name": "Капуста, тушённая с чечевицей и сосисками",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_2abbf87bf015",
+      "name": "Нут в соусе",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_502108c78530",
+      "name": "Рис с яблоками",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_784746d9b9b0",
+      "name": "Баклажаны с яйцом и луком",
+      "source_pages": [
+        4
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_eee9d20bb407",
+      "name": "Картофельный гратен",
+      "source_pages": [
+        5
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_0e66dfc15bcc",
+      "name": "Запеканка из кабачков с сыром",
+      "source_pages": [
+        5
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_27d04dd55fe2",
+      "name": "Тунец в сметанном соусе",
+      "source_pages": [
+        5
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_d012d64345f4",
+      "name": "Бабагануш",
+      "source_pages": [
+        5
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_7fc5bd18f6de",
+      "name": "Запечённый батат с грибной начинкой",
+      "source_pages": [
+        6
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_9931eb6933a7",
+      "name": "Запечённый батат с сыром, зеленью и яйцами",
+      "source_pages": [
+        6
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_f1f6d0764421",
+      "name": "Картофельный тарт с помидорами, сыром и зеленью",
+      "source_pages": [
+        6
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_7a94067138fd",
+      "name": "Запечённая спаржа с грибами и чесноком",
+      "source_pages": [
+        6
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_7fae95083912",
+      "name": "Осетинский пирог с сыром и картофелем",
+      "source_pages": [
+        7
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_5b4d4e0309e3",
+      "name": "Хлеб с халлуми",
+      "source_pages": [
+        7
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_c20064a42d32",
+      "name": "Пирожки духовые",
+      "source_pages": [
+        7
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_edb371cb1ac7",
+      "name": "Блины с начинкой",
+      "source_pages": [
+        7
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_5baeaca1dc74",
+      "name": "Косичка с сыром",
+      "source_pages": [
+        7
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_cefdd6e8a06d",
+      "name": "Кулебяка",
+      "source_pages": [
+        7
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_67f113c9fbde",
+      "name": "Курник",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_90aa871f7206",
+      "name": "Пирог со свежими баклажанами и сыром",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_6adcedf2e9db",
+      "name": "Капустный пирог с яйцом",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_3d50109e3535",
+      "name": "Киш с грибами",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_97c8fddf091f",
+      "name": "Луковый пирог",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_6282772f4501",
+      "name": "Пицца с шампиньонами",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_725846471977",
+      "name": "Пицца с курицей и ананасами",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_6bf748fe84f9",
+      "name": "Пицца с тунцом",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_d1b6e309b202",
+      "name": "Пицца пепперони",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_14ca7bc89eca",
+      "name": "Пицца «Маргарита»",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_6b650769d611",
+      "name": "Пицца с беконом и грибами",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ebf1a7129ceb",
+      "name": "Кабачковый пирог с беконом",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_33f22e4329cb",
+      "name": "Творожный пирог",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_adaa1c0cbb0b",
+      "name": "Яворовский пирог",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_f1b426e6ee3c",
+      "name": "Пирог с капустой и грибами",
+      "source_pages": [
+        8
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_52257162767b",
+      "name": "Пельмени",
+      "source_pages": [
+        9
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_c18bbdfd69ef",
+      "name": "Котлеты",
+      "source_pages": [
+        9
+      ],
+      "flags": [
+        "portion_missing",
+        "ambiguous_meat_variant"
+      ]
+    },
+    {
+      "product_id": "prd_d11bc598828a",
+      "name": "Шницель",
+      "source_pages": [
+        9
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ff83382bef5f",
+      "name": "Бешбармак",
+      "source_pages": [
+        9
+      ],
+      "flags": [
+        "unusual_volume_unit"
+      ]
+    },
+    {
+      "product_id": "prd_dda2fe8bb37b",
+      "name": "Холодец",
+      "source_pages": [
+        9
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_f3b74153c5f7",
+      "name": "Оливье",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_4a08d3b213ab",
+      "name": "Шуба",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_2a3cc382472f",
+      "name": "Крабовый салат",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_41df45bb389f",
+      "name": "Грибная поляна",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_f912d5f78f84",
+      "name": "Подсолнух",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_8f26393d9d95",
+      "name": "Салат с фасолью и болгарским перцем",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ae26122f976c",
+      "name": "Салат Маричка",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_9eb31174036c",
+      "name": "Салат Мимоза",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_3c9ef87d1967",
+      "name": "Салат Гнездо глухаря",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_e9344ac7c162",
+      "name": "Салат Гранатовый браслет",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_2940d21dfbc5",
+      "name": "Салат Изумруд",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_d01098aa41ec",
+      "name": "Салат Снежная королева",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_6979a1e6e898",
+      "name": "Салат с курицей и ананасами",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_09f72372bf7f",
+      "name": "Салат Граф",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_361c60cde6e6",
+      "name": "Салат с кальмарами",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_e19149d2c736",
+      "name": "Салат Министерский",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ef906fb8a336",
+      "name": "Салат Табуле",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_c326c5cb241f",
+      "name": "Салат Тбилиси",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_9364b6ce6b74",
+      "name": "Салат День и Ночь",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_a435f84d753b",
+      "name": "Салат Цезарь",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_792164028864",
+      "name": "Салат с тёплыми баклажанами",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_dd3f3866dbb7",
+      "name": "Салат с грушей, хамоном и сыром",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_49dba5bc12e1",
+      "name": "Салат с тунцом",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_a91021121715",
+      "name": "Салат с авокадо и курицей",
+      "source_pages": [
+        11
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_0be9e2cf4b16",
+      "name": "Салат с курицей, черносливом и грибами",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_1d678eab9cb1",
+      "name": "Салат с фасолью и копчёной колбаской",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_60fd36976139",
+      "name": "Салат с зелёным горошком и куриными сердечками",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_058253fdc876",
+      "name": "Салат со свёклой и чесноком",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_e0fc9c12869e",
+      "name": "Тёплый салат с курицей и болгарским перцем",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_e7d8be379084",
+      "name": "Салат с пекинской капустой и сыром",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_78c779634381",
+      "name": "Салат с гранатом и говядиной",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_6a9857b00cff",
+      "name": "Тёплый салат с халлуми и апельсинами",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_02b5c8a89d61",
+      "name": "Салат с яблоком и курицей",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_d8775fb31b98",
+      "name": "Салат с печенью, морковью и свёклой",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_73e11a7b6e06",
+      "name": "Салат Красное море",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_a9f30ae63634",
+      "name": "Салат с тунцом и авокадо",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_85b306b70c47",
+      "name": "Салат с курицей, болгарским перцем, моцареллой и мандариновой заправкой",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_8d6e8c5f829b",
+      "name": "Салат с рукколой, свёклой и козьим сыром",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_abfd6a57dcea",
+      "name": "Салат с курицей и морковью по-корейски",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_e06d9f51c10d",
+      "name": "Салат с рукколой, помидорами и креветками",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_f6deacc286b6",
+      "name": "Салат Тиффани",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_25ccc9180e51",
+      "name": "Салат с рукколой, хурмой и грецким орехом",
+      "source_pages": [
+        12
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_9b6d322ed8bf",
+      "name": "Луковые кольца",
+      "source_pages": [
+        13
+      ],
+      "flags": [
+        "portion_weight_missing"
+      ]
+    },
+    {
+      "product_id": "prd_b311d12ae0a6",
+      "name": "Закуска к шашлыку",
+      "source_pages": [
+        13
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_e0f28df21f16",
+      "name": "Классический хумус",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_39a26824c9e4",
+      "name": "Форшмак",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_413e3a47b3af",
+      "name": "Запечённые овощи с сыром фета",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_2127e2bc700b",
+      "name": "Банановый пирог",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_2b640bc125a0",
+      "name": "Брауни",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_1c5f1fad8fc5",
+      "name": "Штоллен",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ac4d358324c3",
+      "name": "Цитрусовый кекс",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_21e0c771a1a4",
+      "name": "Штрудель с яблоком",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_8f9bfdea4115",
+      "name": "Шарлотка",
+      "source_pages": [
+        14
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_d889d21b9738",
+      "name": "Меренговый рулет",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_f0670b3266a1",
+      "name": "Вишнёвый пирог",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_84d55736bfd9",
+      "name": "Тирамису",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_94237e26a9ee",
+      "name": "Манник",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_11271c9eb60e",
+      "name": "Запеканка с бананом и творогом",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_86172af1198b",
+      "name": "Королевская ватрушка",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_0554d3c1b253",
+      "name": "Клубничное тирамису",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing",
+        "seasonal_availability_unconfirmed"
+      ]
+    },
+    {
+      "product_id": "prd_6ffd0aac2f59",
+      "name": "Маковый рулет",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_b07f3cf8a019",
+      "name": "Тыквенный кекс (штучный)",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "possible_same_product_different_pack"
+      ]
+    },
+    {
+      "product_id": "prd_4d730fb3b37a",
+      "name": "Пирог Зебра",
+      "source_pages": [
+        15
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_d7fc3948356e",
+      "name": "Панфорте",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_a4792a65e7b0",
+      "name": "Клафути с яблоками и корицей",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ddcc2f421dbd",
+      "name": "Морковная запеканка с изюмом",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_ef70bb2f2883",
+      "name": "Тыквенный кекс",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing",
+        "possible_same_product_different_pack"
+      ]
+    },
+    {
+      "product_id": "prd_84e6bdd5ad0b",
+      "name": "Тыквенный пирог с орехами",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_bd9e5d94d7ad",
+      "name": "Шоколадно-банановый кекс",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_36dbf4c14633",
+      "name": "Галета с ягодами",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_302f820ff28c",
+      "name": "Пирог с ореховой начинкой и корицей",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_1844fde0bbd0",
+      "name": "Кекс с изюмом",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_937be410c12a",
+      "name": "Морковный кекс с финиками и орехами",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_348d4dac0f9e",
+      "name": "Медовый кекс с грецкими орехами",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_7f2581190c21",
+      "name": "Манник с малиной",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_8f1aa4dfb962",
+      "name": "Пряный кекс с черносливом",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_3098f1c430b8",
+      "name": "Апельсиновый кекс с курагой",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_24f1e747ac53",
+      "name": "Грушевая шарлотка",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_010da3b68f22",
+      "name": "Пирог с инжиром",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_c43662f58966",
+      "name": "Мандариновый пирог",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_3d7bd982df3c",
+      "name": "Пирог со сливой",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_3d390dc31566",
+      "name": "Лимонный тарт",
+      "source_pages": [
+        16
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    },
+    {
+      "product_id": "prd_69e6432787b7",
+      "name": "Наггетсы",
+      "source_pages": [
+        17
+      ],
+      "flags": [
+        "portion_weight_missing"
+      ]
+    },
+    {
+      "product_id": "prd_5a4b1a136423",
+      "name": "Мини-пицца",
+      "source_pages": [
+        17
+      ],
+      "flags": [
+        "portion_missing"
+      ]
+    }
+  ]
+}

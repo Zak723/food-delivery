@@ -1,0 +1,14 @@
+/tmp/
+/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+/output/*.zip
+/menu_3.pdf
+/wolt_add_number_*.jpg
+/test-results/
+.DS_Store
+Thumbs.db
