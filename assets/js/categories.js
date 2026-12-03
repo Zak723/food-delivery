@@ -5,7 +5,12 @@ export function initCategories() {
   const catalogControls=document.querySelector('.catalog-controls');
   const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   let activeCategory=null,scrollFrame=0;
-  function updateArrows(){previousTab.disabled=tabStrip.scrollLeft<2;nextTab.disabled=tabStrip.scrollLeft+tabStrip.clientWidth>=tabStrip.scrollWidth-2}
+  function updateArrows(){
+   const firstTab=categoryTabs.find(tab=>!tab.hidden);
+   const firstTabVisible=firstTab&&firstTab.getBoundingClientRect().right>tabStrip.getBoundingClientRect().left;
+   previousTab.disabled=!firstTab||firstTabVisible;
+   nextTab.disabled=tabStrip.scrollLeft+tabStrip.clientWidth>=tabStrip.scrollWidth-2;
+  }
   function revealTab(tab){
    const a=tab.getBoundingClientRect(),r=tabStrip.getBoundingClientRect();
    if(a.left<r.left+8)tabStrip.scrollBy({left:a.left-r.left-8,behavior:'instant'});
@@ -50,7 +55,12 @@ export function initCategories() {
    tab.draggable=false;
    tab.addEventListener('click',event=>{
      event.preventDefault();const section=document.getElementById(tab.getAttribute('href').slice(1));
-     const top=section.getBoundingClientRect().top+scrollY-catalogControls.offsetHeight-16;
+     const rootStyle=getComputedStyle(document.documentElement);
+     const headerHeight=parseFloat(rootStyle.getPropertyValue('--site-header-height'))||0;
+     const currentOffset=parseFloat(rootStyle.getPropertyValue('--site-header-offset'))||0;
+     const baseTop=section.getBoundingClientRect().top+scrollY-catalogControls.offsetHeight-16;
+     const headerOffset=baseTop<scrollY-8?headerHeight:baseTop>scrollY+8?0:currentOffset;
+     const top=baseTop-headerOffset;
      window.scrollTo({top:Math.max(0,top),behavior:reducedMotion()?'instant':'smooth'});
    });
    // Arrow keys move focus through the scrollable category navigation.

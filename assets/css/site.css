@@ -2,6 +2,17 @@
   background:#fff;
   border-bottom:1px solid #dde5e0;
 }
+html[data-page="catalog"] .site-header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  transform:translateY(0);
+  transition:transform .18s ease;
+}
+html[data-page="catalog"] .site-header.is-scroll-hidden {
+  transform:translateY(-100%);
+  pointer-events:none;
+}
 .site-header-inner {
   display:flex;
   align-items:center;
@@ -167,5 +178,10 @@
 @media print {
   .site-header {
     display:none;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-page="catalog"] .site-header {
+    transition:none;
   }
 }

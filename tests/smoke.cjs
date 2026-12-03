@@ -71,6 +71,62 @@ const { chromium } = require('playwright');
     await navigation.getByRole('link', { name: 'Каталог', exact: true }).click();
     await page.locator('#catalog-page').waitFor({ state: 'visible' });
     await page.waitForFunction(() => !document.querySelector('#q').disabled);
+    async function expectScrollHeader(visible) {
+      await page.waitForFunction(show => {
+        const header = document.querySelector('.site-header').getBoundingClientRect();
+        const controls = document.querySelector('.catalog-controls').getBoundingClientRect();
+        return show
+          ? Math.abs(header.top) < 1 && Math.abs(controls.top - header.bottom) < 1
+          : header.bottom <= 1 && Math.abs(controls.top) < 1;
+      }, visible);
+    }
+    for (const width of [414, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForFunction(() => scrollY === 0 && !document.querySelector('.site-header').classList.contains('is-scroll-hidden'));
+      const sectionPosition = await page.locator('#category-soups').evaluate(node => node.getBoundingClientRect().top + scrollY);
+      await page.mouse.move(width / 2, 700);
+      await page.mouse.wheel(0, 1000);
+      await expectScrollHeader(false);
+      const beforeJitter = await page.evaluate(() => scrollY);
+      await page.mouse.wheel(0, -2);
+      await page.waitForFunction(y => scrollY < y, beforeJitter);
+      assert.equal(await page.locator('.site-header').evaluate(node => node.getBoundingClientRect().bottom <= 1), true);
+      await page.mouse.wheel(0, -160);
+      await expectScrollHeader(true);
+      assert.equal(await page.locator('#category-soups').evaluate(node => node.getBoundingClientRect().top + scrollY), sectionPosition);
+      await page.mouse.wheel(0, 200);
+      await expectScrollHeader(false);
+      await page.locator('.category-tab[data-category="hot"]').click();
+      await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'hot');
+      await expectScrollHeader(false);
+      await page.locator('.category-tab[data-category="soups"]').click();
+      await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'soups');
+      await expectScrollHeader(true);
+      assert.equal(await page.locator('#category-title-soups').evaluate(node => node.getBoundingClientRect().top >= document.querySelector('.catalog-controls').getBoundingClientRect().bottom), true);
+    }
+    assert.equal(await page.locator('.category-prev').isVisible(), false);
+    await page.locator('.category-tabs').evaluate(strip => {
+      strip.scrollLeft=strip.querySelector('.category-tab:not([hidden])').offsetWidth/2;
+    });
+    await page.waitForFunction(() => document.querySelector('.category-tabs').scrollLeft > 2);
+    assert.equal(await page.locator('.category-prev').isVisible(), false);
+    await page.locator('.category-next').click();
+    await page.locator('.category-prev').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.category-tab[aria-current]').getAttribute('data-category'), 'soups');
+    await page.locator('.category-prev').click();
+    await page.locator('.category-prev').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('.category-prev').isVisible(), false);
+    await page.locator('.category-tab[data-category="meat"]').click();
+    await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'meat');
+    assert.equal(await page.locator('.category-prev').isVisible(), true);
+    assert.equal(await page.locator('.category-prev').isEnabled(), true);
+    await page.locator('.category-tab[data-category="soups"]').click();
+    await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'soups');
+    assert.equal(await page.locator('.category-prev').isVisible(), false);
+    await page.setViewportSize({ width: 414, height: 1000 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => scrollY === 0 && !document.querySelector('.site-header').classList.contains('is-scroll-hidden'));
     assert.equal(await page.locator('#count').isHidden(), true);
     if (await page.locator('#issues').count()) {
       await page.locator('#issues').check();
@@ -164,7 +220,7 @@ const { chromium } = require('playwright');
       window.scrollTo(0, section.getBoundingClientRect().top + scrollY - document.querySelector('.catalog-controls').offsetHeight - 16);
     });
     await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'hot');
-    assert.equal(Math.round((await page.locator('.catalog-controls').boundingBox()).y), 0);
+    await page.waitForFunction(() => Math.abs(document.querySelector('.catalog-controls').getBoundingClientRect().top - Math.max(0, document.querySelector('.site-header').getBoundingClientRect().bottom)) < 1);
     const data = JSON.parse(fs.readFileSync(path.join(root, 'output/menu_delivery/menu.json'), 'utf8'));
     assert.equal(data.products.length, 304);
     assert.equal(data.products.every(product => product.description.length <= 120), true);

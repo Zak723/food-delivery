@@ -1,7 +1,7 @@
-import { renderCatalog } from './render.js?v=20261203-2';
-import { initCategories } from './categories.js?v=20261203-2';
-import { initDishSheet } from './dish.js?v=20261203-2';
-import { initSiteNavigation } from './navigation.js?v=20261203-2';
+import { renderCatalog } from './render.js?v=20261203-4';
+import { initCategories } from './categories.js?v=20261203-6';
+import { initDishSheet } from './dish.js?v=20261203-4';
+import { initSiteNavigation } from './navigation.js?v=20261203-4';
 
 initSiteNavigation();
 
