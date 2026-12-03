@@ -40,6 +40,8 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     shutil.copytree(root / 'scripts', project / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(root / 'source', project / 'source')
     shutil.copy2(root / 'index.html', project / 'index.html')
+    for name in ['package.json', 'package-lock.json', 'components.json', 'tsconfig.json', 'vite.config.ts', 'README.md']:
+        shutil.copy2(root / name, project / name)
     shutil.copytree(root / 'assets', project / 'assets')
     icons = project / 'output/menu_delivery/icons'
     shutil.copytree(root / 'output/menu_delivery/icons', icons)
@@ -49,7 +51,7 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     edits = {
         project / 'index.html': '\n<!-- hand-edited catalog -->\n',
         project / 'assets/css/base.css': '\n/* hand-edited style */\n',
-        project / 'assets/js/app.js': '\n// hand-edited script\n',
+        project / 'assets/main.tsx': '\n// hand-edited React entry\n',
     }
     for path, addition in edits.items():
         with path.open('a', encoding='utf-8') as file:
@@ -74,8 +76,8 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
             data = json.loads(menu_path.read_text(encoding='utf-8'))
             sources = [category['icon_svg'] for category in data['categories']]
             referenced = {(menu_path.parent / source).resolve() for source in sources}
-            assert len(parser.assets) == 6
-            assert all((entry.parent / asset.split('?', 1)[0]).is_file() for asset in parser.assets)
+            assert parser.assets == ['/assets/main.tsx']
+            assert all((entry.parent / asset.split('?', 1)[0].lstrip('/')).is_file() for asset in parser.assets)
         else:
             assert parser.sources
             referenced = {(entry.parent / source).resolve() for source in parser.sources}
@@ -87,4 +89,7 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
         assert archive.read('output/menu_delivery/menu.json') == (project / 'output/menu_delivery/menu.json').read_bytes()
         assert 'catalog.html' not in archive.namelist()
         assert 'web/index.html' not in archive.namelist()
+        assert 'vite.config.ts' in archive.namelist()
+        assert 'package-lock.json' in archive.namelist()
+        assert not any(name.startswith(('node_modules/', 'dist/')) for name in archive.namelist())
 print('PASS: data build preserves edited HTML/CSS/JS/SVG, one icon source, archive contains the same editable files')

@@ -16,7 +16,7 @@
   margin:12px 0;
 }
 .catalog-controls .category-nav {
-  position:static;
+  position:relative;
   margin-top:0;
 }
 .category-nav {
@@ -103,6 +103,13 @@
 .category-arrow:disabled {
   opacity:.3;
   cursor:default;
+}
+.category-prev {
+  position:absolute;
+  inset-inline-start:0;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:1;
 }
 .category-prev:disabled {
   visibility:hidden;

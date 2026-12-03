@@ -17,7 +17,7 @@
   border-radius:22px;
   background:#f0f4f1;
   color:#294D30;
-  font:600 14px/1.5 system-ui;
+  font:600 14px/1.5 var(--font-sans);
   cursor:pointer;
 }
 .cart-back:focus-visible,.cart-stepper button:focus-visible,.cart-return:focus-visible {
@@ -78,7 +78,7 @@
   border-radius:50%;
   background:transparent;
   color:#294D30;
-  font:400 23px/1 system-ui;
+  font:400 23px/1 var(--font-sans);
   cursor:pointer;
 }
 .cart-stepper button:hover {
@@ -153,7 +153,7 @@
   padding:10px 20px;
   background:#386641;
   color:white;
-  font:600 15px/1.5 system-ui;
+  font:600 15px/1.5 var(--font-sans);
   cursor:pointer;
 }
 .checkout-intro {
@@ -180,7 +180,7 @@
   border-radius:10px;
   background:white;
   color:#1e302c;
-  font:400 16px/1.5 system-ui;
+  font:400 16px/1.5 var(--font-sans);
 }
 .checkout-form>input:focus-visible,.checkout-form>select:focus-visible {
   outline:3px solid #b0731b;
@@ -204,7 +204,7 @@
   border-radius:10px;
   background:white;
   color:#1e302c;
-  font:400 16px/1.5 system-ui;
+  font:400 16px/1.5 var(--font-sans);
   resize:vertical;
 }
 .checkout-form>.checkout-wishes:focus-visible {

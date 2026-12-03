@@ -1,0 +1,84 @@
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import type { BasketItem, Product, Variant } from "@/lib/types";
+
+const itemKey = (item: BasketItem) =>
+  JSON.stringify([item.variant_id, item.notes]);
+function useBasketState() {
+  const [items, setItems] = useState<BasketItem[]>([]);
+  const quantity = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.price_minor * item.quantity,
+    0,
+  );
+  const quantities = useMemo(() => {
+    const result = new Map<string, number>();
+    for (const item of items)
+      result.set(
+        item.variant_id,
+        (result.get(item.variant_id) || 0) + item.quantity,
+      );
+    return result;
+  }, [items]);
+  function add(
+    product: Product,
+    variant: Variant,
+    quantity: number,
+    notes: string,
+  ) {
+    const item: BasketItem = {
+      product_id: product.id,
+      product_name: product.name,
+      variant_id: variant.id,
+      variant_name: variant.name,
+      price_minor: variant.price_minor,
+      portion: variant.portion,
+      notes: notes.trim(),
+      quantity,
+    };
+    const key = itemKey(item);
+    const previous = items.find((row) => itemKey(row) === key);
+    const next = { ...item, quantity: (previous?.quantity || 0) + quantity };
+    setItems((rows) =>
+      previous
+        ? rows.map((row) => (itemKey(row) === key ? next : row))
+        : [...rows, next],
+    );
+    window.dispatchEvent(
+      new CustomEvent("menu:add", {
+        detail: { ...next, added_quantity: quantity },
+      }),
+    );
+  }
+  function change(key: string, delta: number) {
+    setItems((rows) =>
+      rows
+        .map((row) =>
+          itemKey(row) === key
+            ? { ...row, quantity: row.quantity + delta }
+            : row,
+        )
+        .filter((row) => row.quantity > 0),
+    );
+  }
+  return { items, quantity, subtotal, quantities, add, change, itemKey };
+}
+const BasketContext = createContext<ReturnType<typeof useBasketState> | null>(
+  null,
+);
+export function BasketProvider({ children }: { children: ReactNode }) {
+  const basket = useBasketState();
+  return (
+    <BasketContext.Provider value={basket}>{children}</BasketContext.Provider>
+  );
+}
+export function useBasket() {
+  const basket = useContext(BasketContext);
+  if (!basket) throw new Error("BasketProvider is required");
+  return basket;
+}

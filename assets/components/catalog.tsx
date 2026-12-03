@@ -1,0 +1,492 @@
+import {
+  memo,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardHeader, CardContent } from "@/components/ui/card";
+import {
+  allergenLabel,
+  iconPath,
+  moneyLabel,
+  portionLabel,
+  reviewLabels,
+} from "@/lib/menu";
+import { useBasket } from "@/state/basket";
+import type { Menu, Product } from "@/lib/types";
+
+const normalize = (text: string) =>
+  text.toLocaleLowerCase("ru").replaceAll("ё", "е");
+const reducedMotion = () =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const ProductCard = memo(function ProductCard({
+  product,
+  hidden,
+  quantities,
+  onOpen,
+}: {
+  product: Product;
+  hidden: boolean;
+  quantities: Map<string, number>;
+  onOpen: (product: Product, card: HTMLElement) => void;
+}) {
+  return (
+    <Card asChild className="product-card">
+      <article
+        hidden={hidden}
+        data-product-id={product.id}
+        data-cats={product.category_ids.join(" ")}
+        tabIndex={0}
+        role="button"
+        aria-haspopup="dialog"
+        aria-label={"Открыть блюдо: " + product.name}
+        onClick={(event) => onOpen(product, event.currentTarget)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onOpen(product, event.currentTarget);
+          }
+        }}
+      >
+        <CardHeader>
+          <h2>{product.name}</h2>
+        </CardHeader>
+        <CardContent>
+          <ul>
+            {product.variants.map((variant) => {
+              const quantity = quantities.get(variant.id) || 0;
+              return (
+                <li className="variant-row" key={variant.id}>
+                  <span>
+                    {variant.name}
+                    <small
+                      className={
+                        !variant.portion || variant.portion.unit === "serving"
+                          ? "portion-missing"
+                          : ""
+                      }
+                    >
+                      {portionLabel(variant.portion)}
+                    </small>
+                  </span>
+                  <div className="variant-price">
+                    <b>{moneyLabel(variant.price_minor)}</b>
+                    <Badge
+                      className="cart-badge"
+                      data-variant-id={variant.id}
+                      hidden={!quantity}
+                      aria-label={"В корзине: " + quantity}
+                    >
+                      {quantity || ""}
+                    </Badge>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="flags">
+            {product.review_flags
+              .filter((flag) => reviewLabels[flag])
+              .map((flag) => (
+                <span className="flag" key={flag}>
+                  {reviewLabels[flag]}
+                </span>
+              ))}
+          </div>
+        </CardContent>
+      </article>
+    </Card>
+  );
+});
+
+export function Catalog({
+  menu,
+  loading,
+  error,
+  active,
+  onOpen,
+}: {
+  menu: Menu | null;
+  loading: boolean;
+  error: string;
+  active: boolean;
+  onOpen: (product: Product, card: HTMLElement) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [arrows, setArrows] = useState({ previous: false, next: false });
+  const controls = useRef<HTMLDivElement>(null),
+    strip = useRef<HTMLDivElement>(null);
+  const drag = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    left: number;
+    dragging: boolean;
+  } | null>(null);
+  const suppressClick = useRef(0);
+  const basket = useBasket();
+  const search = normalize(query.trim());
+  const index = useMemo(
+    () =>
+      new Map(
+        menu?.products.map((product) => [
+          product.id,
+          normalize(
+            [
+              product.name,
+              product.description,
+              ...product.variants.map(
+                (v) =>
+                  `${v.name} ${portionLabel(v.portion)} ${allergenLabel(v, menu)}`,
+              ),
+              ...product.review_flags.map((flag) => reviewLabels[flag] || ""),
+              ...product.category_ids.map(
+                (id) => menu.categories.find((c) => c.id === id)?.name,
+              ),
+            ].join(" "),
+          ),
+        ]),
+      ),
+    [menu],
+  );
+  const matches = useMemo(
+    () =>
+      new Set(
+        menu?.products
+          .filter((p) => index.get(p.id)!.includes(search))
+          .map((p) => p.id),
+      ),
+    [menu, index, search],
+  );
+  const visibleCategories = useMemo(
+    () =>
+      menu?.categories.filter((c) =>
+        menu.products.some(
+          (p) => p.category_ids.includes(c.id) && matches.has(p.id),
+        ),
+      ) || [],
+    [menu, matches],
+  );
+  const categoryKey = visibleCategories.map((c) => c.id).join(" ");
+
+  const updateArrows = useCallback(() => {
+    const node = strip.current;
+    if (!node) return;
+    const first = node.querySelector<HTMLElement>(
+      ".category-tab:not([hidden])",
+    );
+    const previous =
+      !!first &&
+      first.getBoundingClientRect().right <= node.getBoundingClientRect().left;
+    const next = node.scrollLeft + node.clientWidth < node.scrollWidth - 2;
+    setArrows((old) =>
+      old.previous === previous && old.next === next ? old : { previous, next },
+    );
+  }, []);
+  const reveal = useCallback(
+    (tab: HTMLElement) => {
+      const node = strip.current!;
+      const a = tab.getBoundingClientRect(),
+        r = node.getBoundingClientRect();
+      if (a.left < r.left + 8)
+        node.scrollBy({ left: a.left - r.left - 8, behavior: "instant" });
+      else if (a.right > r.right - 8)
+        node.scrollBy({ left: a.right - r.right + 8, behavior: "instant" });
+      updateArrows();
+    },
+    [updateArrows],
+  );
+  useLayoutEffect(() => {
+    if (!active || !menu || !controls.current) return;
+    let frame = 0;
+    const root = controls.current.parentElement!;
+    function sync() {
+      frame = 0;
+      if (document.documentElement.classList.contains("sheet-open")) return;
+      const visible = [
+        ...root.querySelectorAll<HTMLElement>(
+          ".category-section:not([hidden])",
+        ),
+      ];
+      if (!visible.length) {
+        setActiveCategory(null);
+        return;
+      }
+      const edge =
+        Math.max(
+          0,
+          controls.current!.querySelector("nav")!.getBoundingClientRect()
+            .bottom,
+        ) + 24;
+      let current = visible[0];
+      for (const section of visible) {
+        if (section.getBoundingClientRect().top <= edge) current = section;
+        else break;
+      }
+      const last = visible[visible.length - 1];
+      if (
+        innerHeight + scrollY >= document.documentElement.scrollHeight - 3 &&
+        last.getBoundingClientRect().top < innerHeight
+      )
+        current = last;
+      setActiveCategory(current.dataset.category!);
+    }
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    const measure = () => {
+      if (!controls.current?.offsetHeight) return;
+      document.documentElement.style.setProperty(
+        "--catalog-controls-height",
+        controls.current.offsetHeight + "px",
+      );
+      updateArrows();
+      queue();
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(controls.current);
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", measure);
+    };
+  }, [active, menu, categoryKey, updateArrows]);
+  useLayoutEffect(() => {
+    const tab = strip.current?.querySelector<HTMLElement>(
+      `.category-tab[data-category="${activeCategory}"]`,
+    );
+    if (tab && !tab.hidden) reveal(tab);
+    else updateArrows();
+  }, [activeCategory, categoryKey, reveal, updateArrows]);
+
+  function scrollCategory(id: string) {
+    const section = document.getElementById("category-" + id)!;
+    const style = getComputedStyle(document.documentElement);
+    const height =
+      parseFloat(style.getPropertyValue("--site-header-height")) || 0;
+    const currentOffset =
+      parseFloat(style.getPropertyValue("--site-header-offset")) || 0;
+    const baseTop =
+      section.getBoundingClientRect().top +
+      scrollY -
+      controls.current!.offsetHeight -
+      16;
+    const headerOffset =
+      baseTop < scrollY - 8
+        ? height
+        : baseTop > scrollY + 8
+          ? 0
+          : currentOffset;
+    window.scrollTo({
+      top: Math.max(0, baseTop - headerOffset),
+      behavior: reducedMotion() ? "instant" : "smooth",
+    });
+  }
+  function endDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (!drag.current || event.pointerId !== drag.current.id) return;
+    if (drag.current.dragging) suppressClick.current = performance.now() + 350;
+    drag.current = null;
+    event.currentTarget.classList.remove("is-dragging");
+    if (event.currentTarget.hasPointerCapture(event.pointerId))
+      event.currentTarget.releasePointerCapture(event.pointerId);
+  }
+  return (
+    <section
+      id="catalog-page"
+      className="site-page"
+      data-page="catalog"
+      hidden={!active}
+      aria-label="Каталог"
+    >
+      <div className="catalog-controls" ref={controls}>
+        <div className="bar">
+          <Input
+            id="q"
+            type="search"
+            aria-label="Поиск блюда"
+            placeholder="Найти блюдо или начинку"
+            disabled={loading || !menu}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
+        <nav
+          className="category-nav"
+          aria-label="Категории блюд"
+          hidden={!visibleCategories.length}
+        >
+          <Button
+            type="button"
+            variant="secondary"
+            className="category-arrow category-prev"
+            aria-label="Прокрутить категории влево"
+            disabled={!arrows.previous}
+            onClick={() =>
+              strip.current!.scrollBy({
+                left: -strip.current!.clientWidth * 0.7,
+                behavior: reducedMotion() ? "instant" : "smooth",
+              })
+            }
+          >
+            <ChevronLeft />
+          </Button>
+          <div
+            className="category-tabs"
+            ref={strip}
+            onScroll={updateArrows}
+            onPointerDown={(event) => {
+              if (event.pointerType === "mouse" && event.button === 0) {
+                suppressClick.current = 0;
+                drag.current = {
+                  id: event.pointerId,
+                  x: event.clientX,
+                  y: event.clientY,
+                  left: event.currentTarget.scrollLeft,
+                  dragging: false,
+                };
+              }
+            }}
+            onPointerMove={(event) => {
+              const state = drag.current;
+              if (!state || state.id !== event.pointerId) return;
+              const dx = event.clientX - state.x,
+                dy = event.clientY - state.y;
+              if (!state.dragging) {
+                if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+                state.dragging = true;
+                event.currentTarget.setPointerCapture(event.pointerId);
+                event.currentTarget.classList.add("is-dragging");
+              }
+              event.preventDefault();
+              event.currentTarget.scrollLeft = state.left - dx;
+            }}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            onLostPointerCapture={endDrag}
+            onClickCapture={(event) => {
+              if (
+                event.detail > 0 &&
+                performance.now() < suppressClick.current
+              ) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+            }}
+          >
+            {menu?.categories.map((category) => (
+              <a
+                className="category-tab"
+                key={category.id}
+                data-category={category.id}
+                href={"#category-" + category.id}
+                hidden={!visibleCategories.includes(category)}
+                aria-current={
+                  activeCategory === category.id ? "location" : undefined
+                }
+                draggable={false}
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollCategory(category.id);
+                }}
+                onKeyDown={(event) => {
+                  const tabs = [
+                    ...strip.current!.querySelectorAll<HTMLAnchorElement>(
+                      ".category-tab:not([hidden])",
+                    ),
+                  ];
+                  let i = tabs.indexOf(event.currentTarget);
+                  if (event.key === "ArrowRight") i = (i + 1) % tabs.length;
+                  else if (event.key === "ArrowLeft")
+                    i = (i - 1 + tabs.length) % tabs.length;
+                  else if (event.key === "Home") i = 0;
+                  else if (event.key === "End") i = tabs.length - 1;
+                  else return;
+                  event.preventDefault();
+                  tabs[i].focus({ preventScroll: true });
+                  reveal(tabs[i]);
+                }}
+              >
+                {category.name}
+              </a>
+            ))}
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            className="category-arrow category-next"
+            aria-label="Прокрутить категории вправо"
+            disabled={!arrows.next}
+            onClick={() =>
+              strip.current!.scrollBy({
+                left: strip.current!.clientWidth * 0.7,
+                behavior: reducedMotion() ? "instant" : "smooth",
+              })
+            }
+          >
+            <ChevronRight />
+          </Button>
+        </nav>
+      </div>
+      <div id="count" role="status" aria-live="polite" hidden={!search}>
+        {search && `Найдено: ${matches.size} / ${menu?.products.length || 0}`}
+      </div>
+      <p id="catalog-error" role="alert" hidden={!error}>
+        {error}
+      </p>
+      <div id="catalog" aria-busy={loading}>
+        {menu?.categories.map((category) => (
+          <section
+            id={"category-" + category.id}
+            data-category={category.id}
+            className="category-section"
+            key={category.id}
+            hidden={!visibleCategories.includes(category)}
+            aria-labelledby={"category-title-" + category.id}
+          >
+            <h2
+              className="category-heading"
+              id={"category-title-" + category.id}
+            >
+              <img
+                className="category-icon"
+                src={iconPath(category.icon_svg)}
+                width={30}
+                height={30}
+                alt=""
+              />
+              <span>{category.name}</span>
+            </h2>
+            <div className="grid">
+              {menu.products
+                .filter((p) => p.category_ids.includes(category.id))
+                .map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    hidden={!matches.has(product.id)}
+                    quantities={basket.quantities}
+                    onOpen={onOpen}
+                  />
+                ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p id="empty" hidden={!menu || matches.size > 0}>
+        По запросу ничего не найдено.
+      </p>
+    </section>
+  );
+}

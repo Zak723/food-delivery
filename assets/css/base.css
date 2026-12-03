@@ -5,7 +5,7 @@ body {
   margin:0;
   background:#f3f5f3;
   color:#1e302c;
-  font:16px/1.5 system-ui,sans-serif;
+  font:16px/1.5 var(--font-sans);
 }
 .catalog-intro {
   padding:24px max(20px,calc((100vw - 1280px)/2));
@@ -52,12 +52,6 @@ label {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
   gap:18px;
-}
-article {
-  background:white;
-  border:1px solid #dde5e0;
-  border-radius:16px;
-  padding:24px;
 }
 article[hidden] {
   display:none;
@@ -258,9 +252,6 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
 .grid>article .dish-description,.grid>article .allergen-text,.grid>article .meta {
   display:none;
 }
-article h2 {
-  margin-bottom:0;
-}
 .variant-row {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -294,10 +285,4 @@ article h2 {
   height:22px;
   flex:none;
   color:currentColor;
-}
-.grid>article>ul {
-  margin-bottom:0;
-}
-.grid>article>h2 {
-  margin-top:0;
 }

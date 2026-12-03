@@ -6,11 +6,12 @@ const { chromium } = require('playwright');
 
 (async () => {
   const root = path.resolve(__dirname, '..');
+  const webRoot = path.join(root, 'dist');
   const contentTypes = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml' };
   const server = http.createServer((request, response) => {
     const url = new URL(request.url, 'http://localhost');
-    const file = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
-    if (!file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
+    const file = path.resolve(webRoot, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+    if (!file.startsWith(webRoot + path.sep)) { response.writeHead(403).end(); return; }
     fs.readFile(file, (error, data) => {
       if (error) { response.writeHead(404).end(); return; }
       response.writeHead(200, { 'Content-Type': contentTypes[path.extname(file)] || 'application/octet-stream' });
@@ -50,9 +51,9 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#q').inputValue(), 'Солянка');
     await navigation.getByRole('link', { name: 'FAQ', exact: true }).click();
     await page.locator('#faq-page').waitFor({ state: 'visible' });
-    await page.locator('.allergen-notice summary').click();
+    await page.locator('.allergen-notice').getByRole('button').click();
     await page.locator('.allergen-notice a[href="#research-sources"]').click();
-    await page.waitForFunction(() => document.querySelector('#research-sources').open);
+    await page.waitForFunction(() => document.querySelector('#research-sources').dataset.state === 'open');
     assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'FAQ');
     await page.getByRole('link', { name: 'Войти в личный кабинет', exact: true }).click();
     await page.locator('#login-page').waitFor({ state: 'visible' });
@@ -106,6 +107,8 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('#category-title-soups').evaluate(node => node.getBoundingClientRect().top >= document.querySelector('.catalog-controls').getBoundingClientRect().bottom), true);
     }
     assert.equal(await page.locator('.category-prev').isVisible(), false);
+    const tabsLeft=await page.locator('.category-tabs').evaluate(strip=>strip.getBoundingClientRect().left);
+    assert.equal(tabsLeft,await page.locator('.category-nav').evaluate(nav=>nav.getBoundingClientRect().left));
     await page.locator('.category-tabs').evaluate(strip => {
       strip.scrollLeft=strip.querySelector('.category-tab:not([hidden])').offsetWidth/2;
     });
@@ -113,17 +116,18 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.category-prev').isVisible(), false);
     await page.locator('.category-next').click();
     await page.locator('.category-prev').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('.category-tabs').evaluate(strip=>strip.getBoundingClientRect().left),tabsLeft);
     assert.equal(await page.locator('.category-tab[aria-current]').getAttribute('data-category'), 'soups');
     await page.locator('.category-prev').click();
     await page.locator('.category-prev').waitFor({ state: 'hidden' });
     assert.equal(await page.locator('.category-prev').isVisible(), false);
     await page.locator('.category-tab[data-category="meat"]').click();
     await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'meat');
-    assert.equal(await page.locator('.category-prev').isVisible(), true);
+    await page.locator('.category-prev').waitFor({ state: 'visible' });
     assert.equal(await page.locator('.category-prev').isEnabled(), true);
     await page.locator('.category-tab[data-category="soups"]').click();
     await page.waitForFunction(() => document.querySelector('.category-tab[aria-current]')?.dataset.category === 'soups');
-    assert.equal(await page.locator('.category-prev').isVisible(), false);
+    await page.locator('.category-prev').waitFor({ state: 'hidden' });
     await page.setViewportSize({ width: 414, height: 1000 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForFunction(() => scrollY === 0 && !document.querySelector('.site-header').classList.contains('is-scroll-hidden'));
@@ -151,6 +155,7 @@ const { chromium } = require('playwright');
       const card = page.locator('.grid > article').filter({ has: page.getByRole('heading', { name, exact: true }) }).first();
       await card.click();
       const sheet = page.locator('#dish-sheet');
+      assert.equal(await page.locator('.order-button').isHidden(), true);
       assert.equal(await sheet.locator('.dish-description').isVisible(), true);
       assert.equal(await sheet.locator('.allergen-text:visible').count() > 0, true);
       if (variant !== null) await sheet.getByRole('radio').nth(variant).check();
@@ -215,7 +220,9 @@ const { chromium } = require('playwright');
     }
     await page.keyboard.press('Escape');
     await page.locator('.order-button').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => document.activeElement === document.querySelector('.order-button'));
     await page.locator('#q').fill('');
+    await page.locator('#category-hot').waitFor({ state: 'visible' });
     await page.locator('#category-hot').evaluate(section => {
       window.scrollTo(0, section.getBoundingClientRect().top + scrollY - document.querySelector('.catalog-controls').offsetHeight - 16);
     });
@@ -225,18 +232,17 @@ const { chromium } = require('playwright');
     assert.equal(data.products.length, 304);
     assert.equal(data.products.every(product => product.description.length <= 120), true);
     // The editable index references the only CSS/JS files and canonical SVGs.
-    assert.equal(await page.locator('style, script:not([src])').count(), 0);
+    assert.equal(/<style|<script(?![^>]*\bsrc=)/.test(fs.readFileSync(path.join(root, 'index.html'), 'utf8')), false);
     if (await page.locator('#menu-stats').count()) {
       assert.match(await page.locator('#menu-stats').innerText(), /304 блюд · 346 вариантов покупки · 14 категорий/);
     }
-    assert.deepEqual(await page.locator('link[rel="stylesheet"], script[src]').evaluateAll(nodes => nodes.map(node => (node.getAttribute('href') || node.getAttribute('src')).split('?')[0])), [
-      'assets/css/base.css', 'assets/css/categories.css', 'assets/css/dish.css', 'assets/css/cart.css', 'assets/css/site.css', 'assets/js/app.js',
-    ]);
+    assert.equal(await page.locator('link[rel="stylesheet"]').count(), 1);
+    assert.equal(await page.locator('script[src]').count(), 1);
     const expectedIcons = data.categories.map(category => `${baseURL}/output/menu_delivery/${category.icon_svg}`).sort();
     assert.deepEqual(await page.locator('.category-heading > img').evaluateAll(images => images.map(image => image.src).sort()), expectedIcons);
     assert.deepEqual(errors, []);
     // Removing optional review controls and header statistics must not stop startup.
-    const minimalHTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
+    const minimalHTML = fs.readFileSync(path.join(webRoot, 'index.html'), 'utf8')
       .replace(/<input\b[^>]*id="issues"[^>]*>/g, '')
       .replace(/<p\b[^>]*id="menu-stats"[^>]*>.*?<\/p>/gs, '');
     await page.route('**/index.html', route => route.fulfill({ contentType: 'text/html', body: minimalHTML }));
@@ -247,7 +253,50 @@ const { chromium } = require('playwright');
     await page.locator('#q').fill('Солянка');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
     await page.locator('#dish-sheet').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#dish-sheet [data-slot="sheet-title"]').innerText(), 'Солянка');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => !!document.activeElement.closest('#dish-sheet')), true);
     await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Солянка');
+    // Same option and trimmed wishes merge; different wishes stay separate.
+    for (const notes of [' без лука ', 'без лука', 'Соус отдельно']) {
+      await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+      assert.equal(await page.locator('.quantity-compact').innerText(), '1×');
+      assert.equal(await page.getByLabel('Пожелания к блюду').inputValue(), '');
+      await page.getByLabel('Пожелания к блюду').fill(notes);
+      await page.locator('#dish-sheet .sheet-add').click();
+      await page.locator('.order-button').waitFor({ state: 'visible' });
+    }
+    assert.equal(await page.locator('.cart-badge:visible').innerText(), '3');
+    await page.locator('.order-button').click();
+    assert.equal(await page.locator('.cart-item').count(), 2);
+    await page.locator('.cart-continue').click();
+    await page.getByRole('radio', { name: 'Наличные курьеру', exact: true }).check();
+    const addressField = page.getByLabel('Куда доставить', { exact: true });
+    await addressField.fill('Atlantis, Main 5');
+    await page.locator('.checkout-submit').click();
+    assert.equal(await addressField.evaluate(input => input.checkValidity()), false);
+    await addressField.fill('Ларнака');
+    await page.locator('.checkout-submit').click();
+    assert.equal(await addressField.evaluate(input => input.checkValidity()), false);
+    await addressField.fill('Ларнака, Main 5');
+    await page.evaluate(() => window.addEventListener('menu:checkout', event => { window.checkoutResult = event.detail; }));
+    await page.locator('.checkout-submit').click();
+    const withNotes = await page.evaluate(() => window.checkoutResult);
+    assert.equal(withNotes.total_minor, 3700);
+    assert.deepEqual(withNotes.items.map(item => [item.quantity, item.notes]), [[2, 'без лука'], [1, 'Соус отдельно']]);
+    await page.getByRole('button', { name: /В корзину/ }).click();
+    for (let i = 0; i < 3; i++) await page.locator('.cart-item button[data-delta="-1"]').first().click();
+    assert.equal(await page.locator('.cart-empty').isVisible(), true);
+    assert.equal(await page.locator('.cart-continue').count(), 0);
+    await page.locator('.cart-return').click();
+    assert.equal(await page.locator('.order-button').isHidden(), true);
+    assert.equal(await page.locator('.cart-badge:visible').count(), 0);
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Солянка');
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    await page.locator('#dish-sheet').waitFor({ state: 'visible' });
+    await page.mouse.click(5, 5);
+    await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
     assert.deepEqual(errors, []);
     // Failed data requests show feedback instead of a permanently empty catalog.
     await page.route('**/menu.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));

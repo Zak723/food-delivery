@@ -440,12 +440,13 @@ report=f'''КАТАЛОГ ДОСТАВКИ — ПОДГОТОВКА К ИМПО�
 
 ФАЙЛЫ
 menu.json — основной импортируемый каталог, UTF-8.
-index.html в корне проекта / архива — единственная редактируемая страница каталога.
-assets/ в корне — единственные файлы стилей CSS и модулей JavaScript.
-Скрипт подготовки данных не перезаписывает index.html, CSS, JavaScript и SVG.
+index.html в корне проекта / архива — единственная HTML-точка входа приложения.
+assets/ в корне — исходники React, компонентов shadcn/ui, TypeScript и CSS.
+Скрипт подготовки данных не перезаписывает index.html, React, CSS, JavaScript и SVG.
 menu.json в output/menu_delivery/ — источник данных интерфейса.
-Для просмотра запустите HTTP-сервер: python -m http.server 8080.
-Откройте http://localhost:8080/ из корня проекта или распакованного архива.
+Для просмотра нужны Node.js 22.12+ и npm: npm ci, затем npm run dev.
+Откройте http://127.0.0.1:8080/ из корня проекта или распакованного архива.
+ZIP содержит исходники. Для публикации выполните npm run build и используйте dist/.
 review.json — список пропусков и неоднозначностей с ID карточек и страницами.
 README.txt — эта инструкция и анализ.
 
@@ -535,10 +536,12 @@ for p in products:
 assert next(p for p in products if p['name']=='Сосиска в тесте')['category_ids']==['bakery','kids']
 assert [v['price_minor'] for p in products if p['name']=='Блины с начинкой' for v in p['variants']]==[120,150,120,120,100,150,120,150,100,100,100,150]
 with zipfile.ZipFile(ROOT/'output/menu_delivery.zip','w',zipfile.ZIP_DEFLATED) as z:
-    # Package the existing editable interface without generating another HTML copy.
-    z.write(ROOT/'index.html','index.html')
-    for folder in [ROOT/'assets',OUT]:
+    # Source archive: no compiled HTML copy, dependencies or temporary files.
+    for name in ['index.html','package.json','package-lock.json','components.json','tsconfig.json','vite.config.ts','README.md']:
+        file=ROOT/name
+        if file.is_file(): z.write(file,name)
+    for folder in [ROOT/'assets',ROOT/'scripts',ROOT/'source',OUT]:
         for f in folder.rglob('*'):
-            if f.is_file(): z.write(f,f.relative_to(ROOT))
+            if f.is_file() and '__pycache__' not in f.parts: z.write(f,f.relative_to(ROOT))
 print(json.dumps(stats,ensure_ascii=False))
 print('Products by source page:',dict(sorted(Counter(p['source_pages'][0] for p in products).items())))

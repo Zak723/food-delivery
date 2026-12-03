@@ -144,7 +144,7 @@ html[data-page="catalog"] .site-header.is-scroll-hidden {
   border-radius:24px;
   background:#e4ece6;
   color:#50655d;
-  font:600 16px/1.5 system-ui;
+  font:600 16px/1.5 var(--font-sans);
   cursor:default;
 }
 .login-return {

@@ -1,0 +1,486 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { ResponsiveSheet } from "./responsive-sheet";
+import { useBasket } from "@/state/basket";
+import {
+  addressWords,
+  amountRange,
+  basketMeasures,
+  deliveryDays,
+  moneyLabel,
+  resolveZone,
+  zoneAliases,
+} from "@/lib/menu";
+import type { DeliveryZone } from "@/lib/types";
+
+const timeNote = "Доставка после 18:00 зимой";
+
+export function OrderButton({ onClick }: { onClick: () => void }) {
+  const { quantity, subtotal } = useBasket();
+  const [counter, setCounter] = useState({
+    value: quantity,
+    previous: quantity,
+  });
+  if (counter.value !== quantity)
+    setCounter({ value: quantity, previous: counter.value });
+  useEffect(() => {
+    document.documentElement.classList.toggle("has-order", quantity > 0);
+    return () => document.documentElement.classList.remove("has-order");
+  }, [quantity]);
+  return (
+    <Button
+      className="order-button"
+      hidden={!quantity}
+      aria-haspopup="dialog"
+      onClick={onClick}
+      aria-label={`Посмотреть заказ. Количество: ${quantity}. Стоимость блюд: ${moneyLabel(subtotal)}`}
+    >
+      <span className="order-button-count" key={counter.value}>
+        <span
+          className="order-count-value"
+          data-animate={counter.previous > 0 && counter.previous !== quantity}
+        >
+          {quantity}
+        </span>
+        {counter.previous > 0 && counter.previous !== quantity && (
+          <span className="order-count-previous" aria-hidden="true">
+            {counter.previous}
+          </span>
+        )}
+      </span>
+      <span>ПОСМОТРЕТЬ ЗАКАЗ</span>
+      <span className="order-button-price">{moneyLabel(subtotal)}</span>
+    </Button>
+  );
+}
+
+export function Order({
+  open,
+  onOpenChange,
+  zones,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  zones: DeliveryZone[];
+}) {
+  const basket = useBasket();
+  const [step, setStep] = useState<"cart" | "checkout">("cart");
+  const [address, setAddress] = useState(""),
+    [courier, setCourier] = useState(""),
+    [wishes, setWishes] = useState("");
+  const [payment, setPayment] = useState(""),
+    [date, setDate] = useState(""),
+    [message, setMessage] = useState("");
+  const [days, setDays] = useState(deliveryDays);
+  const addressInput = useRef<HTMLInputElement>(null);
+  const cartItems = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    setStep("cart");
+    setMessage("");
+    const next = deliveryDays();
+    setDays(next);
+    setDate((current) =>
+      next.some((day) => day.value === current) ? current : next[0].value,
+    );
+  }, [open]);
+  const zone = resolveZone(address, zones);
+  const total = zone ? basket.subtotal + zone.fee_minor : null;
+  const checkout = step === "checkout";
+  const { sums, incomplete } = basketMeasures(basket.items);
+  const tariffs = new Map<number, string[]>();
+  for (const zone of zones)
+    tariffs.set(zone.fee_minor, [
+      ...(tariffs.get(zone.fee_minor) || []),
+      zone.city,
+    ]);
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!zone) {
+      addressInput.current!.setCustomValidity(
+        "Укажите один город доставки: Никосия, Ларнака, Лимассол или Пафос.",
+      );
+      addressInput.current!.reportValidity();
+      return;
+    }
+    if (
+      !addressWords(address).filter(
+        (word) =>
+          !zoneAliases(zone).includes(word) && !["г", "город"].includes(word),
+      ).length
+    ) {
+      addressInput.current!.setCustomValidity(
+        "Добавьте к городу улицу, дом и при необходимости квартиру.",
+      );
+      addressInput.current!.reportValidity();
+      return;
+    }
+    if (!event.currentTarget.reportValidity() || !basket.items.length) return;
+    const request = {
+      items: basket.items.map((item) => ({ ...item })),
+      address: address.trim(),
+      city: zone.city,
+      delivery_date: date,
+      delivery_time_note: timeNote,
+      courier_instructions: courier.trim(),
+      payment,
+      wishes: wishes.trim(),
+      subtotal_minor: basket.subtotal,
+      delivery_fee_minor: zone.fee_minor,
+      total_minor: basket.subtotal + zone.fee_minor,
+      currency: "EUR",
+    };
+    window.dispatchEvent(new CustomEvent("menu:checkout", { detail: request }));
+    setMessage(
+      "Данные заказа подготовлены. Адрес, дата, оплата и пожелания сохранены в текущем заказе.",
+    );
+    requestAnimationFrame(() =>
+      document
+        .querySelector(".checkout-message")
+        ?.scrollIntoView({
+          block: "nearest",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        }),
+    );
+  }
+  function changeQuantity(key: string, delta: number) {
+    basket.change(key, delta);
+    requestAnimationFrame(() => {
+      const row = [
+        ...(cartItems.current?.querySelectorAll<HTMLElement>(".cart-item") ||
+          []),
+      ].find((row) => row.dataset.cartKey === key);
+      const target =
+        row?.querySelector<HTMLButtonElement>(
+          `button[data-delta="${delta}"]`,
+        ) ||
+        cartItems.current?.querySelector<HTMLButtonElement>("button") ||
+        document.querySelector<HTMLButtonElement>(".cart-return");
+      target?.focus({ preventScroll: true });
+    });
+  }
+  return (
+    <ResponsiveSheet
+      id="order-sheet"
+      open={open}
+      onOpenChange={onOpenChange}
+      title={checkout ? "Адрес и оплата" : "Корзина"}
+      returnFocus={document.querySelector(".order-button")}
+      back={
+        checkout ? (
+          <Button
+            variant="secondary"
+            className="cart-back"
+            onClick={() => setStep("cart")}
+          >
+            ← В корзину
+          </Button>
+        ) : undefined
+      }
+      footer={
+        checkout ? (
+          <div className="sheet-footer checkout-footer">
+            <Button
+              type="submit"
+              form="checkout-form"
+              className="sheet-add checkout-submit"
+            >
+              <span>Оформить заказ</span>
+              <span className="checkout-total">
+                {total === null ? "—" : moneyLabel(total)}
+              </span>
+            </Button>
+          </div>
+        ) : (
+          basket.items.length > 0 && (
+            <div className="sheet-footer cart-footer">
+              <Button
+                className="sheet-add cart-continue"
+                onClick={() => {
+                  setStep("checkout");
+                  setMessage("");
+                }}
+              >
+                <span>Продолжить</span>
+                <span className="cart-continue-price">
+                  {moneyLabel(basket.subtotal)}
+                </span>
+              </Button>
+            </div>
+          )
+        )
+      }
+    >
+      <div className="cart-view" hidden={checkout}>
+        <div className="order-items" ref={cartItems}>
+          {basket.items.map((item) => (
+            <div
+              className="cart-item"
+              data-cart-key={basket.itemKey(item)}
+              key={basket.itemKey(item)}
+            >
+              <div>
+                <h3>{item.product_name}</h3>
+                {item.variant_name !== "Стандарт" && <p>{item.variant_name}</p>}
+                <small>
+                  {moneyLabel(item.price_minor)} /{" "}
+                  {item.portion
+                    ? amountRange(
+                        item.portion.min,
+                        item.portion.max,
+                        item.portion.unit,
+                      )
+                    : "Фасовка не указана"}
+                </small>
+                {item.notes && <p>Пожелания: {item.notes}</p>}
+              </div>
+              <div className="cart-item-right">
+                <b
+                  className="cart-line-price"
+                  aria-label={
+                    "Стоимость позиции: " +
+                    moneyLabel(item.price_minor * item.quantity)
+                  }
+                >
+                  {moneyLabel(item.price_minor * item.quantity)}
+                </b>
+                <div
+                  className="cart-stepper"
+                  role="group"
+                  aria-label={
+                    "Количество: " +
+                    item.product_name +
+                    (item.variant_name === "Стандарт"
+                      ? ""
+                      : " · " + item.variant_name)
+                  }
+                >
+                  <Button
+                    variant="ghost"
+                    data-delta="-1"
+                    aria-label={"Уменьшить количество: " + item.product_name}
+                    onClick={() => changeQuantity(basket.itemKey(item), -1)}
+                  >
+                    −
+                  </Button>
+                  <output aria-label="Количество">{item.quantity}</output>
+                  <Button
+                    variant="ghost"
+                    data-delta="1"
+                    aria-label={"Увеличить количество: " + item.product_name}
+                    onClick={() => changeQuantity(basket.itemKey(item), 1)}
+                  >
+                    +
+                  </Button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="cart-empty" hidden={!!basket.items.length}>
+          <h3>Корзина пуста</h3>
+          <p>Выберите что-нибудь вкусное из меню.</p>
+          <Button className="cart-return" onClick={() => onOpenChange(false)}>
+            К меню
+          </Button>
+        </div>
+        <div className="cart-summary" hidden={!basket.items.length}>
+          <dl>
+            <div>
+              <dt>Суммарный вес</dt>
+              <dd className="cart-weight">
+                {sums.g.max ? amountRange(sums.g.min, sums.g.max, "g") : "—"}
+              </dd>
+            </div>
+            <div>
+              <dt>Суммарный объём</dt>
+              <dd className="cart-volume">
+                {sums.ml.max
+                  ? amountRange(sums.ml.min, sums.ml.max, "ml")
+                  : "—"}
+              </dd>
+            </div>
+            <div className="cart-pieces-row" hidden={!sums.piece.max}>
+              <dt>Штучные блюда</dt>
+              <dd className="cart-pieces">
+                {amountRange(sums.piece.min, sums.piece.max, "piece")}
+              </dd>
+            </div>
+            <div className="cart-cost">
+              <dt>Стоимость блюд</dt>
+              <dd className="cart-subtotal">{moneyLabel(basket.subtotal)}</dd>
+            </div>
+          </dl>
+          <p className="cart-summary-note">
+            {incomplete
+              ? "Суммы рассчитаны по известной фасовке. У части блюд вес или объём не указан."
+              : "Вес и объём рассчитаны по указанной в меню фасовке."}
+          </p>
+        </div>
+      </div>
+      <div className="checkout-view" hidden={!checkout}>
+        <p className="checkout-intro">
+          Укажите адрес доставки и выберите, как вам удобнее оплатить заказ.
+        </p>
+        <form
+          className="checkout-form"
+          id="checkout-form"
+          onSubmit={submit}
+          onInput={() => setMessage("")}
+        >
+          <Label className="checkout-section-title" htmlFor="delivery-address">
+            Куда доставить
+          </Label>
+          <Input
+            ref={addressInput}
+            id="delivery-address"
+            name="address"
+            autoComplete="street-address"
+            placeholder="Город, улица, дом, квартира"
+            list="delivery-address-suggestions"
+            aria-describedby="delivery-tariffs"
+            required
+            value={address}
+            onChange={(event) => {
+              event.target.setCustomValidity("");
+              setAddress(event.target.value);
+            }}
+          />
+          <datalist id="delivery-address-suggestions">
+            {zones.map((zone) => (
+              <option key={zone.city} value={zone.city + ", "} />
+            ))}
+          </datalist>
+          <div className="address-delivery">
+            <span className="address-delivery-label">
+              {zone ? "Доставка · " + zone.city : "Стоимость доставки"}
+            </span>
+            <strong className="address-delivery-price">
+              {zone ? moneyLabel(zone.fee_minor) : "—"}
+            </strong>
+          </div>
+          <p className="delivery-tariffs" id="delivery-tariffs">
+            {[...tariffs]
+              .map(
+                ([fee, cities]) => cities.join(", ") + " — " + moneyLabel(fee),
+              )
+              .join(" · ")}
+          </p>
+          <Label
+            className="checkout-section-title"
+            htmlFor="courier-instructions"
+          >
+            Инструкции для курьера
+          </Label>
+          <Input
+            id="courier-instructions"
+            name="courier-instructions"
+            placeholder="Например, код домофона или как найти вход"
+            value={courier}
+            onChange={(event) => setCourier(event.target.value)}
+          />
+          <fieldset className="delivery-date">
+            <legend>Когда доставить</legend>
+            <RadioGroup
+              className="delivery-days"
+              name="delivery-date"
+              value={date}
+              onValueChange={setDate}
+              required
+              aria-label="Когда доставить"
+            >
+              {days.map((day) => (
+                <label
+                  className="delivery-day"
+                  htmlFor={"day-" + day.value}
+                  key={day.value}
+                >
+                  <RadioGroupItem
+                    id={"day-" + day.value}
+                    value={day.value}
+                    aria-label={day.label}
+                  />
+                  <span className="delivery-day-weekday">{day.weekday}</span>
+                  <span className="delivery-day-number">{day.number}</span>
+                  <span className="delivery-day-month">{day.month}</span>
+                </label>
+              ))}
+            </RadioGroup>
+          </fieldset>
+          <p className="delivery-time-notice">{timeNote}</p>
+          <fieldset className="payment-options">
+            <legend>Способ оплаты</legend>
+            <RadioGroup
+              name="payment"
+              value={payment}
+              onValueChange={setPayment}
+              required
+              aria-label="Способ оплаты"
+            >
+              {[
+                ["revolut", "Револют"],
+                ["cash", "Наличные курьеру"],
+              ].map(([value, name]) => (
+                <label
+                  className="payment-choice"
+                  htmlFor={"payment-" + value}
+                  key={value}
+                >
+                  <span>{name}</span>
+                  <RadioGroupItem
+                    id={"payment-" + value}
+                    value={value}
+                    aria-label={name}
+                  />
+                </label>
+              ))}
+            </RadioGroup>
+          </fieldset>
+          <Label className="checkout-section-title" htmlFor="checkout-wishes">
+            Пожелания
+          </Label>
+          <Textarea
+            className="checkout-wishes"
+            id="checkout-wishes"
+            name="wishes"
+            rows={3}
+            placeholder="Например, позвоните перед доставкой"
+            value={wishes}
+            onChange={(event) => setWishes(event.target.value)}
+          />
+        </form>
+        <p className="checkout-message" role="status" hidden={!message}>
+          {message}
+        </p>
+        <div className="cart-summary">
+          <dl>
+            <div>
+              <dt>Блюда</dt>
+              <dd className="checkout-subtotal">
+                {moneyLabel(basket.subtotal)}
+              </dd>
+            </div>
+            <div>
+              <dt>Доставка</dt>
+              <dd className="checkout-delivery">
+                {zone ? moneyLabel(zone.fee_minor) : "Укажите город в адресе"}
+              </dd>
+            </div>
+            <div className="cart-cost">
+              <dt>Итого с доставкой</dt>
+              <dd className="checkout-total">
+                {total === null ? "—" : moneyLabel(total)}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </ResponsiveSheet>
+  );
+}

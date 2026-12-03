@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: #fff;
+  --color-secondary: #e8f0eb;
+  --color-secondary-foreground: #294d30;
+  --color-muted: #f3f5f3;
+  --color-muted-foreground: #50655d;
+  --color-accent: #e8f0eb;
+  --color-accent-foreground: #294d30;
+  --color-destructive: #a12f22;
+  --color-border: var(--border);
+  --color-input: #9baea7;
+  --color-ring: #b0731b;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #f3f5f3;
+  --foreground: #1e302c;
+  --card: #fff;
+  --primary: #386641;
+  --border: oklch(0.922 0 0);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}

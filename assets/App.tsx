@@ -1,0 +1,197 @@
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { Button } from "@/components/ui/button";
+import { Catalog } from "@/components/catalog";
+import { DishDetails } from "@/components/dish-details";
+import { Order, OrderButton } from "@/components/order";
+import { InformationPages } from "@/components/information-pages";
+import { useHeader } from "@/hooks/use-header";
+import { BasketProvider } from "@/state/basket";
+import { menuPath } from "@/lib/menu";
+import type { Menu, Product, Route } from "@/lib/types";
+
+const siteTitle = "Славянская еда от Инны Высочин";
+const routeLabels = {
+  catalog: "Каталог",
+  delivery: "Доставка",
+  faq: "FAQ",
+  login: "Вход",
+};
+function readRoute(): Route {
+  const hash = location.hash.slice(1);
+  return hash === "research-sources"
+    ? "faq"
+    : Object.hasOwn(routeLabels, hash)
+      ? (hash as Route)
+      : "catalog";
+}
+function Shop() {
+  const [route, setRoute] = useState(readRoute),
+    [hash, setHash] = useState(location.hash);
+  const [menu, setMenu] = useState<Menu | null>(null),
+    [error, setError] = useState(""),
+    [loading, setLoading] = useState(true);
+  const [dish, setDish] = useState<{
+    product: Product;
+    card: HTMLElement;
+  } | null>(null);
+  const [orderOpen, setOrderOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const currentRoute = useRef(route),
+    scrollPositions = useRef(new Map<Route, number>());
+  const focusHeading = useRef(false);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle(
+      "sheet-open",
+      !!dish || orderOpen,
+    );
+    return () => document.documentElement.classList.remove("sheet-open");
+  }, [dish, orderOpen]);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.page = route;
+    document.title =
+      route === "catalog" ? siteTitle : routeLabels[route] + " — " + siteTitle;
+    window.scrollTo({
+      top: scrollPositions.current.get(route) || 0,
+      behavior: "instant",
+    });
+    if (focusHeading.current)
+      document
+        .querySelector<HTMLElement>(
+          route === "catalog" ? ".catalog-intro h1" : `#${route}-page h1`,
+        )
+        ?.focus({ preventScroll: true });
+  }, [route]);
+  useHeader(header, route);
+  useEffect(() => {
+    function navigate() {
+      scrollPositions.current.set(currentRoute.current, scrollY);
+      const next = readRoute();
+      currentRoute.current = next;
+      focusHeading.current = true;
+      setRoute(next);
+      setHash(location.hash);
+    }
+    window.addEventListener("hashchange", navigate);
+    return () => window.removeEventListener("hashchange", navigate);
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch(menuPath, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (!response.ok)
+          throw new Error("Menu request failed: " + response.status);
+        const data: Menu = await response.json();
+        if (
+          !Array.isArray(data.products) ||
+          !Array.isArray(data.categories) ||
+          !data.service?.delivery_zones ||
+          !data.allergen_taxonomy
+        )
+          throw new Error("Invalid menu data");
+        setMenu(data);
+        setError("");
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        console.error("Не удалось открыть меню:", error);
+        setError(
+          "Не удалось загрузить меню. Обновите страницу или попробуйте позже.",
+        );
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, []);
+  const openDish = useCallback(
+    (product: Product, card: HTMLElement) => setDish({ product, card }),
+    [],
+  );
+  return (
+    <>
+      <header className="site-header" ref={header}>
+        <div className="site-header-inner">
+          <nav className="site-nav" aria-label="Основная навигация">
+            {(["catalog", "delivery", "faq"] as const).map((name) => (
+              <Button asChild variant="ghost" key={name}>
+                <a
+                  href={"#" + name}
+                  aria-current={route === name ? "page" : undefined}
+                >
+                  {routeLabels[name]}
+                </a>
+              </Button>
+            ))}
+          </nav>
+          <Button asChild variant="ghost">
+            <a
+              className="account-link"
+              href="#login"
+              aria-label="Войти в личный кабинет"
+              title="Войти в личный кабинет"
+              aria-current={route === "login" ? "page" : undefined}
+            >
+              <img
+                src="/output/menu_delivery/icons/account.svg"
+                width={24}
+                height={24}
+                alt=""
+              />
+            </a>
+          </Button>
+        </div>
+      </header>
+      <div
+        className="catalog-intro"
+        id="catalog-intro"
+        hidden={route !== "catalog"}
+      >
+        <h1 tabIndex={-1}>{siteTitle}</h1>
+      </div>
+      <main id="main-content">
+        <Catalog
+          menu={menu}
+          loading={loading}
+          error={error}
+          active={route === "catalog"}
+          onOpen={openDish}
+        />
+        <InformationPages route={route} hash={hash} />
+      </main>
+      <OrderButton onClick={() => setOrderOpen(true)} />
+      {menu && dish && (
+        <DishDetails
+          key={dish.product.id}
+          product={dish.product}
+          menu={menu}
+          openingCard={dish.card}
+          onClose={() => setDish(null)}
+        />
+      )}
+      {menu && (
+        <Order
+          open={orderOpen}
+          onOpenChange={setOrderOpen}
+          zones={menu.service.delivery_zones}
+        />
+      )}
+    </>
+  );
+}
+export default function App() {
+  return (
+    <BasketProvider>
+      <Shop />
+    </BasketProvider>
+  );
+}

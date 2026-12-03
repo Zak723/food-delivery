@@ -1,10 +1,5 @@
 .grid>article {
   cursor:pointer;
-  transition:border-color .15s,box-shadow .15s;
-}
-.grid>article:hover {
-  border-color:#9bb5a7;
-  box-shadow:0 3px 14px #123e360a;
 }
 .grid>article:focus-visible {
   outline:3px solid #b0731b;
@@ -189,7 +184,7 @@ html {
   border-radius:10px;
   background:#fff;
   color:#1e302c;
-  font:400 16px/1.5 system-ui;
+  font:400 16px/1.5 var(--font-sans);
   resize:vertical;
 }
 .dish-notes textarea::placeholder {
@@ -221,7 +216,7 @@ html {
   border-radius:27px;
   background:#386641;
   color:#fff;
-  font:600 16px/1.5 system-ui;
+  font:600 16px/1.5 var(--font-sans);
   cursor:pointer;
 }
 .sheet-quantity {
@@ -244,7 +239,7 @@ html {
   border-radius:50%;
   background:transparent;
   color:inherit;
-  font:600 16px/1 system-ui;
+  font:600 16px/1 var(--font-sans);
   cursor:pointer;
 }
 .quantity-expanded {
@@ -266,7 +261,7 @@ html {
   border-radius:50%;
   background:transparent;
   color:inherit;
-  font:400 23px/1 system-ui;
+  font:400 23px/1 var(--font-sans);
   cursor:pointer;
 }
 .quantity-expanded button:hover:not(:disabled),.quantity-compact:hover {
@@ -324,7 +319,7 @@ html {
   border-radius:16px;
   background:#A7C957;
   color:#294D30;
-  font:600 16px/1.5 system-ui;
+  font:600 16px/1.5 var(--font-sans);
   box-shadow:0 8px 22px #2e54353d;
   cursor:pointer;
 }
