@@ -1,5 +1,10 @@
 .grid>article {
   cursor:pointer;
+  transition:border-color .15s,box-shadow .15s;
+}
+.grid>article:hover {
+  border-color:#9bb5a7;
+  box-shadow:0 3px 14px #123e360a;
 }
 .grid>article:focus-visible {
   outline:3px solid #b0731b;
@@ -16,7 +21,7 @@
 .cart-badge {
   display:inline-block;
   padding:0 6px;
-  border-radius:6px;
+  border-radius:10px;
   background:#A7C957;
   color:#294D30;
   font-size:12px;
@@ -184,7 +189,7 @@ html {
   border-radius:10px;
   background:#fff;
   color:#1e302c;
-  font:400 16px/1.5 var(--font-sans);
+  font:400 16px/1.5 system-ui;
   resize:vertical;
 }
 .dish-notes textarea::placeholder {
@@ -216,7 +221,7 @@ html {
   border-radius:27px;
   background:#386641;
   color:#fff;
-  font:600 16px/1.5 var(--font-sans);
+  font:600 16px/1.5 system-ui;
   cursor:pointer;
 }
 .sheet-quantity {
@@ -239,7 +244,7 @@ html {
   border-radius:50%;
   background:transparent;
   color:inherit;
-  font:600 16px/1 var(--font-sans);
+  font:600 16px/1 system-ui;
   cursor:pointer;
 }
 .quantity-expanded {
@@ -261,7 +266,7 @@ html {
   border-radius:50%;
   background:transparent;
   color:inherit;
-  font:400 23px/1 var(--font-sans);
+  font:400 23px/1 system-ui;
   cursor:pointer;
 }
 .quantity-expanded button:hover:not(:disabled),.quantity-compact:hover {
@@ -313,13 +318,13 @@ html {
   align-items:center;
   gap:12px;
   width:min(640px,calc(100% - 32px));
-  min-height:60px;
-  padding:12px 18px;
+  min-height:54px;
+  padding:11px 18px;
   border:0;
-  border-radius:16px;
+  border-radius:27px;
   background:#A7C957;
   color:#294D30;
-  font:600 16px/1.5 var(--font-sans);
+  font:600 16px/1.5 system-ui;
   box-shadow:0 8px 22px #2e54353d;
   cursor:pointer;
 }
@@ -337,10 +342,10 @@ html {
   position:relative;
   display:grid;
   place-items:center;
-  min-width:32px;
-  min-height:32px;
-  padding:2px 6px;
-  border-radius:10px;
+  width:32px;
+  height:32px;
+  padding:0;
+  border-radius:50%;
   background:#ffffff40;
   font-variant-numeric:tabular-nums;
 }
