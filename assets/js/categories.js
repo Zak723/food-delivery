@@ -18,7 +18,7 @@ export function initCategories() {
    for(const tab of categoryTabs){if(tab.dataset.category===id){tab.setAttribute('aria-current','location');revealTab(tab)}else tab.removeAttribute('aria-current')}
   }
   function syncCategory(){
-   scrollFrame=0;if(document.querySelector('#dish-sheet')?.open)return;
+   scrollFrame=0;if(document.querySelector('#dish-sheet')?.open||!catalogControls.getClientRects().length)return;
    const visible=categorySections.filter(s=>!s.hidden);
    if(!visible.length){setActiveCategory(null);return}
    const edge=Math.max(0,categoryNav.getBoundingClientRect().bottom)+24;
@@ -32,7 +32,7 @@ export function initCategories() {
   function run(){
    const search=q.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е'),unique=new Set();
    for(const card of cards){
-     const show=card.textContent.toLocaleLowerCase('ru').replaceAll('ё','е').includes(search)&&(!f.checked||!!card.querySelector('.flag,.portion-missing'));
+     const show=card.textContent.toLocaleLowerCase('ru').replaceAll('ё','е').includes(search)&&(!f?.checked||!!card.querySelector('.flag,.portion-missing'));
      card.hidden=!show;if(show)unique.add(card.dataset.productId);
    }
    for(const section of categorySections){
@@ -95,7 +95,7 @@ export function initCategories() {
    if(event.detail>0&&performance.now()<suppressTabClickUntil){event.preventDefault();event.stopImmediatePropagation()}
   },true);
   window.addEventListener('scroll',queueCategorySync,{passive:true});window.addEventListener('resize',()=>{updateArrows();queueCategorySync()});
-  for(const input of [q,f])input.addEventListener('input',run);
+  for(const input of [q,f])input?.addEventListener('input',run);
   document.fonts.ready.then(queueCategorySync);run();
-  new ResizeObserver(()=>{document.documentElement.style.setProperty('--catalog-controls-height',catalogControls.offsetHeight+'px');queueCategorySync()}).observe(catalogControls);
+  new ResizeObserver(()=>{if(!catalogControls.offsetHeight)return;document.documentElement.style.setProperty('--catalog-controls-height',catalogControls.offsetHeight+'px');updateArrows();queueCategorySync()}).observe(catalogControls);
 }

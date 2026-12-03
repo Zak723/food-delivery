@@ -7,23 +7,23 @@ body {
   color:#1e302c;
   font:16px/1.5 system-ui,sans-serif;
 }
-header {
-  padding:40px max(20px,calc((100vw - 1280px)/2));
-  background:#123e36;
-  color:white;
+.catalog-intro {
+  padding:24px max(20px,calc((100vw - 1280px)/2));
+  background:white;
+  color:#123e36;
 }
 h1 {
   font-size:clamp(26px,4vw,42px);
   margin:0 0 12px;
 }
-header p {
+.catalog-intro p {
   max-width:850px;
   color:#daebe4;
 }
 main {
   max-width:1320px;
   margin:auto;
-  padding:24px 20px;
+  padding:0 24px 20px;
 }
 .bar {
   display:flex;
@@ -127,7 +127,7 @@ a {
   .bar {
     display:none;
   }
-  header {
+  .catalog-intro {
     padding:20px;
     background:white;
     color:black;
@@ -139,7 +139,7 @@ a {
     break-inside:avoid;
     margin:10px 0;
   }
-  header p {
+  .catalog-intro p {
     color:black;
   }
 }

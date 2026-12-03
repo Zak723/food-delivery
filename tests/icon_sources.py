@@ -64,6 +64,8 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     assert not (project / 'web').exists()
     assert not (project / 'output/menu_delivery/catalog.html').exists()
     assert not (project / 'output/menu_delivery/assets').exists()
+    data = json.loads((project / 'output/menu_delivery/menu.json').read_text(encoding='utf-8'))
+    category_icons = {(icons / (category['id'] + '.svg')).resolve() for category in data['categories']}
     for entry in [project / 'index.html', project / 'output/menu_delivery/icons.html']:
         parser = IconReferences()
         parser.feed(entry.read_text(encoding='utf-8'))
@@ -72,12 +74,12 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
             data = json.loads(menu_path.read_text(encoding='utf-8'))
             sources = [category['icon_svg'] for category in data['categories']]
             referenced = {(menu_path.parent / source).resolve() for source in sources}
-            assert len(parser.assets) == 5
-            assert all((entry.parent / asset).is_file() for asset in parser.assets)
+            assert len(parser.assets) == 6
+            assert all((entry.parent / asset.split('?', 1)[0]).is_file() for asset in parser.assets)
         else:
             assert parser.sources
             referenced = {(entry.parent / source).resolve() for source in parser.sources}
-        assert referenced == {path.resolve() for path in icons.glob('*.svg')}
+        assert referenced == category_icons
         assert (icons / 'soups.svg').read_text(encoding='utf-8') == custom
     with zipfile.ZipFile(project / 'output/menu_delivery.zip') as archive:
         for path, content in before.items():

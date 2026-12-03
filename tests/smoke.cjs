@@ -31,13 +31,52 @@ const { chromium } = require('playwright');
     await page.clock.setFixedTime(new Date('2026-12-02T10:00:00Z'));
     await page.goto(baseURL);
     await page.waitForFunction(() => document.querySelectorAll('.category-tab').length === 14 && !document.querySelector('#q').disabled);
+    assert.equal(await page.locator('#catalog-error').isHidden(), true);
     assert.equal(await page.locator('.category-tab').count(), 14);
     assert.equal(await page.locator('.category-heading > img.category-icon').count(), 14);
     await page.waitForFunction(() => [...document.querySelectorAll('.category-heading > img')].every(image => image.complete && image.naturalWidth > 0));
+    const navigation = page.getByRole('navigation', { name: 'Основная навигация' });
+    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Каталог', 'Доставка', 'FAQ']);
+    assert.equal(await page.locator('#catalog-page').isVisible(), true);
+    assert.equal(await page.locator('.allergen-notice').isVisible(), false);
+    await page.locator('#q').fill('Солянка');
+    await navigation.getByRole('link', { name: 'Доставка', exact: true }).click();
+    await page.locator('#delivery-page').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#q').isVisible(), false);
+    assert.match(await page.locator('#delivery-page').innerText(), /Никосия и Ларнака — 4 €.*Лимассол и Пафос — 5 €/);
+    assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'Доставка');
+    await page.goBack();
+    await page.locator('#catalog-page').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#q').inputValue(), 'Солянка');
+    await navigation.getByRole('link', { name: 'FAQ', exact: true }).click();
+    await page.locator('#faq-page').waitFor({ state: 'visible' });
+    await page.locator('.allergen-notice summary').click();
+    await page.locator('.allergen-notice a[href="#research-sources"]').click();
+    await page.waitForFunction(() => document.querySelector('#research-sources').open);
+    assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'FAQ');
+    await page.getByRole('link', { name: 'Войти в личный кабинет', exact: true }).click();
+    await page.locator('#login-page').waitFor({ state: 'visible' });
+    assert.equal(await page.getByLabel('Номер телефона', { exact: true }).isVisible(), true);
+    assert.equal(await page.getByRole('button', { name: 'Получить код', exact: true }).isDisabled(), true);
+    await page.waitForFunction(() => document.querySelector('.account-link img').naturalWidth > 0);
+    await page.reload();
+    await page.locator('#login-page').waitFor({ state: 'visible' });
+    for (const width of [320, 414, 768, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      const account = await page.locator('.account-link').boundingBox();
+      assert.equal(account.width >= 44 && account.height >= 44, true);
+    }
+    await page.setViewportSize({ width: 414, height: 1000 });
+    await navigation.getByRole('link', { name: 'Каталог', exact: true }).click();
+    await page.locator('#catalog-page').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => !document.querySelector('#q').disabled);
     assert.equal(await page.locator('#count').isHidden(), true);
-    await page.locator('#issues').check();
-    assert.equal(await page.locator('#count').isHidden(), true);
-    await page.locator('#issues').uncheck();
+    if (await page.locator('#issues').count()) {
+      await page.locator('#issues').check();
+      assert.equal(await page.locator('#count').isHidden(), true);
+      await page.locator('#issues').uncheck();
+    }
     await page.locator('#q').fill('   ');
     assert.equal(await page.locator('#count').isHidden(), true);
     await page.locator('#q').fill('несуществующее блюдо XYZ');
@@ -71,6 +110,12 @@ const { chromium } = require('playwright');
     await add('Солянка', 2, 1);
     await add('Пюре', 1);
     assert.match(await page.locator('.order-button').innerText(), /31,50/);
+    await navigation.getByRole('link', { name: 'Доставка', exact: true }).click();
+    await page.locator('#delivery-page').waitFor({ state: 'visible' });
+    assert.match(await page.locator('.order-button').innerText(), /31,50/);
+    await navigation.getByRole('link', { name: 'Каталог', exact: true }).click();
+    await page.locator('#catalog-page').waitFor({ state: 'visible' });
+    assert.equal(await page.locator('#q').inputValue(), 'Пюре');
     await page.locator('.order-button').click();
     const order = page.locator('#order-sheet');
     assert.equal(await order.locator('.cart-volume').innerText(), '2 л');
@@ -125,19 +170,36 @@ const { chromium } = require('playwright');
     assert.equal(data.products.every(product => product.description.length <= 120), true);
     // The editable index references the only CSS/JS files and canonical SVGs.
     assert.equal(await page.locator('style, script:not([src])').count(), 0);
-    assert.match(await page.locator('#menu-stats').innerText(), /304 блюд · 346 вариантов покупки · 14 категорий/);
-    assert.deepEqual(await page.locator('link[rel="stylesheet"], script[src]').evaluateAll(nodes => nodes.map(node => node.getAttribute('href') || node.getAttribute('src'))), [
-      'assets/css/base.css', 'assets/css/categories.css', 'assets/css/dish.css', 'assets/css/cart.css', 'assets/js/app.js',
+    if (await page.locator('#menu-stats').count()) {
+      assert.match(await page.locator('#menu-stats').innerText(), /304 блюд · 346 вариантов покупки · 14 категорий/);
+    }
+    assert.deepEqual(await page.locator('link[rel="stylesheet"], script[src]').evaluateAll(nodes => nodes.map(node => (node.getAttribute('href') || node.getAttribute('src')).split('?')[0])), [
+      'assets/css/base.css', 'assets/css/categories.css', 'assets/css/dish.css', 'assets/css/cart.css', 'assets/css/site.css', 'assets/js/app.js',
     ]);
     const expectedIcons = data.categories.map(category => `${baseURL}/output/menu_delivery/${category.icon_svg}`).sort();
     assert.deepEqual(await page.locator('.category-heading > img').evaluateAll(images => images.map(image => image.src).sort()), expectedIcons);
+    assert.deepEqual(errors, []);
+    // Removing optional review controls and header statistics must not stop startup.
+    const minimalHTML = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
+      .replace(/<input\b[^>]*id="issues"[^>]*>/g, '')
+      .replace(/<p\b[^>]*id="menu-stats"[^>]*>.*?<\/p>/gs, '');
+    await page.route('**/index.html', route => route.fulfill({ contentType: 'text/html', body: minimalHTML }));
+    await page.goto(`${baseURL}/index.html`);
+    await page.waitForFunction(() => !document.querySelector('#q').disabled);
+    assert.equal(await page.locator('#issues, #menu-stats').count(), 0);
+    assert.equal(await page.locator('#catalog-error').isHidden(), true);
+    await page.locator('#q').fill('Солянка');
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    await page.locator('#dish-sheet').waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
     assert.deepEqual(errors, []);
     // Failed data requests show feedback instead of a permanently empty catalog.
     await page.route('**/menu.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
     await page.reload();
     await page.locator('#catalog-error').waitFor({ state: 'visible' });
+    assert.match(await page.locator('#catalog-error').innerText(), /Не удалось загрузить меню/);
     assert.equal(await page.locator('#catalog').getAttribute('aria-busy'), 'false');
-    console.log('PASS: single editable index, direct assets/data/icons, catalog, categories, popup, quantity, badges, editable cart, totals, checkout, retained fields, responsive layout, loading error');
+    console.log('PASS: site navigation, delivery and FAQ, sources link, sign-in preview, browser back, direct links, preserved search/cart, responsive header, catalog and checkout');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

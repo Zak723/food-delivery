@@ -2,7 +2,9 @@
   position:sticky;
   top:0;
   z-index:3;
-  background:#f3f5f3;
+  background:#fff;
+  margin-inline:-20px;
+  padding-inline:20px;
   padding-top:12px;
   box-shadow:0 6px 12px #123e3606;
 }
@@ -23,7 +25,7 @@
   display:flex;
   align-items:center;
   gap:4px;
-  background:#f3f5f3;
+  background:#fff;
   border-bottom:1px solid #d5e0da;
   margin:20px -4px 0;
   padding:4px 0 0;
@@ -130,7 +132,7 @@
   .category-nav {
     margin-inline:-20px;
     padding-inline:12px;
-    background:#f3f5f3;
+    background:#fff;
   }
   .category-tab {
     padding-inline:12px;
@@ -149,12 +151,6 @@
   .category-section {
     margin-top:24px;
     margin-bottom:32px;
-  }
-}
-@media(max-width:600px) {
-  .catalog-controls {
-    margin-inline:-20px;
-    padding-inline:20px;
   }
 }
 @media print {
