@@ -48,7 +48,7 @@ label {
   align-items:center;
   gap:8px;
 }
-.grid {
+.category-section>.grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
   gap:18px;
@@ -126,7 +126,7 @@ a {
     background:white;
     color:black;
   }
-  .grid {
+  .category-section>.grid {
     display:block;
   }
   article {

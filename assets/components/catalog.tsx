@@ -55,7 +55,7 @@ const ProductCard = memo(function ProductCard({
           }
         }}
       >
-        <CardHeader>
+        <CardHeader className="gap-0">
           <h2>{product.name}</h2>
         </CardHeader>
         <CardContent>
