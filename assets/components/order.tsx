@@ -19,6 +19,8 @@ import {
 import type { DeliveryZone } from "@/lib/types";
 import { parseCustomerContact } from "@/lib/contact";
 import { deliveryTimeNote } from "@/lib/delivery";
+import type { CheckoutRequest, OrderReceipt } from "@/lib/order-receipt";
+import { Turnstile, type TurnstileHandle } from "./turnstile";
 
 const timeNote = deliveryTimeNote;
 
@@ -65,10 +67,14 @@ export function Order({
   open,
   onOpenChange,
   zones,
+  onSubmitted,
+  confirmationOpen,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   zones: DeliveryZone[];
+  onSubmitted: (receipt: OrderReceipt) => void;
+  confirmationOpen: boolean;
 }) {
   const basket = useBasket();
   const [step, setStep] = useState<"cart" | "checkout">("cart");
@@ -92,6 +98,7 @@ export function Order({
   const paymentSection = useRef<HTMLFieldSetElement>(null);
   const dateSection = useRef<HTMLFieldSetElement>(null);
   const cartItems = useRef<HTMLDivElement>(null);
+  const security = useRef<TurnstileHandle>(null);
   useEffect(() => {
     if (!open) return;
     setStep("cart");
@@ -168,7 +175,14 @@ export function Order({
       });
       return;
     }
-    const request = {
+    const token = security.current?.token();
+    if (!token) {
+      setSendError(true);
+      setMessage("Пройдите проверку безопасности перед оформлением заказа.");
+      security.current?.focus();
+      return;
+    }
+    const request: CheckoutRequest = {
       customer: {
         name: customerName.trim(),
         contact: customerContact,
@@ -197,7 +211,7 @@ export function Order({
       const response = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
-        body: signature,
+        body: JSON.stringify({ ...request, turnstile_token: token }),
         signal: AbortSignal.timeout(25_000),
       });
       if (!response.headers.get("Content-Type")?.includes("application/json"))
@@ -205,14 +219,34 @@ export function Order({
       const result = await response.json();
       if (!response.ok || result.status !== "sent" || result.test !== true || typeof result.id !== "string")
         throw new Error(typeof result.message === "string" ? result.message : "Не удалось отправить тестовый заказ. Попробуйте позже.");
-      setMessage(`Тестовый заказ № ${result.id} отправлен в Telegram. Получатель: @zakharlobanov.`);
+      const receipt: OrderReceipt = {
+        id: result.id, test: result.test,
+        sentAt: typeof result.created_at === "number" ? new Date(result.created_at).toISOString() : new Date().toISOString(),
+        order: structuredClone(result.order ?? request), duplicate: result.duplicate === true,
+      };
+      basket.completeOrder(request.items);
+      setCustomerName("");
+      setContact("");
+      setAddress("");
+      setCourier("");
+      setWishes("");
+      setPayment("");
+      setDate("");
+      setAttempted(false);
+      setMessage("");
+      setSendError(false);
+      setStep("cart");
+      attempt.current = null;
+      onSubmitted(receipt);
       window.dispatchEvent(new CustomEvent("menu:order-sent", { detail: { id: result.id, test: true } }));
+      return;
     } catch (error) {
       setSendError(true);
       setMessage(error instanceof Error && !["TimeoutError", "AbortError", "TypeError"].includes(error.name)
         ? error.message
         : "Не удалось подтвердить отправку. Проверьте чат с ботом и повторите попытку с теми же данными.");
     } finally {
+      security.current?.reset();
       sendingRef.current = false;
       setSending(false);
     }
@@ -248,6 +282,7 @@ export function Order({
       onOpenChange={onOpenChange}
       title={checkout ? "Адрес и оплата" : "Корзина"}
       returnFocus={document.querySelector(".order-button")}
+      restoreFocus={!confirmationOpen}
       back={
         checkout ? (
           <Button
@@ -308,7 +343,7 @@ export function Order({
             >
               <div>
                 <h3>{item.product_name}</h3>
-                {item.variant_name !== "Стандарт" && <p>{item.variant_name}</p>}
+                {item.variant_name !== "Порция" && <p>{item.variant_name}</p>}
                 <small>
                   {moneyLabel(item.price_minor)} /{" "}
                   {item.portion
@@ -337,7 +372,7 @@ export function Order({
                   aria-label={
                     "Количество: " +
                     item.product_name +
-                    (item.variant_name === "Стандарт"
+                    (item.variant_name === "Порция"
                       ? ""
                       : " · " + item.variant_name)
                   }
@@ -625,6 +660,7 @@ export function Order({
             value={wishes}
             onChange={(event) => setWishes(event.target.value)}
           />
+          {checkout && open && <Turnstile ref={security} />}
         </form>
         <p className="checkout-message" role={sendError ? "alert" : "status"} data-error={sendError} hidden={!message}>
           {message}

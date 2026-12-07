@@ -2,10 +2,11 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseEnv } from "node:util";
 import type { Plugin } from "vite";
-import worker, { type Env } from "./worker.ts";
+import { createWorker, type Env } from "./worker.ts";
 import { localDatabase } from "./local-database.ts";
 
 export function localOrders(): Plugin {
+  const worker = createWorker({ allowLocalTestKeys: true });
   return {
     name: "local-test-orders",
     apply: "serve",
@@ -35,6 +36,8 @@ export function localOrders(): Plugin {
           catch { /* Missing configuration stays disabled. */ }
           const env: Env = {
             ...secrets, ORDERS_DB: database,
+            TURNSTILE_SITE_KEY: secrets.TURNSTILE_SITE_KEY || "1x00000000000000000000AA",
+            TURNSTILE_SECRET_KEY: secrets.TURNSTILE_SECRET_KEY || "1x0000000000000000000000000000000AA",
             ASSETS: { async fetch(request) {
               if (new URL(request instanceof Request ? request.url : request).pathname !== "/output/menu_delivery/menu.json") return new Response(null, { status: 404 });
               return new Response(readFileSync(resolve(server.config.root, "output/menu_delivery/menu.json")), { headers: { "Content-Type": "application/json" } });

@@ -95,6 +95,9 @@ html[data-page="catalog"] .site-header.is-scroll-hidden {
 .information-page .allergen-notice {
   margin-top:0;
 }
+.menu-information {
+  margin-bottom:24px;
+}
 .research-sources {
   scroll-margin-top:24px;
 }
@@ -167,6 +170,14 @@ html[data-page="catalog"] .site-header.is-scroll-hidden {
   .site-nav a {
     padding-inline:10px;
     font-size:14px;
+  }
+  .site-nav a[href="#delivery"] {
+    flex-shrink:1;
+    min-width:0;
+    height:auto;
+    white-space:normal;
+    text-align:center;
+    line-height:1.25;
   }
   .info-card,.login-card {
     padding:20px;

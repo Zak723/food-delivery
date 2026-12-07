@@ -401,7 +401,7 @@ for line in DATA.strip().splitlines():
             suffix=VARIANT_ID_SUFFIXES.get(source_name,{}).get(label,'_v'+str(i))
             variants.append({'id':pid+suffix,'name':label,'price_minor':money(val),'portion':portion(overridecode if override else code)})
     else:
-        variants=[{'id':pid+'_v1','name':'Стандарт','price_minor':money(price),'portion':portion(code)}]
+        variants=[{'id':pid+'_v1','name':'Порция','price_minor':money(price),'portion':portion(code)}]
     issues=[]
     if any(v['portion'] is None for v in variants): issues.append('portion_missing')
     if any(v['portion'] and v['portion']['unit']=='serving' for v in variants): issues.append('portion_weight_missing')

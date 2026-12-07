@@ -8,5 +8,6 @@ import "./css/dish.css";
 import "./css/cart.css";
 import "./css/site.css";
 import "./css/components.css";
+import "./css/confirmation.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

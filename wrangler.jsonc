@@ -2,13 +2,17 @@
   "name": "food-delivery",
   "main": "server/worker.ts",
   "compatibility_date": "2026-12-07",
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  "vars": { "TELEGRAM_ENABLED": "true" },
+  "vars": {
+    "TELEGRAM_ENABLED": "true",
+    "TURNSTILE_HOSTNAMES": "food.zakharlobanov.com"
+  },
   "d1_databases": [{
     "binding": "ORDERS_DB",
     "database_name": "food-delivery-test",

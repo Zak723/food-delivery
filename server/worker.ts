@@ -1,6 +1,7 @@
 import { parseCustomerContact } from "../assets/lib/contact.ts";
 import { addressWords, zoneAliases, resolveZone, deliveryDays, deliveryTimeNote } from "../assets/lib/delivery.ts";
 import type { Menu } from "../assets/lib/types.ts";
+import { OrderError, hash, contactIdentity, limit, turnstileConfig, verifyTurnstile } from "./order-security.ts";
 
 export interface Database {
   prepare(sql: string): {
@@ -15,13 +16,9 @@ export interface Env {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   TELEGRAM_ENABLED?: string;
-}
-class OrderError extends Error {
-  status: number;
-  code: string;
-  constructor(status: number, code: string, message: string) {
-    super(message); this.status = status; this.code = code;
-  }
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  TURNSTILE_HOSTNAMES?: string;
 }
 function json(data: unknown, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
@@ -77,7 +74,7 @@ function telegramMessage(order: Order, id: string) {
   return [
     "ТЕСТОВЫЙ ЗАКАЗ", `№ ${id}`, "",
     ...order.items.map((row: Order["items"][number]) => [
-      `${row.product_name}${row.variant_name === "Стандарт" ? "" : " · " + row.variant_name} × ${row.quantity} — ${money(row.price_minor * row.quantity)}`,
+      `${row.product_name}${row.variant_name === "Порция" ? "" : " · " + row.variant_name} × ${row.quantity} — ${money(row.price_minor * row.quantity)}`,
       row.notes ? `  Пожелания: ${row.notes}` : "",
     ].filter(Boolean).join("\n")), "",
     `Блюда: ${money(order.subtotal_minor)}`, `Доставка: ${money(order.delivery_fee_minor)}`, `Итого: ${money(order.total_minor)}`, "",
@@ -87,9 +84,6 @@ function telegramMessage(order: Order, id: string) {
     order.courier_instructions ? `Курьеру: ${order.courier_instructions}` : "",
     order.wishes ? `Пожелания: ${order.wishes}` : "",
   ].filter(line => line !== "").join("\n");
-}
-async function hash(value: string) {
-  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)))].map(n => n.toString(16).padStart(2, "0")).join("");
 }
 async function readBody(request: Request) {
   const reader = request.body?.getReader();
@@ -109,21 +103,28 @@ async function readBody(request: Request) {
   try { return JSON.parse(new TextDecoder().decode(bytes)); }
   catch { throw new OrderError(400, "invalid_json", "Не удалось прочитать данные заказа."); }
 }
-interface SavedOrder { id: string; payload_hash: string; status: string }
+interface SavedOrder { id: string; payload_hash: string; status: string; payload_json: string; created_at: number }
+function sentOrder(row: SavedOrder, duplicate = false) {
+  return json({ id: row.id, test: true, status: "sent", duplicate, order: JSON.parse(row.payload_json), created_at: row.created_at });
+}
 function existingOrder(row: SavedOrder, payloadHash: string) {
   if (row.payload_hash !== payloadHash) throw new OrderError(409, "key_conflict", "Состав заказа изменился. Повторите оформление.");
-  if (row.status === "sent") return json({ id: row.id, test: true, status: "sent" });
+  if (row.status === "sent") return sentOrder(row);
   if (row.status === "uncertain") throw new OrderError(409, "delivery_unknown", "Отправка уже выполнялась. Проверьте чат с ботом перед повторным заказом.");
   return null;
 }
 
-export function createWorker(options: { telegramFetch?: typeof fetch; now?: () => Date } = {}) {
+export function createWorker(options: { telegramFetch?: typeof fetch; turnstileFetch?: typeof fetch; now?: () => Date; allowLocalTestKeys?: boolean } = {}) {
   const send = options.telegramFetch ?? fetch;
   const now = options.now ?? (() => new Date());
   return {
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
       if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+      if (url.pathname === "/api/order-config" && request.method === "GET") {
+        try { return json({ siteKey: turnstileConfig(env, url, options.allowLocalTestKeys).siteKey }); }
+        catch (error) { return json({ message: error instanceof OrderError ? error.message : "Проверка недоступна." }, 503); }
+      }
       if (url.pathname !== "/api/orders") return json({ error: "not_found", message: "Не найдено." }, 404);
       if (request.method !== "POST") return json({ error: "method_not_allowed", message: "Используйте POST." }, 405);
       try {
@@ -140,36 +141,64 @@ export function createWorker(options: { telegramFetch?: typeof fetch; now?: () =
         const db = env.ORDERS_DB;
         const clock = now();
         const timestamp = clock.getTime();
+        // A successful retry with its unguessable key needs no new challenge.
+        // Rate-limit all other attempts before menu lookup and upstream verification.
+        const byKey = await db.prepare("SELECT * FROM orders WHERE request_key = ?").bind(key).first<SavedOrder>();
+        if (!byKey || byKey.status !== "sent")
+          await limit(db, "ip:" + await hash(request.headers.get("CF-Connecting-IP") ?? "local"), timestamp, 600_000, 10, "Слишком много попыток с этого подключения. Попробуйте через 10 минут.");
         const menuResponse = await env.ASSETS.fetch(new URL("/output/menu_delivery/menu.json", url));
         if (!menuResponse.ok) throw new Error("Menu unavailable");
         const order = canonicalOrder(input, await menuResponse.json() as Menu, clock);
         const payload = JSON.stringify(order);
         const payloadHash = await hash(payload);
-        let saved = await db.prepare("SELECT id, payload_hash, status FROM orders WHERE request_key = ?").bind(key).first<SavedOrder>();
+        let saved = byKey;
         if (saved) {
           const response = existingOrder(saved, payloadHash);
           if (response) return response;
           if (saved.status === "pending") throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите и повторите проверку.");
         }
-        const bucket = await hash(`${request.headers.get("CF-Connecting-IP") ?? "local"}|${Math.floor(timestamp / 600_000)}`);
-        const rate = await db.prepare("INSERT INTO order_rate_limits (bucket, attempts, expires_at) VALUES (?, 1, ?) ON CONFLICT(bucket) DO UPDATE SET attempts = attempts + 1 RETURNING attempts")
-          .bind(bucket, timestamp + 600_000).first<{ attempts: number }>();
-        if (!rate || rate.attempts > 10) throw new OrderError(429, "rate_limit", "Слишком много попыток. Попробуйте через 10 минут.");
-        await db.prepare("DELETE FROM order_rate_limits WHERE expires_at < ?").bind(timestamp).run();
+        await verifyTurnstile(input.turnstile_token, turnstileConfig(env, url, options.allowLocalTestKeys), request, options.turnstileFetch ?? fetch);
+        const identity = contactIdentity(order.customer.contact);
+        const normal = (value: string) => value.trim().replace(/\s+/g, " ");
+        const lines = new Map<string, number>();
+        for (const item of order.items) {
+          const line = JSON.stringify([item.variant_id, normal(item.notes), item.price_minor]);
+          lines.set(line, (lines.get(line) ?? 0) + item.quantity);
+        }
+        const fingerprint = await hash(JSON.stringify({ ...order,
+          customer: { name: normal(order.customer.name).toLowerCase(), contact: identity },
+          address: normal(order.address).toLowerCase(), courier_instructions: normal(order.courier_instructions), wishes: normal(order.wishes),
+          items: [...lines].sort(([a], [b]) => a.localeCompare(b)),
+        }));
         const id = saved?.id ?? crypto.randomUUID();
         const message = telegramMessage(order, id);
         if (message.length > 3900) throw new OrderError(400, "message_too_long", "Заказ слишком большой. Сократите пожелания или количество позиций.");
-        if (saved) {
-          const claimed = await db.prepare("UPDATE orders SET status = 'pending' WHERE request_key = ? AND status = 'failed'").bind(key).run();
-          if (!claimed.meta.changes) throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите.");
-        } else {
-          const inserted = await db.prepare("INSERT OR IGNORE INTO orders (id, request_key, payload_hash, payload_json, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)")
-            .bind(id, key, payloadHash, payload, timestamp).run();
-          if (!inserted.meta.changes) {
-            saved = await db.prepare("SELECT id, payload_hash, status FROM orders WHERE request_key = ?").bind(key).first<SavedOrder>();
-            if (saved) { const response = existingOrder(saved, payloadHash); if (response) return response; }
-            throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите.");
+        await db.prepare("DELETE FROM order_duplicate_guards WHERE expires_at <= ?").bind(timestamp).run();
+        const guard = await db.prepare("INSERT INTO order_duplicate_guards (fingerprint, order_id, expires_at) VALUES (?, ?, ?) ON CONFLICT(fingerprint) DO NOTHING RETURNING order_id")
+          .bind(fingerprint, id, timestamp + 120_000).first<{ order_id: string }>();
+        if (!guard) {
+          const previous = await db.prepare("SELECT orders.* FROM order_duplicate_guards JOIN orders ON orders.id = order_duplicate_guards.order_id WHERE fingerprint = ?").bind(fingerprint).first<SavedOrder>();
+          if (previous?.status === "sent") return sentOrder(previous, true);
+          if (previous?.status === "uncertain") throw new OrderError(409, "delivery_unknown", "Такой заказ уже отправлялся. Проверьте чат с ботом перед повторным заказом.");
+          throw new OrderError(409, "in_progress", "Такой заказ уже отправляется. Подождите и повторите проверку.");
+        }
+        try {
+          if (!saved) await limit(db, "contact:" + await hash(identity), timestamp, 900_000, 3, "С этого контакта уже оформлено 3 заказа за 15 минут. Попробуйте позже.");
+          if (saved) {
+            const claimed = await db.prepare("UPDATE orders SET status = 'pending' WHERE request_key = ? AND status = 'failed'").bind(key).run();
+            if (!claimed.meta.changes) throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите.");
+          } else {
+            const inserted = await db.prepare("INSERT OR IGNORE INTO orders (id, request_key, payload_hash, payload_json, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)")
+              .bind(id, key, payloadHash, payload, timestamp).run();
+            if (!inserted.meta.changes) {
+              saved = await db.prepare("SELECT * FROM orders WHERE request_key = ?").bind(key).first<SavedOrder>();
+              if (saved) { const response = existingOrder(saved, payloadHash); if (response) return response; }
+              throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите.");
+            }
           }
+        } catch (error) {
+          await db.prepare("DELETE FROM order_duplicate_guards WHERE fingerprint = ? AND order_id = ?").bind(fingerprint, id).run();
+          throw error;
         }
         let response: Response;
         let result: any;
@@ -187,6 +216,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; now?: () =
         if (!response.ok || result?.ok !== true || !Number.isInteger(result.result?.message_id)) {
           const uncertain = response.status >= 500 || result?.ok !== false;
           await db.prepare("UPDATE orders SET status = ? WHERE id = ?").bind(uncertain ? "uncertain" : "failed", id).run();
+          if (!uncertain) await db.prepare("DELETE FROM order_duplicate_guards WHERE fingerprint = ? AND order_id = ?").bind(fingerprint, id).run();
           throw new OrderError(502, uncertain ? "delivery_unknown" : "telegram_failed", uncertain
             ? "Не удалось подтвердить отправку. Проверьте чат с ботом перед повторным заказом."
             : "Telegram не принял тестовый заказ. Проверьте настройки бота и повторите попытку.");

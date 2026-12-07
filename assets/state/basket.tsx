@@ -66,7 +66,15 @@ function useBasketState() {
         .filter((row) => row.quantity > 0),
     );
   }
-  return { items, quantity, subtotal, quantities, add, change, itemKey };
+  function completeOrder(submitted: BasketItem[]) {
+    const sent = new Map<string, number>();
+    for (const item of submitted)
+      sent.set(itemKey(item), (sent.get(itemKey(item)) || 0) + item.quantity);
+    // Keep any items added while the previous order was in flight.
+    setItems(rows => rows.map(row => ({ ...row, quantity: row.quantity - (sent.get(itemKey(row)) || 0) }))
+      .filter(row => row.quantity > 0));
+  }
+  return { items, quantity, subtotal, quantities, add, change, completeOrder, itemKey };
 }
 const BasketContext = createContext<ReturnType<typeof useBasketState> | null>(
   null,

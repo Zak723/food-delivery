@@ -15,6 +15,7 @@ export function ResponsiveSheet({
   footer,
   back,
   returnFocus,
+  restoreFocus = true,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -24,6 +25,7 @@ export function ResponsiveSheet({
   footer: ReactNode;
   back?: ReactNode;
   returnFocus?: HTMLElement | null;
+  restoreFocus?: boolean;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -46,6 +48,7 @@ export function ResponsiveSheet({
         }}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
+          if (!restoreFocus) return;
           const target =
             returnFocus?.isConnected &&
             returnFocus.getClientRects().length &&

@@ -39,29 +39,43 @@ export function InformationPages({
         aria-labelledby="delivery-title"
       >
         <h1 id="delivery-title" tabIndex={-1}>
-          Доставка
+          Доставка и оплата
         </h1>
         <Card className="info-card">
-          <h2>Условия доставки и вопросы перед публикацией</h2>
+          <h2>Условия доставки и оплаты</h2>
           <p>
-            Никосия и Ларнака — 4 €. Лимассол и Пафос — 5 €. Летом после 18:00;
-            зимой время согласуется. Наличные или перевод на карту при / после
-            получения.
+            Никосия и Ларнака — 4 €. Лимассол и Пафос — 5 €.
           </p>
-          <p>
-            Также принимаем предварительные заказы на праздничные дни (Новый
-            год, день рождения, Рождество и другие праздники) + можно заказать
-            блюда на свой вкус, которых нет в меню ❤️ Летом доставка будет
-            осуществляться в вечернее время (после 18:00), в зимний период можно
-            скорректировать время.
-          </p>
+          <p>Летом доставка будет осуществляться в вечернее время (после 18:00), в зимний период можно скорректировать время.</p>
+
           <p>
             💰 Оплата наличными или на карту после (во время) получения заказа.
           </p>
+
+          <p>
+            Также принимаем предварительные заказы на праздничные дни (Новый
+            год, день рождения, Рождество и другие праздники) + можно заказать
+            блюда на свой вкус, которых нет в меню ❤️
+          </p>
+
           <p>
             ❤️ Заказ принимаем в личные сообщения в Инстаграме, Facebook,
             WhatsApp ☀️ Instagram – infood0501 ❤️
           </p>
+        </Card>
+      </section>
+      <section
+        id="faq-page"
+        className="site-page information-page"
+        data-page="faq"
+        hidden={route !== "faq"}
+        aria-labelledby="faq-title"
+      >
+        <h1 id="faq-title" tabIndex={-1}>
+          Вопросы
+        </h1>
+        <Card className="info-card menu-information">
+          <h2>Информация о меню</h2>
           <p>
             ⚠️Котлеты: в PDF «свинина/свинина». Бешбармак: 1 литр. Два тыквенных
             кекса: 2 €/шт. и 11 € без фасовки. Полуфабрикаты и произвольные
@@ -76,17 +90,6 @@ export function InformationPages({
             сгенерированы и требуют проверки.
           </p>
         </Card>
-      </section>
-      <section
-        id="faq-page"
-        className="site-page information-page"
-        data-page="faq"
-        hidden={route !== "faq"}
-        aria-labelledby="faq-title"
-      >
-        <h1 id="faq-title" tabIndex={-1}>
-          FAQ
-        </h1>
         <Accordion type="multiple" value={expanded} onValueChange={setExpanded}>
           <AccordionItem value="notice" className="allergen-notice">
             <AccordionTrigger>

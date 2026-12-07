@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Catalog } from "@/components/catalog";
 import { DishDetails } from "@/components/dish-details";
 import { Order, OrderButton } from "@/components/order";
+import { OrderConfirmation } from "@/components/order-confirmation";
+import type { OrderReceipt } from "@/lib/order-receipt";
 import { InformationPages } from "@/components/information-pages";
 import { useHeader } from "@/hooks/use-header";
 import { BasketProvider } from "@/state/basket";
@@ -18,8 +20,8 @@ import type { Menu, Product, Route } from "@/lib/types";
 const siteTitle = "Славянская еда от Инны Высочин";
 const routeLabels = {
   catalog: "Меню",
-  delivery: "Доставка",
-  faq: "FAQ",
+  delivery: "Доставка и оплата",
+  faq: "Вопросы",
   login: "Вход",
 };
 function readRoute(): Route {
@@ -41,6 +43,7 @@ function Shop() {
     card: HTMLElement;
   } | null>(null);
   const [orderOpen, setOrderOpen] = useState(false);
+  const [receipt, setReceipt] = useState<OrderReceipt | null>(null);
   const header = useRef<HTMLElement>(null);
   const currentRoute = useRef(route),
     scrollPositions = useRef(new Map<Route, number>());
@@ -48,10 +51,10 @@ function Shop() {
   useLayoutEffect(() => {
     document.documentElement.classList.toggle(
       "sheet-open",
-      !!dish || orderOpen,
+      !!dish || orderOpen || !!receipt,
     );
     return () => document.documentElement.classList.remove("sheet-open");
-  }, [dish, orderOpen]);
+  }, [dish, orderOpen, receipt]);
   useLayoutEffect(() => {
     document.documentElement.dataset.page = route;
     document.title =
@@ -183,8 +186,11 @@ function Shop() {
           open={orderOpen}
           onOpenChange={setOrderOpen}
           zones={menu.service.delivery_zones}
+          confirmationOpen={!!receipt}
+          onSubmitted={sent => { setOrderOpen(false); setReceipt(sent); }}
         />
       )}
+      {receipt && <OrderConfirmation receipt={receipt} onClose={() => setReceipt(null)} />}
     </>
   );
 }

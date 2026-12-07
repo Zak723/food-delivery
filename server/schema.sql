@@ -7,8 +7,16 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at INTEGER NOT NULL,
   telegram_message_id INTEGER
 );
-CREATE TABLE IF NOT EXISTS order_rate_limits (
-  bucket TEXT PRIMARY KEY,
-  attempts INTEGER NOT NULL,
+CREATE TABLE IF NOT EXISTS order_attempts (
+  id TEXT PRIMARY KEY,
+  scope TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS order_attempts_scope_time ON order_attempts(scope, created_at);
+CREATE INDEX IF NOT EXISTS order_attempts_time ON order_attempts(created_at);
+CREATE TABLE IF NOT EXISTS order_duplicate_guards (
+  fingerprint TEXT PRIMARY KEY,
+  order_id TEXT NOT NULL,
   expires_at INTEGER NOT NULL
 );
+CREATE INDEX IF NOT EXISTS order_duplicate_expiry ON order_duplicate_guards(expires_at);

@@ -316,7 +316,7 @@ export function Catalog({
             id="q"
             type="search"
             aria-label="Поиск блюда"
-            placeholder="Найти блюдо или начинку"
+            placeholder="Найти самое вкусное среди 300+ домашних блюд"
             disabled={loading || !menu}
             value={query}
             onChange={(event) => setQuery(event.target.value)}

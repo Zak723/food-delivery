@@ -29,12 +29,55 @@ const { chromium } = require('playwright');
     const page = await browser.newPage({ viewport: { width: 414, height: 1000 }, reducedMotion: 'reduce' });
     const errors = [];
     let apiMode = 'unconfigured';
+    let securityMode = 'ready';
+    let releaseApi;
     const apiRequests = [];
+    await page.route('**/api/order-config', route => securityMode === 'unconfigured'
+      ? route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Проверка безопасности пока не настроена.' }) })
+      : route.fulfill({ contentType: 'application/json', body: JSON.stringify({ siteKey: 'mock-public-key' }) }));
+    // No Cloudflare or Telegram traffic in UI tests; exercise widget lifecycle deterministically.
+    await page.addInitScript(() => {
+      let counter = 0;
+      const widgets = new Map();
+      window.securityAutoPass = true;
+      window.securityResets = 0;
+      window.securityTokens = [];
+      window.turnstile = {
+        render(node, options) {
+          const id = String(++counter);
+          const input = document.createElement('button');
+          input.type = 'button'; input.textContent = 'Пройти тестовую проверку';
+          const widget = { node, options, token: '' };
+          const pass = () => { widget.token = 'mock-token-' + id + '-' + Math.random(); window.securityTokens.push(widget.token); options.callback(widget.token); };
+          input.onclick = pass; node.append(input); widgets.set(id, widget);
+          if (window.securityAutoPass) pass();
+          window.expireSecurity = () => { widget.token = ''; options['expired-callback'](); };
+          window.failSecurity = () => { widget.token = ''; options['error-callback'](); };
+          return id;
+        },
+        getResponse(id) { return widgets.get(id)?.token || ''; },
+        reset(id) {
+          window.securityResets++;
+          const widget = widgets.get(id);
+          if (widget) { widget.token = ''; if (window.securityAutoPass) widget.node.querySelector('button').click(); }
+        },
+        remove(id) { const widget = widgets.get(id); widget?.node.replaceChildren(); widgets.delete(id); },
+      };
+    });
     await page.route('**/api/orders', async route => {
       apiRequests.push({ key: route.request().headers()['idempotency-key'], body: route.request().postDataJSON() });
       if (apiMode === 'network-error') return route.abort('failed');
-      if (apiMode === 'sent') {
-        await new Promise(resolve => setTimeout(resolve, 150));
+      if (apiMode === 'verification-failed' || apiMode === 'rate-limit') return route.fulfill({
+        status: apiMode === 'rate-limit' ? 429 : 403, contentType: 'application/json',
+        body: JSON.stringify({ message: apiMode === 'rate-limit' ? 'С этого контакта уже оформлено 3 заказа за 15 минут. Попробуйте позже.' : 'Проверка безопасности устарела. Повторите её.' }),
+      });
+      if (apiMode === 'duplicate') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+        id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent', duplicate: true,
+        order: { ...route.request().postDataJSON(), wishes: 'Пожелания из сохранённого заказа' }, created_at: Date.parse('2026-12-02T10:00:00Z'),
+      }) });
+      if (apiMode === 'sent' || apiMode === 'held') {
+        if (apiMode === 'held') await new Promise(resolve => { releaseApi = resolve; });
+        else await new Promise(resolve => setTimeout(resolve, 150));
         return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent' }) });
       }
       return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Тестовая отправка пока не настроена.' }) });
@@ -48,24 +91,28 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.category-heading > img.category-icon').count(), 14);
     await page.waitForFunction(() => [...document.querySelectorAll('.category-heading > img')].every(image => image.complete && image.naturalWidth > 0));
     const navigation = page.getByRole('navigation', { name: 'Основная навигация' });
-    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Меню', 'Доставка', 'FAQ']);
+    assert.deepEqual(await navigation.getByRole('link').allTextContents(), ['Меню', 'Доставка и оплата', 'Вопросы']);
+    assert.equal(await page.locator('.catalog-intro h1').evaluate(node => getComputedStyle(node).marginBottom), '0px');
     assert.equal(await page.locator('#catalog-page').isVisible(), true);
     assert.equal(await page.locator('.allergen-notice').isVisible(), false);
     await page.locator('#q').fill('Солянка');
-    await navigation.getByRole('link', { name: 'Доставка', exact: true }).click();
+    await navigation.getByRole('link', { name: 'Доставка и оплата', exact: true }).click();
     await page.locator('#delivery-page').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#q').isVisible(), false);
     assert.match(await page.locator('#delivery-page').innerText(), /Никосия и Ларнака — 4 €.*Лимассол и Пафос — 5 €/);
-    assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'Доставка');
+    assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'Доставка и оплата');
+    const movedParagraphs = ['⚠️Котлеты:', 'Цены перенесены из исходника.', '⚠️Фото, КБЖУ'];
+    for (const text of movedParagraphs) assert.equal((await page.locator('#delivery-page').innerText()).includes(text), false);
     await page.goBack();
     await page.locator('#catalog-page').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#q').inputValue(), 'Солянка');
-    await navigation.getByRole('link', { name: 'FAQ', exact: true }).click();
+    await navigation.getByRole('link', { name: 'Вопросы', exact: true }).click();
     await page.locator('#faq-page').waitFor({ state: 'visible' });
+    for (const text of movedParagraphs) assert.equal((await page.locator('#faq-page').innerText()).includes(text), true);
     await page.locator('.allergen-notice').getByRole('button').click();
     await page.locator('.allergen-notice a[href="#research-sources"]').click();
     await page.waitForFunction(() => document.querySelector('#research-sources').dataset.state === 'open');
-    assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'FAQ');
+    assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'Вопросы');
     await page.getByRole('link', { name: 'Войти в личный кабинет', exact: true }).click();
     await page.locator('#login-page').waitFor({ state: 'visible' });
     assert.equal(await page.getByLabel('Номер телефона', { exact: true }).isVisible(), true);
@@ -196,7 +243,7 @@ const { chromium } = require('playwright');
     await add('Солянка', 2, 1);
     await add('Пюре', 1);
     assert.match(await page.locator('.order-button').innerText(), /31,50/);
-    await navigation.getByRole('link', { name: 'Доставка', exact: true }).click();
+    await navigation.getByRole('link', { name: 'Доставка и оплата', exact: true }).click();
     await page.locator('#delivery-page').waitFor({ state: 'visible' });
     assert.match(await page.locator('.order-button').innerText(), /31,50/);
     await navigation.getByRole('link', { name: 'Меню', exact: true }).click();
@@ -391,30 +438,139 @@ const { chromium } = require('playwright');
     assert.equal(withNotes.total_minor, 3700);
     assert.deepEqual(withNotes.items.map(item => [item.quantity, item.notes]), [[2, 'без лука'], [1, 'Соус отдельно']]);
     await page.waitForFunction(() => !document.querySelector('.checkout-submit').disabled);
-    apiMode = 'sent';
-    const beforeSending = apiRequests.length;
-    await page.locator('.checkout-submit').evaluate(button => { button.click(); button.click(); });
-    assert.equal(await page.locator('.checkout-submit').isDisabled(), true);
-    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('отправлен в Telegram'));
-    assert.equal(apiRequests.length, beforeSending + 1);
-    const firstKey = apiRequests.at(-1).key;
-    assert.equal(await page.locator('.checkout-message').getAttribute('role'), 'status');
+    await page.getByLabel('Пожелания', { exact: true }).fill('Позвонить в Telegram');
+    await page.getByLabel('Инструкции для курьера', { exact: true }).fill('Код домофона 1234');
+    const beforeSecurity = apiRequests.length;
+    await page.evaluate(() => { window.securityAutoPass = false; window.expireSecurity(); });
     await page.locator('.checkout-submit').click();
-    await page.waitForFunction(() => !document.querySelector('.checkout-submit').disabled);
-    assert.equal(apiRequests.at(-1).key, firstKey);
-    await page.getByLabel('Пожелания', { exact: true }).fill('Тестовое изменение');
+    assert.match(await page.locator('.checkout-message').innerText(), /Пройдите проверку безопасности/);
+    assert.equal(apiRequests.length, beforeSecurity);
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('checkout-security')), true);
+    await page.evaluate(() => window.failSecurity());
+    await page.getByRole('button', { name: 'Повторить проверку', exact: true }).click();
+    await page.getByRole('button', { name: 'Пройти тестовую проверку', exact: true }).click();
+    apiMode = 'verification-failed';
+    await page.locator('.checkout-submit').click();
+    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('устарела'));
+    const usedToken = apiRequests.at(-1).body.turnstile_token;
+    await page.getByRole('button', { name: 'Пройти тестовую проверку', exact: true }).click();
+    apiMode = 'rate-limit';
+    await page.locator('.checkout-submit').click();
+    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('3 заказа за 15 минут'));
+    assert.notEqual(apiRequests.at(-1).body.turnstile_token, usedToken);
+    assert.equal(await page.getByLabel('Куда доставить', { exact: true }).inputValue(), 'Ларнака, Main 5');
+    assert.equal(await page.locator('.cart-item').count(), 2);
+    assert.equal(await page.locator('#order-confirmation').count(), 0);
+    await page.evaluate(() => { window.securityAutoPass = true; });
+    await page.getByRole('button', { name: /В корзину/ }).click();
+    securityMode = 'unconfigured';
+    await page.locator('.cart-continue').click();
+    await page.waitForFunction(() => document.querySelector('.checkout-security').textContent.includes('пока не настроена'));
+    const beforeUnconfigured = apiRequests.length;
+    await page.locator('.checkout-submit').click();
+    assert.equal(apiRequests.length, beforeUnconfigured);
+    securityMode = 'ready';
+    await page.getByRole('button', { name: 'Повторить проверку', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.checkout-security').textContent.includes('Проверка пройдена'));
     apiMode = 'network-error';
     await page.locator('.checkout-submit').click();
     await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('Не удалось подтвердить отправку'));
     const retryKey = apiRequests.at(-1).key;
-    assert.notEqual(retryKey, firstKey);
     assert.equal(await page.getByLabel('Куда доставить', { exact: true }).inputValue(), 'Ларнака, Main 5');
+    assert.equal(await page.getByLabel('Пожелания', { exact: true }).inputValue(), 'Позвонить в Telegram');
+    assert.equal(await page.locator('.cart-item').count(), 2);
+    assert.equal(await page.locator('#order-confirmation').count(), 0);
     apiMode = 'sent';
-    await page.locator('.checkout-submit').click();
-    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('отправлен в Telegram'));
+    const beforeSending = apiRequests.length;
+    await page.locator('.checkout-submit').evaluate(button => { button.click(); button.click(); });
+    assert.equal(await page.locator('.checkout-submit').isDisabled(), true);
+    const confirmation = page.getByRole('dialog', { name: 'Заказ отправлен', exact: true });
+    await confirmation.waitFor({ state: 'visible' });
+    await page.locator('#order-sheet').waitFor({ state: 'hidden' });
+    assert.equal(apiRequests.length, beforeSending + 1);
     assert.equal(apiRequests.at(-1).key, retryKey);
-    await page.getByRole('button', { name: /В корзину/ }).click();
-    for (let i = 0; i < 3; i++) await page.locator('.cart-item button[data-delta="-1"]').first().click();
+    assert.equal(await page.locator('.order-button').isHidden(), true);
+    assert.equal(await page.locator('.cart-badge:visible').count(), 0);
+    assert.equal(await confirmation.locator('.confirmation-item').count(), 2);
+    for (const text of ['Борис', '@guest_customer', 'Ларнака, Main 5', 'Код домофона 1234', 'Позвонить в Telegram', 'без лука', 'Соус отдельно', '37,00', '3 л', 'Наличные курьеру', '36a16711-5482-465c-9a05-38d32bd2ae57']) {
+      assert.equal((await confirmation.innerText()).includes(text), true, text);
+    }
+    await page.waitForFunction(() => document.activeElement?.classList.contains('confirmation-title'));
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(() => !!document.activeElement?.closest('#order-confirmation')), true);
+    for (const width of [320, 414, 768, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(await confirmation.evaluate(node => node.scrollWidth > node.clientWidth), false);
+      const bounds = await confirmation.boundingBox();
+      assert.equal(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width && bounds.y + bounds.height <= 1000, true);
+      const footer = await confirmation.locator('.confirmation-footer').boundingBox();
+      assert.equal(footer.y >= 0 && footer.y + footer.height <= 1000, true);
+      const itemLayout = await confirmation.locator('.confirmation-item').first().evaluate(item => ({
+        headingBottom: item.querySelector('.confirmation-item-heading').getBoundingClientRect().bottom,
+        metaTop: item.querySelector('.confirmation-item-meta').getBoundingClientRect().top,
+      }));
+      assert.equal(itemLayout.metaTop >= itemLayout.headingBottom, true);
+    }
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async data => { window.sharedReceipt = data; } });
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.copiedReceipt = text; } } });
+    });
+    await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
+    const shared = await page.evaluate(() => window.sharedReceipt);
+    assert.match(shared.text, /ТЕСТОВЫЙ ЗАКАЗ ОТПРАВЛЕН/);
+    for (const text of ['Солянка', '× 2', '× 1', '37,00', '3 л', 'Борис', '@guest_customer', 'Ларнака, Main 5', 'Код домофона 1234', 'Позвонить в Telegram', 'без лука', 'Соус отдельно']) assert.equal(shared.text.includes(text), true, text);
+    assert.equal('url' in shared, false);
+    await page.evaluate(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });
+    await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.copiedReceipt), shared.text);
+    assert.match(await confirmation.getByRole('status').innerText(), /скопированы/);
+    await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new DOMException('Denied', 'NotAllowedError'); }; });
+    await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
+    const copyField = confirmation.getByLabel('Детали заказа для копирования', { exact: true });
+    assert.equal(await copyField.inputValue(), shared.text);
+    assert.equal(await copyField.getAttribute('readonly'), '');
+    await page.evaluate(() => {
+      window.copiedReceipt = '';
+      Object.defineProperty(navigator, 'share', { configurable: true, value: async () => { throw new DOMException('Cancelled', 'AbortError'); } });
+    });
+    await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
+    assert.equal(await page.evaluate(() => window.copiedReceipt), '');
+    await confirmation.getByRole('button', { name: 'Закрыть', exact: true }).click();
+    await confirmation.waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Солянка');
+    await page.setViewportSize({ width: 414, height: 1000 });
+    await add('Солянка', 1);
+    await page.locator('.order-button').click();
+    await page.locator('.cart-continue').click();
+    for (const name of ['Как к вам обращаться', 'Телефон или Telegram', 'Куда доставить', 'Инструкции для курьера', 'Пожелания']) assert.equal(await page.getByLabel(name, { exact: true }).inputValue(), '');
+    assert.equal(await page.locator('.payment-options [role="radio"][data-state="checked"]').count(), 0);
+    assert.equal(await page.locator('.checkout-error').count(), 0);
+    await page.getByLabel('Как к вам обращаться', { exact: true }).fill('Новый клиент');
+    await page.getByLabel('Телефон или Telegram', { exact: true }).fill('+357 99 000 000');
+    await page.getByLabel('Куда доставить', { exact: true }).fill('Пафос, Main 8');
+    await page.getByRole('radio', { name: 'Револют', exact: true }).check();
+    apiMode = 'held';
+    await page.locator('.checkout-submit').click();
+    while (!releaseApi) await new Promise(resolve => setTimeout(resolve, 10));
+    await page.keyboard.press('Escape');
+    await page.locator('#order-sheet').waitFor({ state: 'hidden' });
+    // Items added during the request are not part of the sent snapshot and must survive.
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    await page.locator('#dish-sheet .sheet-add').click();
+    releaseApi();
+    await confirmation.waitFor({ state: 'visible' });
+    assert.notEqual(apiRequests.at(-1).key, retryKey);
+    assert.equal(await confirmation.locator('.confirmation-item').count(), 1);
+    assert.equal((await confirmation.innerText()).includes('Новый клиент'), true);
+    assert.equal((await confirmation.innerText()).includes('Пафос, Main 8'), true);
+    assert.equal((await confirmation.innerText()).includes('Револют · перевод не проверен'), true);
+    assert.equal((await confirmation.innerText()).includes('Позвонить в Telegram'), false);
+    await page.keyboard.press('Escape');
+    await confirmation.waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => document.activeElement === document.querySelector('.order-button'));
+    assert.equal(await page.locator('.cart-badge:visible').innerText(), '1');
+    await page.locator('.order-button').click();
+    await page.locator('.cart-item button[data-delta="-1"]').click();
     assert.equal(await page.locator('.cart-empty').isVisible(), true);
     assert.equal(await page.locator('.cart-continue').count(), 0);
     await page.locator('.cart-return').click();
@@ -425,6 +581,23 @@ const { chromium } = require('playwright');
     await page.locator('#dish-sheet').waitFor({ state: 'visible' });
     await page.mouse.click(5, 5);
     await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
+    // A repeat submitted after a real page reload displays the saved receipt.
+    await page.reload();
+    await page.waitForFunction(() => document.querySelectorAll('.category-tab').length === 14 && !document.querySelector('#q').disabled);
+    await add('Солянка', 1);
+    await page.locator('.order-button').click();
+    await page.locator('.cart-continue').click();
+    await page.getByLabel('Как к вам обращаться', { exact: true }).fill('Борис');
+    await page.getByLabel('Телефон или Telegram', { exact: true }).fill('@guest_customer');
+    await page.getByLabel('Куда доставить', { exact: true }).fill('Ларнака, Main 5');
+    await page.getByRole('radio', { name: 'Наличные курьеру', exact: true }).check();
+    apiMode = 'duplicate';
+    await page.locator('.checkout-submit').click();
+    await confirmation.waitFor({ state: 'visible' });
+    assert.match(await confirmation.locator('.confirmation-duplicate').innerText(), /Такой заказ уже был отправлен/);
+    assert.equal((await confirmation.innerText()).includes('Пожелания из сохранённого заказа'), true);
+    assert.equal(await page.locator('.order-button').isHidden(), true);
+    await confirmation.getByRole('button', { name: 'Закрыть', exact: true }).click();
     assert.deepEqual(errors, []);
     // Failed data requests show feedback instead of a permanently empty catalog.
     await page.route('**/menu.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));

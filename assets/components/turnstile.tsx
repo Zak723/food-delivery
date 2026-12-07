@@ -1,0 +1,84 @@
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+import { Button } from "./ui/button";
+
+interface TurnstileApi {
+  render(container: HTMLElement, options: Record<string, unknown>): string;
+  getResponse(id: string): string;
+  reset(id: string): void;
+  remove(id: string): void;
+}
+declare global { interface Window { turnstile?: TurnstileApi } }
+let loading: Promise<TurnstileApi> | null = null;
+function loadTurnstile(): Promise<TurnstileApi> {
+  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (loading) return loading;
+  loading = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    let timer: ReturnType<typeof setTimeout>;
+    const fail = () => { clearTimeout(timer); script.remove(); loading = null; reject(new Error("Проверка безопасности недоступна. Проверьте соединение и попробуйте ещё раз.")); };
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = () => { clearTimeout(timer); if (window.turnstile) resolve(window.turnstile); else fail(); };
+    script.onerror = fail;
+    timer = setTimeout(fail, 15_000);
+    document.head.append(script);
+  });
+  return loading;
+}
+export interface TurnstileHandle { token(): string; reset(): void; focus(): void }
+export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
+  const section = useRef<HTMLElement>(null);
+  const container = useRef<HTMLDivElement>(null);
+  const widget = useRef<{ api: TurnstileApi; id: string } | null>(null);
+  const [version, setVersion] = useState(0);
+  const [notice, setNotice] = useState("Загружаем проверку безопасности…");
+  const [error, setError] = useState(false);
+  useImperativeHandle(ref, () => ({
+    token() { try { return widget.current?.api.getResponse(widget.current.id) ?? ""; } catch { return ""; } },
+    reset() { widget.current?.api.reset(widget.current.id); },
+    focus() { section.current?.focus({ preventScroll: true }); section.current?.scrollIntoView({ block: "center", behavior: "instant" }); },
+  }), []);
+  useEffect(() => {
+    let disposed = false;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
+    setError(false);
+    setNotice("Загружаем проверку безопасности…");
+    async function render() {
+      try {
+        const response = await fetch("/api/order-config", { signal: controller.signal, cache: "no-store" });
+        const config = await response.json();
+        if (!response.ok || typeof config.siteKey !== "string" || !config.siteKey)
+          throw new Error(typeof config.message === "string" ? config.message : "Проверка безопасности недоступна.");
+        clearTimeout(timeout);
+        const api = await loadTurnstile();
+        if (disposed || !container.current) return;
+        const failed = () => {
+          if (!disposed) { setError(true); setNotice("Не удалось пройти проверку. Попробуйте ещё раз."); }
+          return true;
+        };
+        const id = api.render(container.current, {
+          sitekey: config.siteKey, action: "checkout", theme: "light",
+          size: section.current!.clientWidth < 300 ? "compact" : "flexible",
+          language: "ru", retry: "never", "response-field": false,
+          callback: () => { if (!disposed) { setError(false); setNotice("Проверка пройдена."); } },
+          "error-callback": failed, "timeout-callback": failed,
+          "expired-callback": () => { if (!disposed) { setError(false); setNotice("Обновляем проверку безопасности…"); } },
+        });
+        widget.current = { api, id };
+      } catch (reason) {
+        if (!disposed) { setError(true); setNotice(reason instanceof Error && reason.name !== "AbortError" ? reason.message : "Проверка безопасности недоступна. Попробуйте ещё раз."); }
+      }
+    }
+    void render();
+    return () => {
+      disposed = true; clearTimeout(timeout); controller.abort();
+      if (widget.current) { widget.current.api.remove(widget.current.id); widget.current = null; }
+    };
+  }, [version]);
+  return <section className="checkout-security" aria-label="Проверка безопасности" tabIndex={-1} ref={section}>
+    <div ref={container} />
+    <p className={error ? "checkout-error" : "checkout-hint"} role={error ? "alert" : "status"}>{notice}</p>
+    {error && <Button type="button" variant="outline" onClick={() => setVersion(v => v + 1)}>Повторить проверку</Button>}
+  </section>;
+}

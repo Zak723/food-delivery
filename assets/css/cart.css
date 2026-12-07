@@ -400,6 +400,18 @@
 .checkout-footer .sheet-add {
   width:100%;
 }
+.checkout-security {
+  margin-top:24px;
+  min-width:0;
+}
+.checkout-security:focus {
+  outline:3px solid var(--color-ring);
+  outline-offset:4px;
+  border-radius:8px;
+}
+.checkout-security .checkout-hint,.checkout-security .checkout-error {
+  margin:8px 0;
+}
 @media(max-width:380px) {
   .cart-item {
     gap:8px;
