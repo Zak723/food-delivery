@@ -33,16 +33,28 @@ export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("Загружаем проверку безопасности…");
   const [error, setError] = useState(false);
+  const [interactive, setInteractive] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const visible = error || interactive || requested;
   useImperativeHandle(ref, () => ({
     token() { try { return widget.current?.api.getResponse(widget.current.id) ?? ""; } catch { return ""; } },
-    reset() { widget.current?.api.reset(widget.current.id); },
-    focus() { section.current?.focus({ preventScroll: true }); section.current?.scrollIntoView({ block: "center", behavior: "instant" }); },
+    reset() {
+      setError(false); setInteractive(false); setRequested(false);
+      setNotice("Обновляем проверку безопасности…");
+      widget.current?.api.reset(widget.current.id);
+    },
+    focus() {
+      setRequested(true);
+      requestAnimationFrame(() => { section.current?.focus({ preventScroll: true }); section.current?.scrollIntoView({ block: "center", behavior: "instant" }); });
+    },
   }), []);
   useEffect(() => {
     let disposed = false;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12_000);
     setError(false);
+    setInteractive(false);
+    setRequested(false);
     setNotice("Загружаем проверку безопасности…");
     async function render() {
       try {
@@ -54,16 +66,23 @@ export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
         const api = await loadTurnstile();
         if (disposed || !container.current) return;
         const failed = () => {
-          if (!disposed) { setError(true); setNotice("Не удалось пройти проверку. Попробуйте ещё раз."); }
+          if (!disposed) { setError(true); setInteractive(false); setNotice("Не удалось пройти проверку. Попробуйте ещё раз."); }
           return true;
         };
         const id = api.render(container.current, {
           sitekey: config.siteKey, action: "checkout", theme: "light",
+          appearance: "interaction-only",
           size: section.current!.clientWidth < 300 ? "compact" : "flexible",
           language: "ru", retry: "never", "response-field": false,
-          callback: () => { if (!disposed) { setError(false); setNotice("Проверка пройдена."); } },
+          callback: () => { if (!disposed) { setError(false); setInteractive(false); setRequested(false); setNotice("Проверка пройдена."); } },
+          "before-interactive-callback": () => {
+            if (!disposed) { setInteractive(true); setError(false); setNotice("Пройдите проверку безопасности."); }
+          },
+          "after-interactive-callback": () => {
+            if (!disposed) { setInteractive(false); setRequested(false); setNotice("Завершаем проверку безопасности…"); }
+          },
           "error-callback": failed, "timeout-callback": failed,
-          "expired-callback": () => { if (!disposed) { setError(false); setNotice("Обновляем проверку безопасности…"); } },
+          "expired-callback": () => { if (!disposed) { setError(false); setInteractive(false); setRequested(false); setNotice("Обновляем проверку безопасности…"); } },
         });
         widget.current = { api, id };
       } catch (reason) {
@@ -76,9 +95,9 @@ export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
       if (widget.current) { widget.current.api.remove(widget.current.id); widget.current = null; }
     };
   }, [version]);
-  return <section className="checkout-security" aria-label="Проверка безопасности" tabIndex={-1} ref={section}>
+  return <section className="checkout-security" data-visible={visible} aria-label="Проверка безопасности" tabIndex={-1} ref={section}>
     <div ref={container} />
-    <p className={error ? "checkout-error" : "checkout-hint"} role={error ? "alert" : "status"}>{notice}</p>
+    <p className={visible ? error ? "checkout-error" : "checkout-hint" : "sr-only"} role={error ? "alert" : "status"}>{notice}</p>
     {error && <Button type="button" variant="outline" onClick={() => setVersion(v => v + 1)}>Повторить проверку</Button>}
   </section>;
 }

@@ -48,18 +48,25 @@ const { chromium } = require('playwright');
           const input = document.createElement('button');
           input.type = 'button'; input.textContent = 'Пройти тестовую проверку';
           const widget = { node, options, token: '' };
-          const pass = () => { widget.token = 'mock-token-' + id + '-' + Math.random(); window.securityTokens.push(widget.token); options.callback(widget.token); };
+          const interactiveOnly = options.appearance === 'interaction-only';
+          const interact = () => { input.hidden = false; options['before-interactive-callback']?.(); };
+          const pass = () => {
+            widget.token = 'mock-token-' + id + '-' + Math.random(); window.securityTokens.push(widget.token);
+            input.hidden = interactiveOnly;
+            options['after-interactive-callback']?.(); options.callback(widget.token);
+          };
+          widget.pass = pass; widget.interact = interact;
           input.onclick = pass; node.append(input); widgets.set(id, widget);
-          if (window.securityAutoPass) pass();
-          window.expireSecurity = () => { widget.token = ''; options['expired-callback'](); };
-          window.failSecurity = () => { widget.token = ''; options['error-callback'](); };
+          if (window.securityAutoPass) pass(); else interact();
+          window.expireSecurity = () => { widget.token = ''; options['expired-callback'](); if (!window.securityAutoPass) interact(); };
+          window.failSecurity = () => { widget.token = ''; input.hidden = interactiveOnly; options['error-callback'](); };
           return id;
         },
         getResponse(id) { return widgets.get(id)?.token || ''; },
         reset(id) {
           window.securityResets++;
           const widget = widgets.get(id);
-          if (widget) { widget.token = ''; if (window.securityAutoPass) widget.node.querySelector('button').click(); }
+          if (widget) { widget.token = ''; if (window.securityAutoPass) widget.pass(); else widget.interact(); }
         },
         remove(id) { const widget = widgets.get(id); widget?.node.replaceChildren(); widgets.delete(id); },
       };
@@ -445,7 +452,7 @@ const { chromium } = require('playwright');
     await page.locator('.checkout-submit').click();
     assert.match(await page.locator('.checkout-message').innerText(), /Пройдите проверку безопасности/);
     assert.equal(apiRequests.length, beforeSecurity);
-    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('checkout-security')), true);
+    await page.waitForFunction(() => document.activeElement?.classList.contains('checkout-security'));
     await page.evaluate(() => window.failSecurity());
     await page.getByRole('button', { name: 'Повторить проверку', exact: true }).click();
     await page.getByRole('button', { name: 'Пройти тестовую проверку', exact: true }).click();

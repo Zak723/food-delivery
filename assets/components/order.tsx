@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
@@ -21,8 +20,25 @@ import { parseCustomerContact } from "@/lib/contact";
 import { deliveryTimeNote } from "@/lib/delivery";
 import type { CheckoutRequest, OrderReceipt } from "@/lib/order-receipt";
 import { Turnstile, type TurnstileHandle } from "./turnstile";
+import { Info } from "lucide-react";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 
 const timeNote = deliveryTimeNote;
+
+function MeasureInfo({ incomplete }: { incomplete: boolean }) {
+  return <Popover>
+    <PopoverTrigger asChild>
+      <Button type="button" variant="ghost" size="icon" className="cart-measure-info" aria-label="Как рассчитаны вес и объём">
+        <Info size={16} aria-hidden="true" />
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent className="cart-measure-popover" side="top" align="start" collisionPadding={16} aria-label="Расчёт веса и объёма">
+      <p>{incomplete
+        ? "Суммы рассчитаны по известной фасовке. У части блюд вес или объём не указан."
+        : "Вес и объём рассчитаны по указанной в меню фасовке."}</p>
+    </PopoverContent>
+  </Popover>;
+}
 
 export function OrderButton({ onClick }: { onClick: () => void }) {
   const { quantity, subtotal } = useBasket();
@@ -408,20 +424,18 @@ export function Order({
         </div>
         <div className="cart-summary" hidden={!basket.items.length}>
           <dl>
-            <div>
-              <dt>Суммарный вес</dt>
+            {!!sums.g.max && <div>
+              <dt className="cart-measure-label">Суммарный вес<MeasureInfo incomplete={incomplete} /></dt>
               <dd className="cart-weight">
-                {sums.g.max ? amountRange(sums.g.min, sums.g.max, "g") : "—"}
+                {amountRange(sums.g.min, sums.g.max, "g")}
               </dd>
-            </div>
-            <div>
-              <dt>Суммарный объём</dt>
+            </div>}
+            {!!sums.ml.max && <div>
+              <dt className="cart-measure-label">Суммарный объём{!sums.g.max && <MeasureInfo incomplete={incomplete} />}</dt>
               <dd className="cart-volume">
-                {sums.ml.max
-                  ? amountRange(sums.ml.min, sums.ml.max, "ml")
-                  : "—"}
+                {amountRange(sums.ml.min, sums.ml.max, "ml")}
               </dd>
-            </div>
+            </div>}
             <div className="cart-pieces-row" hidden={!sums.piece.max}>
               <dt>Штучные блюда</dt>
               <dd className="cart-pieces">
@@ -433,11 +447,6 @@ export function Order({
               <dd className="cart-subtotal">{moneyLabel(basket.subtotal)}</dd>
             </div>
           </dl>
-          <p className="cart-summary-note">
-            {incomplete
-              ? "Суммы рассчитаны по известной фасовке. У части блюд вес или объём не указан."
-              : "Вес и объём рассчитаны по указанной в меню фасовке."}
-          </p>
         </div>
       </div>
       <div className="checkout-view" hidden={!checkout}>
@@ -633,7 +642,7 @@ export function Order({
                   htmlFor={"payment-" + value}
                   key={value}
                 >
-                  <span>{name}</span>
+                  <span>{name}{value === "revolut" && <span className="payment-revolut-tag"> · @innav97</span>}</span>
                   <RadioGroupItem
                     id={"payment-" + value}
                     value={value}
@@ -651,11 +660,11 @@ export function Order({
           <Label className="checkout-field-title" htmlFor="checkout-wishes">
             Пожелания
           </Label>
-          <Textarea
+          <Input
+            type="text"
             className="checkout-wishes"
             id="checkout-wishes"
             name="wishes"
-            rows={3}
             placeholder="Например, позвоните перед доставкой"
             value={wishes}
             onChange={(event) => setWishes(event.target.value)}
