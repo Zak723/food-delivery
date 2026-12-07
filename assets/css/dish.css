@@ -7,7 +7,7 @@
   box-shadow:0 3px 14px #123e360a;
 }
 .grid>article:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:3px;
 }
 .variant-price {
@@ -196,7 +196,7 @@ html {
   color:#767676;
 }
 .dish-notes textarea:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:3px;
 }
 .sheet-footer {
@@ -284,7 +284,7 @@ html {
   font-variant-numeric:tabular-nums;
 }
 .sheet-quantity button:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:1px;
 }
 .quantity-status {
@@ -304,7 +304,7 @@ html {
   background:#123426;
 }
 .sheet-close:focus-visible,.sheet-add:focus-visible,.variant-choice input:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:3px;
 }
 .order-button {

@@ -500,14 +500,146 @@
     },
     {
       "id": "prd_5b8b4a3134ff",
-      "name": "Окрошка на рассоле",
+      "name": "Окрошка",
       "source_pages": [
         2
       ],
       "variants": [
         {
+          "id": "prd_5b8b4a3134ff_v2",
+          "name": "На квасе",
+          "status": "unconfirmed",
+          "reviewed_on": "2026-12-01",
+          "items": [
+            {
+              "allergen_id": "gluten",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            },
+            {
+              "allergen_id": "mustard",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            },
+            {
+              "allergen_id": "milk",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            },
+            {
+              "allergen_id": "eggs",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            }
+          ],
+          "cross_contact": null,
+          "complete": false
+        },
+        {
           "id": "prd_5b8b4a3134ff_v1",
-          "name": "Стандарт",
+          "name": "На рассоле",
+          "status": "unconfirmed",
+          "reviewed_on": "2026-12-01",
+          "items": [
+            {
+              "allergen_id": "gluten",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            },
+            {
+              "allergen_id": "mustard",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            },
+            {
+              "allergen_id": "milk",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            },
+            {
+              "allergen_id": "eggs",
+              "evidence": [
+                {
+                  "basis": "typical_recipe",
+                  "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                  "source_ids": [],
+                  "classification_source_ids": [
+                    "fsa"
+                  ],
+                  "method": "editorial_inference_by_dish_type"
+                }
+              ]
+            }
+          ],
+          "cross_contact": null,
+          "complete": false
+        },
+        {
+          "id": "prd_5b8b4a3134ff_v3",
+          "name": "На кефире",
           "status": "unconfirmed",
           "reviewed_on": "2026-12-01",
           "items": [

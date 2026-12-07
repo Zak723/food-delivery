@@ -28,6 +28,17 @@ const { chromium } = require('playwright');
     });
     const page = await browser.newPage({ viewport: { width: 414, height: 1000 }, reducedMotion: 'reduce' });
     const errors = [];
+    let apiMode = 'unconfigured';
+    const apiRequests = [];
+    await page.route('**/api/orders', async route => {
+      apiRequests.push({ key: route.request().headers()['idempotency-key'], body: route.request().postDataJSON() });
+      if (apiMode === 'network-error') return route.abort('failed');
+      if (apiMode === 'sent') {
+        await new Promise(resolve => setTimeout(resolve, 150));
+        return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent' }) });
+      }
+      return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Тестовая отправка пока не настроена.' }) });
+    });
     page.on('pageerror', error => errors.push(error.message));
     await page.clock.setFixedTime(new Date('2026-12-02T10:00:00Z'));
     await page.goto(baseURL);
@@ -148,6 +159,20 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#empty').isHidden(), true);
     assert.equal(await page.locator('.grid .dish-description:visible, .grid .allergen-text:visible, .grid .meta:visible').count(), 0);
 
+    await page.locator('#q').fill('Окрошка');
+    await page.getByRole('button', { name: 'Открыть блюдо: Окрошка', exact: true }).click();
+    const okroshka = page.locator('#dish-sheet');
+    assert.deepEqual(await okroshka.getByRole('radio').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label').split(' — ')[0])), ['На квасе', 'На рассоле', 'На кефире']);
+    for (const name of ['На квасе', 'На рассоле', 'На кефире']) {
+      await okroshka.getByRole('radio', { name: new RegExp('^' + name + ' — ') }).check();
+      assert.match(await okroshka.locator('.sheet-add').innerText(), /9,00/);
+    }
+    await okroshka.locator('.sheet-add').click();
+    await page.locator('.order-button').click();
+    assert.match(await page.locator('.cart-item').innerText(), /Окрошка\s+На кефире/);
+    await page.locator('.cart-item button[data-delta="-1"]').click();
+    await page.locator('.cart-return').click();
+
     async function add(name, quantity, variant = null) {
       await page.locator('#q').fill(name);
       assert.equal(await page.locator('#count').isVisible(), true);
@@ -211,7 +236,7 @@ const { chromium } = require('playwright');
     assert.equal(await order.locator('#contact-error').innerText(), 'Укажите телефон или Telegram для связи.');
     await page.waitForFunction(() => document.activeElement?.id === 'customer-name');
     await customerName.fill('  Анна  ');
-    await customerContact.fill('telegram');
+    await customerContact.fill('неверный контакт');
     await order.locator('.checkout-submit').click();
     await page.waitForFunction(() => document.activeElement?.id === 'customer-contact');
     assert.match(await order.locator('#contact-error').innerText(), /номер телефона/);
@@ -257,14 +282,25 @@ const { chromium } = require('playwright');
     assert.equal(result.courier_instructions, 'Вход со двора');
     assert.equal(result.payment, 'cash');
     assert.deepEqual(result.customer, { name: 'Анна', contact: { type: 'phone', value: '+35799123456' } });
-    assert.match(await order.locator('.checkout-message').innerText(), /заказ ещё не отправлен/);
+    assert.equal(await customerContact.inputValue(), '+357 (99) 123-456');
+    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('пока не настроена'));
+    assert.equal(await order.locator('.checkout-message').getAttribute('role'), 'alert');
 
-    // Either contact is enough; Telegram usernames and links normalize to @username.
-    for (const contact of [' @guest_customer ', 'https://t.me/guest_customer/']) {
+    // Usernames without @ work too; normalize on blur so typing and pasting stay natural.
+    for (const contact of [' @guest_customer ', 'https://t.me/guest_customer/', 'guest_customer']) {
       await customerContact.fill(contact);
+      await customerName.click();
+      assert.equal(await customerContact.inputValue(), '@guest_customer');
       await order.locator('.checkout-submit').click();
       assert.deepEqual(await page.evaluate(() => window.checkoutResult.customer.contact), { type: 'telegram', value: '@guest_customer' });
     }
+    await customerContact.fill('');
+    await customerContact.pressSequentially('zakharlobanov');
+    assert.equal(await customerContact.inputValue(), 'zakharlobanov');
+    await customerContact.press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.checkoutResult.customer.contact), { type: 'telegram', value: '@zakharlobanov' });
+    await customerName.click();
+    assert.equal(await customerContact.inputValue(), '@zakharlobanov');
     const validRequests = await page.evaluate(() => window.invalidCheckoutRequests);
     for (const contact of ['@', '123', 'https://example.com/guest_customer', 'https://t.me/+invite', '99123456 garbage']) {
       await customerContact.fill(contact);
@@ -299,7 +335,7 @@ const { chromium } = require('playwright');
     // The editable index references the only CSS/JS files and canonical SVGs.
     assert.equal(/<style|<script(?![^>]*\bsrc=)/.test(fs.readFileSync(path.join(root, 'index.html'), 'utf8')), false);
     if (await page.locator('#menu-stats').count()) {
-      assert.match(await page.locator('#menu-stats').innerText(), /304 блюд · 346 вариантов покупки · 14 категорий/);
+      assert.match(await page.locator('#menu-stats').innerText(), /304 блюд · 348 вариантов покупки · 14 категорий/);
     }
     assert.equal(await page.locator('link[rel="stylesheet"]').count(), 1);
     assert.equal(await page.locator('script[src]').count(), 1);
@@ -354,6 +390,29 @@ const { chromium } = require('playwright');
     const withNotes = await page.evaluate(() => window.checkoutResult);
     assert.equal(withNotes.total_minor, 3700);
     assert.deepEqual(withNotes.items.map(item => [item.quantity, item.notes]), [[2, 'без лука'], [1, 'Соус отдельно']]);
+    await page.waitForFunction(() => !document.querySelector('.checkout-submit').disabled);
+    apiMode = 'sent';
+    const beforeSending = apiRequests.length;
+    await page.locator('.checkout-submit').evaluate(button => { button.click(); button.click(); });
+    assert.equal(await page.locator('.checkout-submit').isDisabled(), true);
+    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('отправлен в Telegram'));
+    assert.equal(apiRequests.length, beforeSending + 1);
+    const firstKey = apiRequests.at(-1).key;
+    assert.equal(await page.locator('.checkout-message').getAttribute('role'), 'status');
+    await page.locator('.checkout-submit').click();
+    await page.waitForFunction(() => !document.querySelector('.checkout-submit').disabled);
+    assert.equal(apiRequests.at(-1).key, firstKey);
+    await page.getByLabel('Пожелания', { exact: true }).fill('Тестовое изменение');
+    apiMode = 'network-error';
+    await page.locator('.checkout-submit').click();
+    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('Не удалось подтвердить отправку'));
+    const retryKey = apiRequests.at(-1).key;
+    assert.notEqual(retryKey, firstKey);
+    assert.equal(await page.getByLabel('Куда доставить', { exact: true }).inputValue(), 'Ларнака, Main 5');
+    apiMode = 'sent';
+    await page.locator('.checkout-submit').click();
+    await page.waitForFunction(() => document.querySelector('.checkout-message').textContent.includes('отправлен в Telegram'));
+    assert.equal(apiRequests.at(-1).key, retryKey);
     await page.getByRole('button', { name: /В корзину/ }).click();
     for (let i = 0; i < 3; i++) await page.locator('.cart-item button[data-delta="-1"]').first().click();
     assert.equal(await page.locator('.cart-empty').isVisible(), true);

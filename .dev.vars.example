@@ -1,0 +1,4 @@
+# Local test bot only. Never use VITE_ names for these secrets.
+TELEGRAM_BOT_TOKEN=""
+TELEGRAM_CHAT_ID=""
+TELEGRAM_ENABLED="false"

@@ -14,7 +14,7 @@ DATA='''
 Чечевичный суп|9|l1
 Сырный суп|9|l1
 Суп с фрикадельками|8|l1
-Окрошка на рассоле|9|l1
+Окрошка|9|l1|На квасе;На рассоле;На кефире
 Гаспачо|9|l1
 Фасолевый суп с беконом|9|l1
 Рассольник|9|l1
@@ -364,7 +364,9 @@ DATA='''
 CATNAMES={'soups':'Супы','sides':'Гарниры и овощи','hot':'Горячие блюда','pasta':'Паста и лазанья','fish':'Рыба','bakery':'Выпечка','pancakes':'Блины','pizza':'Пицца','dumplings':'Пельмени, вареники и хинкали','meat':'Мясо и птица','salads':'Салаты','snacks':'Закуски','desserts':'Десерты и торты','kids':'Детское меню'}
 
 # Keep the original identity and editorial references when renaming a dish.
-SOURCE_NAMES={'Окрошка на рассоле':'Окрошка'}
+SOURCE_NAMES={}
+# Keep the previous brine option's identity when adding other soup bases.
+VARIANT_ID_SUFFIXES={'Окрошка':{'На рассоле':'_v1','На квасе':'_v2','На кефире':'_v3'}}
 
 def portion(code):
     if code=='?': return None
@@ -396,7 +398,8 @@ for line in DATA.strip().splitlines():
             label,sep,vprice=c.partition('=')
             pricecode=vprice if sep else price
             val,override,overridecode=pricecode.partition('@')
-            variants.append({'id':pid+'_v'+str(i),'name':label,'price_minor':money(val),'portion':portion(overridecode if override else code)})
+            suffix=VARIANT_ID_SUFFIXES.get(source_name,{}).get(label,'_v'+str(i))
+            variants.append({'id':pid+suffix,'name':label,'price_minor':money(val),'portion':portion(overridecode if override else code)})
     else:
         variants=[{'id':pid+'_v1','name':'Стандарт','price_minor':money(price),'portion':portion(code)}]
     issues=[]
@@ -537,10 +540,10 @@ assert next(p for p in products if p['name']=='Сосиска в тесте')['c
 assert [v['price_minor'] for p in products if p['name']=='Блины с начинкой' for v in p['variants']]==[120,150,120,120,100,150,120,150,100,100,100,150]
 with zipfile.ZipFile(ROOT/'output/menu_delivery.zip','w',zipfile.ZIP_DEFLATED) as z:
     # Source archive: no compiled HTML copy, dependencies or temporary files.
-    for name in ['index.html','package.json','package-lock.json','components.json','tsconfig.json','vite.config.ts','README.md']:
+    for name in ['index.html','package.json','package-lock.json','components.json','tsconfig.json','vite.config.ts','wrangler.jsonc','.dev.vars.example','README.md']:
         file=ROOT/name
         if file.is_file(): z.write(file,name)
-    for folder in [ROOT/'assets',ROOT/'scripts',ROOT/'source',OUT]:
+    for folder in [ROOT/'assets',ROOT/'server',ROOT/'tests',ROOT/'scripts',ROOT/'source',OUT]:
         for f in folder.rglob('*'):
             if f.is_file() and '__pycache__' not in f.parts: z.write(f,f.relative_to(ROOT))
 print(json.dumps(stats,ensure_ascii=False))

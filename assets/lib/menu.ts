@@ -1,4 +1,5 @@
-import type { BasketItem, DeliveryZone, Portion, Variant, Menu } from "./types";
+import type { BasketItem, Portion, Variant, Menu } from "./types";
+export { addressWords, zoneAliases, resolveZone, deliveryDays } from "./delivery";
 
 export const menuPath = new URL(
   document.body.dataset.menuUrl || "/output/menu_delivery/menu.json",
@@ -76,56 +77,4 @@ export function basketMeasures(items: BasketItem[]) {
     if (item.portion.unit === "piece") incomplete = true;
   }
   return { sums, incomplete };
-}
-const cityAliases: Record<string, string[]> = {
-  Никосия: ["nicosia", "lefkosia"],
-  Ларнака: ["larnaca", "larnaka"],
-  Лимассол: ["limassol", "lemesos"],
-  Пафос: ["paphos", "pafos"],
-};
-export const addressWords = (address: string): string[] =>
-  address.toLocaleLowerCase("ru").match(/[a-zа-яё]+/giu) || [];
-export const zoneAliases = (zone: DeliveryZone) => [
-  zone.city.toLocaleLowerCase("ru"),
-  ...(cityAliases[zone.city] || []),
-];
-export function resolveZone(address: string, zones: DeliveryZone[]) {
-  const words = addressWords(address);
-  const matches = zones.filter((zone) =>
-    zoneAliases(zone).some((alias) => words.includes(alias)),
-  );
-  return matches.length === 1 ? matches[0] : null;
-}
-export function deliveryDays() {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Nicosia",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    })
-      .formatToParts(new Date())
-      .map((p) => [p.type, p.value]),
-  );
-  const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", ...options })
-      .format(date)
-      .replace(/\./g, "");
-  return Array.from({ length: 5 }, (_, i) => {
-    const date = new Date(
-      Date.UTC(+parts.year, +parts.month - 1, +parts.day + i + 1),
-    );
-    return {
-      value: date.toISOString().slice(0, 10),
-      weekday: format(date, { weekday: "short" }),
-      number: date.getUTCDate(),
-      month: format(date, { month: "short" }),
-      label: format(date, {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }),
-    };
-  });
 }

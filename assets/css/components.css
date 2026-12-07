@@ -110,7 +110,7 @@ ul {
   pointer-events: none;
 }
 .delivery-day:has([role="radio"]:focus-visible) {
-  outline: 3px solid #b0731b;
+  outline: 3px solid var(--color-ring);
   outline-offset: 2px;
 }
 [data-slot="radio-group-item"] {

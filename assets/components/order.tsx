@@ -18,8 +18,9 @@ import {
 } from "@/lib/menu";
 import type { DeliveryZone } from "@/lib/types";
 import { parseCustomerContact } from "@/lib/contact";
+import { deliveryTimeNote } from "@/lib/delivery";
 
-const timeNote = "Доставка после 18:00 зимой";
+const timeNote = deliveryTimeNote;
 
 export function OrderButton({ onClick }: { onClick: () => void }) {
   const { quantity, subtotal } = useBasket();
@@ -81,6 +82,10 @@ export function Order({
     [message, setMessage] = useState("");
   const [days, setDays] = useState(deliveryDays);
   const [attempted, setAttempted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
+  const sendingRef = useRef(false);
+  const attempt = useRef<{ signature: string; key: string } | null>(null);
   const nameInput = useRef<HTMLInputElement>(null);
   const contactInput = useRef<HTMLInputElement>(null);
   const addressInput = useRef<HTMLInputElement>(null);
@@ -106,7 +111,7 @@ export function Order({
   const contactError = !contact.trim()
     ? "Укажите телефон или Telegram для связи."
     : !customerContact
-      ? "Введите номер телефона с кодом страны, @username или ссылку t.me/username."
+      ? "Введите номер телефона с кодом страны или имя Telegram, например username."
       : "";
   const addressError = !address.trim()
     ? "Укажите адрес доставки."
@@ -132,11 +137,12 @@ export function Order({
       ...(tariffs.get(zone.fee_minor) || []),
       zone.city,
     ]);
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!basket.items.length) return;
+    if (!basket.items.length || sendingRef.current) return;
     setAttempted(true);
     setMessage("");
+    setSendError(false);
     if (nameError || contactError || addressError || dateError || paymentError || !zone || !customerContact) {
       requestAnimationFrame(() => {
         const section = nameError
@@ -181,9 +187,35 @@ export function Order({
       currency: "EUR",
     };
     window.dispatchEvent(new CustomEvent("menu:checkout", { detail: request }));
-    setMessage(
-      "Данные заказа подготовлены. Отправка на кухню пока не подключена — заказ ещё не отправлен.",
-    );
+    const signature = JSON.stringify(request);
+    if (attempt.current?.signature !== signature)
+      attempt.current = { signature, key: crypto.randomUUID() };
+    sendingRef.current = true;
+    setSending(true);
+    setMessage("Отправляем тестовый заказ…");
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
+        body: signature,
+        signal: AbortSignal.timeout(25_000),
+      });
+      if (!response.headers.get("Content-Type")?.includes("application/json"))
+        throw new Error("Тестовая отправка пока не настроена.");
+      const result = await response.json();
+      if (!response.ok || result.status !== "sent" || result.test !== true || typeof result.id !== "string")
+        throw new Error(typeof result.message === "string" ? result.message : "Не удалось отправить тестовый заказ. Попробуйте позже.");
+      setMessage(`Тестовый заказ № ${result.id} отправлен в Telegram. Получатель: @zakharlobanov.`);
+      window.dispatchEvent(new CustomEvent("menu:order-sent", { detail: { id: result.id, test: true } }));
+    } catch (error) {
+      setSendError(true);
+      setMessage(error instanceof Error && !["TimeoutError", "AbortError", "TypeError"].includes(error.name)
+        ? error.message
+        : "Не удалось подтвердить отправку. Проверьте чат с ботом и повторите попытку с теми же данными.");
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
     requestAnimationFrame(() =>
       document.querySelector(".checkout-message")?.scrollIntoView({
         block: "nearest",
@@ -221,6 +253,7 @@ export function Order({
           <Button
             variant="secondary"
             className="cart-back"
+            disabled={sending}
             onClick={() => setStep("cart")}
           >
             ← В корзину
@@ -234,8 +267,9 @@ export function Order({
               type="submit"
               form="checkout-form"
               className="sheet-add checkout-submit"
+              disabled={sending}
             >
-              <span>Оформить заказ</span>
+              <span>{sending ? "Отправляем…" : "Оформить заказ"}</span>
               <span className="checkout-total">
                 {total === null ? "—" : moneyLabel(total)}
               </span>
@@ -379,6 +413,8 @@ export function Order({
           className="checkout-form"
           id="checkout-form"
           noValidate
+          inert={sending}
+          aria-busy={sending}
           onSubmit={submit}
           onInput={() => setMessage("")}
         >
@@ -415,7 +451,7 @@ export function Order({
             autoCapitalize="none"
             spellCheck={false}
             maxLength={100}
-            placeholder="+357 … или @username"
+            placeholder="+357 … или username"
             required
             aria-invalid={(attempted && !!contactError) || undefined}
             aria-describedby={
@@ -423,6 +459,10 @@ export function Order({
             }
             value={contact}
             onChange={(event) => setContact(event.target.value)}
+            onBlur={(event) => {
+              const parsed = parseCustomerContact(event.target.value);
+              if (parsed?.type === "telegram") setContact(parsed.value);
+            }}
           />
           <p className="checkout-hint" id="contact-hint">
             Достаточно одного контакта, чтобы кухня могла подтвердить заказ и связаться при доставке.
@@ -586,7 +626,7 @@ export function Order({
             onChange={(event) => setWishes(event.target.value)}
           />
         </form>
-        <p className="checkout-message" role="status" hidden={!message}>
+        <p className="checkout-message" role={sendError ? "alert" : "status"} data-error={sendError} hidden={!message}>
           {message}
         </p>
         <div className="cart-summary">

@@ -884,7 +884,7 @@
     },
     {
       "id": "prd_5b8b4a3134ff",
-      "name": "Окрошка на рассоле",
+      "name": "Окрошка",
       "description": "Знакомый прохладный суп для обеда в тёплый день.",
       "category_ids": [
         "soups"
@@ -894,8 +894,156 @@
       ],
       "variants": [
         {
+          "id": "prd_5b8b4a3134ff_v2",
+          "name": "На квасе",
+          "price_minor": 900,
+          "portion": {
+            "min": 1000,
+            "max": 1000,
+            "unit": "ml"
+          },
+          "allergen_estimate": {
+            "status": "unconfirmed",
+            "reviewed_on": "2026-12-01",
+            "items": [
+              {
+                "allergen_id": "gluten",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              },
+              {
+                "allergen_id": "mustard",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              },
+              {
+                "allergen_id": "milk",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              },
+              {
+                "allergen_id": "eggs",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              }
+            ],
+            "cross_contact": null,
+            "complete": false
+          }
+        },
+        {
           "id": "prd_5b8b4a3134ff_v1",
-          "name": "Стандарт",
+          "name": "На рассоле",
+          "price_minor": 900,
+          "portion": {
+            "min": 1000,
+            "max": 1000,
+            "unit": "ml"
+          },
+          "allergen_estimate": {
+            "status": "unconfirmed",
+            "reviewed_on": "2026-12-01",
+            "items": [
+              {
+                "allergen_id": "gluten",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              },
+              {
+                "allergen_id": "mustard",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              },
+              {
+                "allergen_id": "milk",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              },
+              {
+                "allergen_id": "eggs",
+                "evidence": [
+                  {
+                    "basis": "typical_recipe",
+                    "reason": "Возможны яйцо, кефир / сметана, хлебный квас и горчица. Набор зависит от выбранной основы.",
+                    "source_ids": [],
+                    "classification_source_ids": [
+                      "fsa"
+                    ],
+                    "method": "editorial_inference_by_dish_type"
+                  }
+                ]
+              }
+            ],
+            "cross_contact": null,
+            "complete": false
+          }
+        },
+        {
+          "id": "prd_5b8b4a3134ff_v3",
+          "name": "На кефире",
           "price_minor": 900,
           "portion": {
             "min": 1000,
@@ -979,7 +1127,6 @@
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
-      "source_name": "Окрошка",
       "allergen_estimate": {
         "status": "unconfirmed",
         "scope": "union_of_variants",
@@ -987,25 +1134,33 @@
           {
             "allergen_id": "gluten",
             "variant_ids": [
-              "prd_5b8b4a3134ff_v1"
+              "prd_5b8b4a3134ff_v2",
+              "prd_5b8b4a3134ff_v1",
+              "prd_5b8b4a3134ff_v3"
             ]
           },
           {
             "allergen_id": "mustard",
             "variant_ids": [
-              "prd_5b8b4a3134ff_v1"
+              "prd_5b8b4a3134ff_v2",
+              "prd_5b8b4a3134ff_v1",
+              "prd_5b8b4a3134ff_v3"
             ]
           },
           {
             "allergen_id": "milk",
             "variant_ids": [
-              "prd_5b8b4a3134ff_v1"
+              "prd_5b8b4a3134ff_v2",
+              "prd_5b8b4a3134ff_v1",
+              "prd_5b8b4a3134ff_v3"
             ]
           },
           {
             "allergen_id": "eggs",
             "variant_ids": [
-              "prd_5b8b4a3134ff_v1"
+              "prd_5b8b4a3134ff_v2",
+              "prd_5b8b4a3134ff_v1",
+              "prd_5b8b4a3134ff_v3"
             ]
           }
         ],

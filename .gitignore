@@ -7,6 +7,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+/.local/
+/.wrangler/
 /output/*.zip
 /menu_3.pdf
 /wolt_add_number_*.jpg

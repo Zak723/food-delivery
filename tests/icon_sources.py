@@ -40,9 +40,14 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     shutil.copytree(root / 'scripts', project / 'scripts', ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copytree(root / 'source', project / 'source')
     shutil.copy2(root / 'index.html', project / 'index.html')
-    for name in ['package.json', 'package-lock.json', 'components.json', 'tsconfig.json', 'vite.config.ts', 'README.md']:
+    for name in ['package.json', 'package-lock.json', 'components.json', 'tsconfig.json', 'vite.config.ts', 'wrangler.jsonc', '.dev.vars.example', 'README.md']:
         shutil.copy2(root / name, project / name)
     shutil.copytree(root / 'assets', project / 'assets')
+    shutil.copytree(root / 'server', project / 'server')
+    shutil.copytree(root / 'tests', project / 'tests')
+    (project / '.dev.vars').write_text('TELEGRAM_BOT_TOKEN="must-not-ship"', encoding='utf-8')
+    (project / '.local').mkdir()
+    (project / '.local/orders.sqlite').write_text('must-not-ship', encoding='utf-8')
     icons = project / 'output/menu_delivery/icons'
     shutil.copytree(root / 'output/menu_delivery/icons', icons)
     icon = icons / 'soups.svg'
@@ -56,7 +61,7 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     for path, addition in edits.items():
         with path.open('a', encoding='utf-8') as file:
             file.write(addition)
-    editable = [project / 'index.html', *icons.glob('*.svg'), *[path for path in (project / 'assets').rglob('*') if path.is_file()]]
+    editable = [project / 'index.html', *icons.glob('*.svg'), *[path for folder in ['assets', 'server'] for path in (project / folder).rglob('*') if path.is_file()]]
     before = {path: path.read_bytes() for path in editable}
     subprocess.run(
         [sys.executable, str(project / 'scripts/build_menu.py')],
@@ -91,5 +96,11 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
         assert 'web/index.html' not in archive.namelist()
         assert 'vite.config.ts' in archive.namelist()
         assert 'package-lock.json' in archive.namelist()
-        assert not any(name.startswith(('node_modules/', 'dist/')) for name in archive.namelist())
+        assert 'wrangler.jsonc' in archive.namelist()
+        assert 'server/worker.ts' in archive.namelist()
+        assert 'server/schema.sql' in archive.namelist()
+        assert 'tests/orders.test.mjs' in archive.namelist()
+        assert '.dev.vars.example' in archive.namelist()
+        assert '.dev.vars' not in archive.namelist()
+        assert not any(name.startswith(('node_modules/', 'dist/', '.local/', '.wrangler/')) for name in archive.namelist())
 print('PASS: data build preserves edited HTML/CSS/JS/SVG, one icon source, archive contains the same editable files')

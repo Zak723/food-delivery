@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { cpSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { localOrders } from "./server/local-plugin.ts";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 
@@ -11,6 +12,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    localOrders(),
     {
       name: "canonical-menu-assets",
       apply: "build",
@@ -26,5 +28,10 @@ export default defineConfig({
   ],
   resolve: { alias: { "@": path.join(root, "assets") } },
   publicDir: false,
+  server: {
+    fs: {
+      deny: [".env", ".env.*", ".dev.vars", ".dev.vars.*", "*.{crt,pem}", "**/.git/**", "**/.local/**", "**/.wrangler/**"],
+    },
+  },
   build: { outDir: "dist" },
 });

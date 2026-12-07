@@ -79,7 +79,7 @@
   border-bottom-color:#234b3a;
 }
 .category-tab:focus-visible,.category-arrow:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:-3px;
   border-radius:8px;
 }

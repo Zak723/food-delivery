@@ -63,7 +63,7 @@ html[data-page="catalog"] .site-header.is-scroll-hidden {
   border-color:#9bb5a7;
 }
 .site-nav a:focus-visible,.account-link:focus-visible,.login-return:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:3px;
 }
 .site-page[hidden],.catalog-intro[hidden] {

@@ -21,7 +21,7 @@
   cursor:pointer;
 }
 .cart-back:focus-visible,.cart-stepper button:focus-visible,.cart-return:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:2px;
 }
 .cart-item {
@@ -199,7 +199,7 @@
   font:400 16px/1.5 var(--font-sans);
 }
 .checkout-form>input:focus-visible,.checkout-form>select:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:2px;
 }
 .checkout-form>.checkout-section-title {
@@ -237,7 +237,7 @@
   resize:vertical;
 }
 .checkout-form>.checkout-wishes:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:2px;
 }
 .address-delivery {
@@ -285,6 +285,11 @@
   border-radius:10px;
   background:#f3f7ef;
 }
+.checkout-message[data-error="true"] {
+  color:var(--color-destructive);
+  border-color:var(--color-destructive);
+  background:white;
+}
 .delivery-date {
   border:0;
   padding:0;
@@ -323,7 +328,7 @@
   color:#294D30;
 }
 .delivery-day:has(input:focus-visible) {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:2px;
 }
 .delivery-day input {
@@ -383,7 +388,7 @@
   flex:none;
 }
 .payment-choice input:focus-visible {
-  outline:3px solid #b0731b;
+  outline:3px solid var(--color-ring);
   outline-offset:3px;
 }
 .checkout-footer {
