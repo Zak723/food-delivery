@@ -1,9 +1,10 @@
-import json, re, hashlib, zipfile
+import json, re, hashlib, zipfile, textwrap
 from pathlib import Path
 from collections import Counter
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'output/menu_delivery'
+INFORMATION=json.loads((ROOT/'assets/content/information.json').read_text(encoding='utf-8'))
 DATA='''
 @2|soups
 Борщ|9|l1
@@ -431,6 +432,10 @@ write_research(OUT,menu)
 
 stats={'products':len(products),'variants':sum(len(p['variants']) for p in products),'categories':len(CATNAMES),'products_with_portion_missing':sum('portion_missing' in p['review_flags'] for p in products),'products_with_unweighed_serving':sum('portion_weight_missing' in p['review_flags'] for p in products),'products_with_specific_review_flags':sum(any(f not in ['portion_missing','portion_weight_missing'] for f in p['review_flags']) for p in products)}
 
+checklist_text='\n'.join(textwrap.fill(item,width=88,initial_indent=f'{index}. ',subsequent_indent='   ') for index,item in enumerate(INFORMATION['questions']['items'],1))
+delivery_text='\n\n'.join(INFORMATION['delivery']['paragraphs'])
+research_date='.'.join(reversed(INFORMATION['allergens']['updated_on'].split('-')))
+
 report=f'''КАТАЛОГ ДОСТАВКИ — ПОДГОТОВКА К ИМПОРТУ
 Источник: menu_3.pdf, 17 страниц. Дата подготовки: 30.11.2026.
 Дата действия исходного меню неизвестна; цены перенесены, но не подтверждены на сегодня.
@@ -476,37 +481,12 @@ description_origin=editorial; исходные описания из PDF сох�
 Название «Цитрусовый кекс» — редакционная группировка четырёх исходных вкусов.
 На страницах 8, 13–17 некоторые цены без слова «евро»; EUR принят по контексту меню.
 
-ЧТО ИСПРАВИТЬ ПЕРЕД ПРОДАЖАМИ
-1. Подтвердить вес/объём/число штук каждой позиции с portion=null. Нельзя переносить
-   1 кг от первого салата на все салаты; вес большинства салатов не указан.
-2. Котлеты (стр. 9): «курица — 13; свинина/свинина — 12,50». Повтор сохранён
-   буквально. Не заменять догадкой на смесь свинины и говядины.
-3. Шницель: 1 кг явно указан только для курицы; для свинины фасовка неизвестна.
-   Холодец: 1 л явно указан только для свинины; для курицы объём неизвестен.
-   Пельмени: фасовка отсутствует у всех трёх вариантов.
-4. Бешбармак: в PDF 1 литр. Не исправлялся на килограмм автоматически.
-5. Тыквенный кекс: 2 EUR/шт. (стр. 15) и 11 EUR без фасовки (стр. 16).
-   Сохранены две карточки, требуется подтвердить разную упаковку или ошибку.
-6. Уточнить рецептуры, полный состав, аллергены и перекрёстный контакт для всех блюд.
-   Уточнить содержимое Рафаэлло, горячих бутербродов, закуски из лаваша и других
-   позиций, название которых не раскрывает состав.
-7. Получить актуальные цены, наличие, фотографии, имя продавца и контакты.
-   Instagram infood0501 указан в источнике; телефонов и ссылок Facebook/WhatsApp нет.
-8. Для полуфабрикатов определить отдельные позиции, состояние (готовое/замороженное),
-   фасовку и цену. Сам заголовок раздела не доказывает наличие каждого блюда замороженным.
-9. Установить минимальную сумму, срок предзаказа, время приготовления, график,
-   срок доставки, границы зон, часовой пояс и правила оплаты/упаковки.
-10. Летом доставка после 18:00, зимой время согласуется. Даты сезонов, дни недели
-    и точные интервалы неизвестны, автоматический календарь не создан.
-11. Клубничное тирамису доступно в сезон клубники; даты сезона неизвестны.
-12. Произвольные блюда, начинки блинов и праздничные заказы оформлять как запрос
-    с последующим согласованием цены; неопределённых позиций с нулевой ценой нет.
+{INFORMATION['questions']['checklist_heading']}
+{checklist_text}
 
-ДОСТАВКА И ОПЛАТА ИЗ ИСТОЧНИКА
-Никосия 4 EUR; Ларнака 4 EUR; Лимассол 5 EUR; Пафос 5 EUR.
+{INFORMATION['delivery']['heading'].upper()}
+{delivery_text}
 Сбор за доставку начисляется один раз на заказ по выбранной зоне, отдельно от позиций.
-Наличные или перевод на карту при/после получения. Наличие эквайринга не заявлено.
-Каналы заказа: Instagram, Facebook, WhatsApp. Праздничные предзаказы принимаются.
 
 РЕКОМЕНДУЕМЫЙ ЭКРАН КАРТОЧКИ
 Название → фото → подтверждённое описание → вариант → фасовка → цена → количество.
@@ -520,7 +500,7 @@ description_origin=editorial; исходные описания из PDF сох�
 корректность диапазонов и единиц порций, наличие ссылок на исходные страницы.
 Все 16 страниц с блюдами включены. Полный текст PDF сохранён внутри menu.json.
 '''
-report+='\nОБНОВЛЕНИЕ 01.12.2026: АЛЛЕРГЕНЫ\nДобавлены предварительные оценки для каждой позиции и отображение в каталоге.\nПодробности: ALLERGENS.txt и allergen_research.json.\nПоле allergens остаётся null: кухня состав не подтвердила. Оценки в allergen_estimate.\nВсе оценки unconfirmed, complete=false; cross_contact=null.\nПустой список оценок не означает отсутствие аллергенов.\n'
+report+=f'\nОБНОВЛЕНИЕ {research_date}: АЛЛЕРГЕНЫ\nДобавлены предварительные оценки для каждой позиции и отображение в каталоге.\nПодробности: ALLERGENS.txt и allergen_research.json.\nПоле allergens остаётся null: кухня состав не подтвердила. Оценки в allergen_estimate.\nВсе оценки unconfirmed, complete=false; cross_contact=null.\nПустой список оценок не означает отсутствие аллергенов.\n'
 (OUT/'README.txt').write_text(report,encoding='utf-8-sig')
 (OUT/'review.json').write_text(json.dumps({'summary':stats,'global_missing':['ingredients','allergens','availability','images','merchant_name','confirmed_price_date'],'items':[{'product_id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'flags':p['review_flags']} for p in products if p['review_flags']]},ensure_ascii=False,indent=2),encoding='utf-8')
 

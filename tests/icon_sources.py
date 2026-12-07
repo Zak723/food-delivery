@@ -61,6 +61,14 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     for path, addition in edits.items():
         with path.open('a', encoding='utf-8') as file:
             file.write(addition)
+    # One edit to shared copy must reach both generated documents and research data.
+    content_path = project / 'assets/content/information.json'
+    information = json.loads(content_path.read_text(encoding='utf-8'))
+    information['questions']['items'][0] += ' Проверка общего текста вопроса.'
+    information['delivery']['paragraphs'][0] += ' Проверка общего текста доставки.'
+    information['allergens']['disclaimer'] += ' Проверка общего пояснения.'
+    information['allergens']['sources'][0]['scope'] += ' Проверка общего источника.'
+    content_path.write_text(json.dumps(information, ensure_ascii=False, indent=2), encoding='utf-8')
     editable = [project / 'index.html', *icons.glob('*.svg'), *[path for folder in ['assets', 'server'] for path in (project / folder).rglob('*') if path.is_file()]]
     before = {path: path.read_bytes() for path in editable}
     subprocess.run(
@@ -72,6 +80,16 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
     assert not (project / 'output/menu_delivery/catalog.html').exists()
     assert not (project / 'output/menu_delivery/assets').exists()
     data = json.loads((project / 'output/menu_delivery/menu.json').read_text(encoding='utf-8'))
+    normalize = lambda value: ' '.join(value.split())
+    readme = normalize((project / 'output/menu_delivery/README.txt').read_text(encoding='utf-8-sig'))
+    for item in information['questions']['items'] + information['delivery']['paragraphs']:
+        assert normalize(item) in readme
+    allergens = (project / 'output/menu_delivery/ALLERGENS.txt').read_text(encoding='utf-8-sig')
+    assert information['allergens']['disclaimer'] in allergens
+    assert information['allergens']['sources_intro'] in allergens
+    assert information['allergens']['sources'][0]['scope'] in allergens
+    assert data['allergen_research']['disclaimer'] == information['allergens']['disclaimer']
+    assert data['allergen_research']['sources'] == information['allergens']['sources']
     category_icons = {(icons / (category['id'] + '.svg')).resolve() for category in data['categories']}
     for entry in [project / 'index.html', project / 'output/menu_delivery/icons.html']:
         parser = IconReferences()
@@ -100,6 +118,7 @@ with tempfile.TemporaryDirectory(prefix='food-delivery-icons-', dir=temporary_ro
         assert 'server/worker.ts' in archive.namelist()
         assert 'server/schema.sql' in archive.namelist()
         assert 'tests/orders.test.mjs' in archive.namelist()
+        assert 'assets/content/information.json' in archive.namelist()
         assert '.dev.vars.example' in archive.namelist()
         assert '.dev.vars' not in archive.namelist()
         assert not any(name.startswith(('node_modules/', 'dist/', '.local/', '.wrangler/')) for name in archive.namelist())

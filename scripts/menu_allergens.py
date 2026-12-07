@@ -1,5 +1,6 @@
 """Research-assisted estimates. Never turn these into confirmed declarations."""
 import re, json
+from pathlib import Path
 
 TAXONOMY = {
  'gluten':'Глютен', 'crustaceans':'Ракообразные', 'eggs':'Яйца',
@@ -7,20 +8,10 @@ TAXONOMY = {
  'nuts':'Орехи', 'celery':'Сельдерей', 'mustard':'Горчица', 'sesame':'Кунжут',
  'sulphites':'Сульфиты', 'lupin':'Люпин', 'molluscs':'Моллюски',
 }
-SOURCES = [
- {'id':'sulphites','title':'Allergy UK: Sulphites','url':'https://www.allergyuk.org/resources/sulphites-and-airway-symptoms-factsheet/','scope':'Возможные сульфиты в обработанных сухофруктах; концентрация готового блюда неизвестна.'},
- {'id':'soy','title':'Allergy UK: Soya allergy','url':'https://www.allergyuk.org/resources/soya-allergy-factsheet/','scope':'Соя в соусах и лецитине; пшеница в обычном соевом соусе.'},
- {'id':'fsa','title':'Food Standards Agency: справочник 14 аллергенов и работа с рецептурами','url':'https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses','scope':'Классификация аллергенов и необходимость проверки фактических ингредиентов; не рецепт конкретного продавца.'},
- {'id':'carbonara','title':'Good Food: Spaghetti carbonara','url':'https://www.bbcgoodfood.com/recipes/ultimate-spaghetti-carbonara-recipe','scope':'Пример пасты с яйцами, сыром и маслом.'},
- {'id':'caesar','title':'Good Food: Chicken Caesar salad','url':'https://www.bbcgoodfood.com/recipes/chicken-caesar-salad','scope':'Пример салата с хлебом, сыром, майонезом и анчоусами.'},
- {'id':'hummus','title':'Good Food: Hummus','url':'https://www.bbcgoodfood.com/recipes/hummus','scope':'Пример хумуса с тахини. Хлеб для подачи не включён в оценку самого хумуса.'},
- {'id':'puttanesca','title':'Good Food: Spaghetti puttanesca','url':'https://www.bbcgoodfood.com/recipes/spaghetti-puttanesca','scope':'Пример соуса с анчоусами.'},
- {'id':'pancakes','title':'Good Food: Easy pancakes','url':'https://www.bbcgoodfood.com/recipes/easy-pancakes','scope':'Пример блинного теста с мукой, яйцами и молоком.'},
- {'id':'dumplings','title':'Great British Chefs: Pierogi ruskie','url':'https://www.greatbritishchefs.com/recipes/pierogi-ruskie-recipe','scope':'Пример теста с пшеничной мукой и яйцом; начинка и подача зависят от блюда.'},
- {'id':'salad','title':'Good Food: Easy Russian salad','url':'https://www.bbcgoodfood.com/recipes/easy-russian-salad','scope':'Пример салата с майонезом; состав конкретного майонеза нужно проверить.'},
- {'id':'baklava','title':'Good Food: Baklava','url':'https://www.bbcgoodfood.com/recipes/baklava','scope':'Пример пахлавы с тестом фило, сливочным маслом и орехами.'},
-]
-DISCLAIMER='Предварительная оценка. Кухня не подтвердила состав и перекрёстный контакт. Список может быть неполным; перед заказом при аллергии уточните состав у продавца.'
+INFORMATION=json.loads((Path(__file__).resolve().parents[1]/'assets/content/information.json').read_text(encoding='utf-8'))
+SOURCES=INFORMATION['allergens']['sources']
+DISCLAIMER=INFORMATION['allergens']['disclaimer']
+RESEARCHED_ON=INFORMATION['allergens']['updated_on']
 
 def estimate(p,v):
     n=p.get('source_name',p['name']).lower().replace('ё','е'); variant=v['name'].lower().replace('ё','е')
@@ -114,13 +105,13 @@ def estimate(p,v):
     if any(w in t for w in ['кураг','изюм','чернослив','финик','штоллен']):
         add('sulphites','Возможна обработка сухофруктов сульфитами; проверить этикетку и итоговую концентрацию, наличие не подтверждено.',source='sulphites')
     # Name-only opaque products remain unknown rather than receiving a made-up recipe.
-    return {'status':'unconfirmed','reviewed_on':'2026-12-01','items':sort_allergens(found.values()),'cross_contact':None,'complete':False}
+    return {'status':'unconfirmed','reviewed_on':RESEARCHED_ON,'items':sort_allergens(found.values()),'cross_contact':None,'complete':False}
 
 def enrich(menu):
     menu['schema_version']='1.1.0'
-    menu['updated_on']='2026-12-01'
+    menu['updated_on']=RESEARCHED_ON
     menu['allergen_taxonomy']=[{'id':k,'name':v} for k,v in sorted(TAXONOMY.items(),key=lambda x:x[1].casefold().replace('ё','е'))]
-    menu['allergen_research']={'researched_on':'2026-12-01','disclaimer':DISCLAIMER,'sources':SOURCES,'method':'Слова в меню + оценка по типам рецептур. Внешние рецепты — аналоги, а не рецептуры продавца. Не все типы блюд исследованы по отдельному рецепту.','sulphites_note':'Для сульфитов проверить концентрацию более 10 мг/кг или 10 мг/л, выраженную как SO2; обработка сырья не доказывает порог в готовом блюде.','not_inferred':['Нет сведений о перекрёстном контакте.','Арахис, люпин и другие аллергены не добавлены всем блюдам без основания.','Пустой список оценок не означает отсутствие аллергенов.','Другие продукты вне справочника 14 аллергенов также могут вызывать реакцию.']}
+    menu['allergen_research']={'researched_on':RESEARCHED_ON,'disclaimer':DISCLAIMER,'sources':SOURCES,'method':'Слова в меню + оценка по типам рецептур. Внешние рецепты — аналоги, а не рецептуры продавца. Не все типы блюд исследованы по отдельному рецепту.','sulphites_note':'Для сульфитов проверить концентрацию более 10 мг/кг или 10 мг/л, выраженную как SO2; обработка сырья не доказывает порог в готовом блюде.','not_inferred':['Нет сведений о перекрёстном контакте.','Арахис, люпин и другие аллергены не добавлены всем блюдам без основания.','Пустой список оценок не означает отсутствие аллергенов.','Другие продукты вне справочника 14 аллергенов также могут вызывать реакцию.']}
     for p in menu['products']:
         for v in p['variants']:v['allergen_estimate']=estimate(p,v)
         combined={}
@@ -137,14 +128,14 @@ def sort_allergens(items):
     return sorted(items,key=lambda x:TAXONOMY[x['allergen_id']].casefold().replace('ё','е'))
 
 def write_research(out,menu):
-    report={'researched_on':'2026-12-01','taxonomy':menu['allergen_taxonomy'],**menu['allergen_research'],'products':[{'id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'variants':[{'id':v['id'],'name':v['name'],**v['allergen_estimate']} for v in p['variants']]} for p in menu['products']]}
+    report={'researched_on':RESEARCHED_ON,'taxonomy':menu['allergen_taxonomy'],**menu['allergen_research'],'products':[{'id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'variants':[{'id':v['id'],'name':v['name'],**v['allergen_estimate']} for v in p['variants']]} for p in menu['products']]}
     (out/'allergen_research.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-    txt='АЛЛЕРГЕНЫ — ИССЛЕДОВАНИЕ И ОГРАНИЧЕНИЯ\n01.12.2026\n\n'+DISCLAIMER+'\n\n'
+    txt='АЛЛЕРГЕНЫ — ИССЛЕДОВАНИЕ И ОГРАНИЧЕНИЯ\n'+'.'.join(reversed(RESEARCHED_ON.split('-')))+'\n\n'+DISCLAIMER+'\n\n'+INFORMATION['allergens']['notice']+'\n\n'
     txt+='Справочник включает 14 групп. Это не полный список всех возможных пищевых аллергий.\n'
     txt+='Молоко обозначает молочные белки, а не только лактозу. Рыба, ракообразные и моллюски разделены.\n'
     txt+='Гречка, киноа, рис и нут не приравнены автоматически к глютену; кунжут и арахис не смешаны с орехами.\n'
     txt+='Сульфиты у сухофруктов — только гипотеза; проверить сырьё и концентрацию в готовом продукте.\n\n'
-    txt+='МЕТОД\n'+menu['allergen_research']['method']+'\n'
+    txt+='МЕТОД\n'+INFORMATION['allergens']['sources_intro']+'\n'+menu['allergen_research']['method']+'\n'
     txt+='Каждый вариант оценён отдельно. Явный ингредиент отмечен как menu_text, предположение — typical_recipe.\n'
     txt+='Все оценки unconfirmed, complete=false. Поле allergens осталось null для будущих подтверждённых данных.\n'
     txt+='В продукте allergen_estimate — объединение вариантов; при заказе читать оценку выбранной позиции.\n'

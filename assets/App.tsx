@@ -16,12 +16,13 @@ import { useHeader } from "@/hooks/use-header";
 import { BasketProvider } from "@/state/basket";
 import { menuPath } from "@/lib/menu";
 import type { Menu, Product, Route } from "@/lib/types";
+import information from "@/content/information.json";
 
 const siteTitle = "Славянская еда от Инны Высочин";
 const routeLabels = {
   catalog: "Меню",
-  delivery: "Доставка и оплата",
-  faq: "Вопросы",
+  delivery: information.delivery.title,
+  faq: information.questions.title,
   login: "Вход",
 };
 function readRoute(): Route {

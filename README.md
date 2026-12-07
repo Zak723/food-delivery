@@ -26,7 +26,8 @@ assets/components/catalog.tsx      Поиск, табы, scrollspy, свайп �
 assets/components/dish-details.tsx Блюдо, варианты, количество и пожелания
 assets/components/order.tsx        Кнопка заказа, корзина, адрес и оплата
 assets/components/order-confirmation.tsx Подтверждение отправки и детали заказа
-assets/components/information-pages.tsx Доставка, FAQ и форма входа
+assets/components/information-pages.tsx Разметка доставки, вопросов и формы входа
+assets/content/information.json    Общие тексты доставки, вопросов и аллергенов
 assets/components/responsive-sheet.tsx Общая доступная панель shadcn Sheet
 assets/components/ui/              Исходный код компонентов shadcn/ui
 assets/state/basket.tsx            Общее состояние корзины в React Context
@@ -53,6 +54,15 @@ wrangler.jsonc                    Worker, статические файлы и �
 Разметку карточек и экранов теперь нужно менять в соответствующем `.tsx`-компоненте.
 Корневой `index.html` только подключает приложение. HTML-шаблонов и второй
 редактируемой страницы каталога нет. Старые DOM-модули `assets/js/` удалены.
+
+Тексты страниц «Доставка и оплата» и «Вопросы», список замечаний, пояснения об
+аллергенах и ссылки на источники редактируются в `assets/content/information.json`.
+Сайт импортирует этот файл напрямую: Vite подхватывает изменения после сохранения.
+Нумерация вопросов создаётся автоматически по массиву `questions.items`.
+Для обновления `output/menu_delivery/README.txt`, `ALLERGENS.txt` и архива
+исходников после правок выполните `python scripts/build_menu.py`. Эти файлы —
+результат генерации; вручную их редактировать не нужно. Python-скрипты читают
+общий JSON и не перезаписывают его или React-компоненты.
 
 В проект через официальный CLI добавлены Button, Input, Textarea, Badge, Card,
 RadioGroup, Sheet, Accordion и Label. Их исходники лежат в `assets/components/ui/`.
