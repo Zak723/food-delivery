@@ -13,6 +13,16 @@ html[data-page="catalog"] .site-header.is-scroll-hidden {
   transform:translateY(-100%);
   pointer-events:none;
 }
+
+#faq-page ol {
+  list-style: decimal;
+  padding-inline-start: 24px;
+}
+
+#faq-page ol > li {
+  display: list-item;
+}
+
 .site-header-inner {
   display:flex;
   align-items:center;

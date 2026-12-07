@@ -108,7 +108,7 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#q').isVisible(), false);
     assert.match(await page.locator('#delivery-page').innerText(), /Никосия и Ларнака — 4 €.*Лимассол и Пафос — 5 €/);
     assert.equal(await navigation.locator('[aria-current="page"]').innerText(), 'Доставка и оплата');
-    const movedParagraphs = ['⚠️Котлеты:', 'Цены перенесены из исходника.', '⚠️Фото, КБЖУ'];
+    const movedParagraphs = ['Котлеты (стр. 9):', 'Цены перенесены из исходника.', 'КБЖУ и полные рецептуры отсутствуют.'];
     for (const text of movedParagraphs) assert.equal((await page.locator('#delivery-page').innerText()).includes(text), false);
     await page.goBack();
     await page.locator('#catalog-page').waitFor({ state: 'visible' });
