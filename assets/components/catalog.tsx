@@ -308,7 +308,7 @@ export function Catalog({
       className="site-page"
       data-page="catalog"
       hidden={!active}
-      aria-label="Каталог"
+      aria-label="Меню"
     >
       <div className="catalog-controls" ref={controls}>
         <div className="bar">

@@ -301,7 +301,7 @@ export function InformationPages({
             </Button>
           </form>
           <a className="login-return" href="#catalog">
-            Вернуться в каталог
+            Вернуться в меню
           </a>
         </Card>
       </section>

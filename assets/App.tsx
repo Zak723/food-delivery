@@ -17,7 +17,7 @@ import type { Menu, Product, Route } from "@/lib/types";
 
 const siteTitle = "Славянская еда от Инны Высочин";
 const routeLabels = {
-  catalog: "Каталог",
+  catalog: "Меню",
   delivery: "Доставка",
   faq: "FAQ",
   login: "Вход",

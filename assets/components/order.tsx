@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -16,6 +17,7 @@ import {
   zoneAliases,
 } from "@/lib/menu";
 import type { DeliveryZone } from "@/lib/types";
+import { parseCustomerContact } from "@/lib/contact";
 
 const timeNote = "Доставка после 18:00 зимой";
 
@@ -69,6 +71,8 @@ export function Order({
 }) {
   const basket = useBasket();
   const [step, setStep] = useState<"cart" | "checkout">("cart");
+  const [customerName, setCustomerName] = useState("");
+  const [contact, setContact] = useState("");
   const [address, setAddress] = useState(""),
     [courier, setCourier] = useState(""),
     [wishes, setWishes] = useState("");
@@ -76,12 +80,18 @@ export function Order({
     [date, setDate] = useState(""),
     [message, setMessage] = useState("");
   const [days, setDays] = useState(deliveryDays);
+  const [attempted, setAttempted] = useState(false);
+  const nameInput = useRef<HTMLInputElement>(null);
+  const contactInput = useRef<HTMLInputElement>(null);
   const addressInput = useRef<HTMLInputElement>(null);
+  const paymentSection = useRef<HTMLFieldSetElement>(null);
+  const dateSection = useRef<HTMLFieldSetElement>(null);
   const cartItems = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     setStep("cart");
     setMessage("");
+    setAttempted(false);
     const next = deliveryDays();
     setDays(next);
     setDate((current) =>
@@ -91,6 +101,30 @@ export function Order({
   const zone = resolveZone(address, zones);
   const total = zone ? basket.subtotal + zone.fee_minor : null;
   const checkout = step === "checkout";
+  const customerContact = parseCustomerContact(contact);
+  const nameError = customerName.trim() ? "" : "Укажите, как к вам обращаться.";
+  const contactError = !contact.trim()
+    ? "Укажите телефон или Telegram для связи."
+    : !customerContact
+      ? "Введите номер телефона с кодом страны, @username или ссылку t.me/username."
+      : "";
+  const addressError = !address.trim()
+    ? "Укажите адрес доставки."
+    : !zone
+      ? "Укажите один город доставки: Никосия, Ларнака, Лимассол или Пафос."
+      : !addressWords(address).some(
+            (word) =>
+              !zoneAliases(zone).includes(word) &&
+              !["г", "город"].includes(word),
+          )
+        ? "Добавьте к городу улицу, дом и при необходимости квартиру."
+        : "";
+  const paymentError = ["revolut", "cash"].includes(payment)
+    ? ""
+    : "Выберите способ оплаты.";
+  const dateError = days.some((day) => day.value === date)
+    ? ""
+    : "Выберите день доставки.";
   const { sums, incomplete } = basketMeasures(basket.items);
   const tariffs = new Map<number, string[]>();
   for (const zone of zones)
@@ -100,27 +134,39 @@ export function Order({
     ]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!zone) {
-      addressInput.current!.setCustomValidity(
-        "Укажите один город доставки: Никосия, Ларнака, Лимассол или Пафос.",
-      );
-      addressInput.current!.reportValidity();
+    if (!basket.items.length) return;
+    setAttempted(true);
+    setMessage("");
+    if (nameError || contactError || addressError || dateError || paymentError || !zone || !customerContact) {
+      requestAnimationFrame(() => {
+        const section = nameError
+          ? nameInput.current
+          : contactError
+            ? contactInput.current
+            : addressError
+              ? addressInput.current
+              : dateError
+                ? dateSection.current
+                : paymentSection.current;
+        const control =
+          section instanceof HTMLInputElement
+            ? section
+            : section?.querySelector<HTMLButtonElement>('[role="radio"]');
+        control?.focus({ preventScroll: true });
+        section?.scrollIntoView({
+          block: "center",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
+      });
       return;
     }
-    if (
-      !addressWords(address).filter(
-        (word) =>
-          !zoneAliases(zone).includes(word) && !["г", "город"].includes(word),
-      ).length
-    ) {
-      addressInput.current!.setCustomValidity(
-        "Добавьте к городу улицу, дом и при необходимости квартиру.",
-      );
-      addressInput.current!.reportValidity();
-      return;
-    }
-    if (!event.currentTarget.reportValidity() || !basket.items.length) return;
     const request = {
+      customer: {
+        name: customerName.trim(),
+        contact: customerContact,
+      },
       items: basket.items.map((item) => ({ ...item })),
       address: address.trim(),
       city: zone.city,
@@ -136,17 +182,15 @@ export function Order({
     };
     window.dispatchEvent(new CustomEvent("menu:checkout", { detail: request }));
     setMessage(
-      "Данные заказа подготовлены. Адрес, дата, оплата и пожелания сохранены в текущем заказе.",
+      "Данные заказа подготовлены. Отправка на кухню пока не подключена — заказ ещё не отправлен.",
     );
     requestAnimationFrame(() =>
-      document
-        .querySelector(".checkout-message")
-        ?.scrollIntoView({
-          block: "nearest",
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-        }),
+      document.querySelector(".checkout-message")?.scrollIntoView({
+        block: "nearest",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      }),
     );
   }
   function changeQuantity(key: string, delta: number) {
@@ -185,7 +229,7 @@ export function Order({
       }
       footer={
         checkout ? (
-          <div className="sheet-footer checkout-footer">
+          <div className="sheet-footer checkout-footer" key="checkout-footer">
             <Button
               type="submit"
               form="checkout-form"
@@ -199,12 +243,15 @@ export function Order({
           </div>
         ) : (
           basket.items.length > 0 && (
-            <div className="sheet-footer cart-footer">
+            <div className="sheet-footer cart-footer" key="cart-footer">
               <Button
+                type="button"
                 className="sheet-add cart-continue"
-                onClick={() => {
+                onClick={(event) => {
+                  event.preventDefault();
                   setStep("checkout");
                   setMessage("");
+                  setAttempted(false);
                 }}
               >
                 <span>Продолжить</span>
@@ -331,11 +378,62 @@ export function Order({
         <form
           className="checkout-form"
           id="checkout-form"
+          noValidate
           onSubmit={submit}
           onInput={() => setMessage("")}
         >
+          <h3 className="checkout-section-title">Ваши контакты</h3>
+          <Label htmlFor="customer-name">
+            Как к вам обращаться<span className="checkout-required" aria-hidden="true" />
+          </Label>
+          <Input
+            ref={nameInput}
+            id="customer-name"
+            name="customer-name"
+            autoComplete="name"
+            maxLength={80}
+            placeholder="Ваше имя"
+            required
+            aria-invalid={(attempted && !!nameError) || undefined}
+            aria-describedby={attempted && nameError ? "name-error" : undefined}
+            value={customerName}
+            onChange={(event) => setCustomerName(event.target.value)}
+          />
+          {attempted && nameError && (
+            <p className="checkout-error" id="name-error" role="alert">
+              {nameError}
+            </p>
+          )}
+          <Label htmlFor="customer-contact">
+            Телефон или Telegram<span className="checkout-required" aria-hidden="true" />
+          </Label>
+          <Input
+            ref={contactInput}
+            id="customer-contact"
+            name="customer-contact"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={100}
+            placeholder="+357 … или @username"
+            required
+            aria-invalid={(attempted && !!contactError) || undefined}
+            aria-describedby={
+              attempted && contactError ? "contact-hint contact-error" : "contact-hint"
+            }
+            value={contact}
+            onChange={(event) => setContact(event.target.value)}
+          />
+          <p className="checkout-hint" id="contact-hint">
+            Достаточно одного контакта, чтобы кухня могла подтвердить заказ и связаться при доставке.
+          </p>
+          {attempted && contactError && (
+            <p className="checkout-error" id="contact-error" role="alert">
+              {contactError}
+            </p>
+          )}
           <Label className="checkout-section-title" htmlFor="delivery-address">
-            Куда доставить
+            Куда доставить<span className="checkout-required" aria-hidden="true" />
           </Label>
           <Input
             ref={addressInput}
@@ -344,14 +442,23 @@ export function Order({
             autoComplete="street-address"
             placeholder="Город, улица, дом, квартира"
             list="delivery-address-suggestions"
-            aria-describedby="delivery-tariffs"
+            aria-describedby={
+              attempted && addressError
+                ? "delivery-tariffs address-error"
+                : "delivery-tariffs"
+            }
+            aria-invalid={(attempted && !!addressError) || undefined}
             required
             value={address}
             onChange={(event) => {
-              event.target.setCustomValidity("");
               setAddress(event.target.value);
             }}
           />
+          {attempted && addressError && (
+            <p className="checkout-error" id="address-error" role="alert">
+              {addressError}
+            </p>
+          )}
           <datalist id="delivery-address-suggestions">
             {zones.map((zone) => (
               <option key={zone.city} value={zone.city + ", "} />
@@ -361,9 +468,15 @@ export function Order({
             <span className="address-delivery-label">
               {zone ? "Доставка · " + zone.city : "Стоимость доставки"}
             </span>
-            <strong className="address-delivery-price">
-              {zone ? moneyLabel(zone.fee_minor) : "—"}
-            </strong>
+            {zone ? (
+              <strong className="address-delivery-price">
+                {moneyLabel(zone.fee_minor)}
+              </strong>
+            ) : (
+              <Badge variant="secondary" className="bg-neutral-100 text-neutral-600">
+                Укажите адрес
+              </Badge>
+            )}
           </div>
           <p className="delivery-tariffs" id="delivery-tariffs">
             {[...tariffs]
@@ -373,7 +486,7 @@ export function Order({
               .join(" · ")}
           </p>
           <Label
-            className="checkout-section-title"
+            className="checkout-field-title"
             htmlFor="courier-instructions"
           >
             Инструкции для курьера
@@ -385,8 +498,8 @@ export function Order({
             value={courier}
             onChange={(event) => setCourier(event.target.value)}
           />
-          <fieldset className="delivery-date">
-            <legend>Когда доставить</legend>
+          <fieldset className="delivery-date" ref={dateSection}>
+            <legend>Когда доставить<span className="checkout-required" aria-hidden="true" /></legend>
             <RadioGroup
               className="delivery-days"
               name="delivery-date"
@@ -394,6 +507,10 @@ export function Order({
               onValueChange={setDate}
               required
               aria-label="Когда доставить"
+              aria-invalid={(attempted && !!dateError) || undefined}
+              aria-describedby={
+                attempted && dateError ? "date-error" : undefined
+              }
             >
               {days.map((day) => (
                 <label
@@ -412,16 +529,25 @@ export function Order({
                 </label>
               ))}
             </RadioGroup>
+            {attempted && dateError && (
+              <p className="checkout-error" id="date-error" role="alert">
+                {dateError}
+              </p>
+            )}
           </fieldset>
           <p className="delivery-time-notice">{timeNote}</p>
-          <fieldset className="payment-options">
-            <legend>Способ оплаты</legend>
+          <fieldset className="payment-options" ref={paymentSection}>
+            <legend>Способ оплаты<span className="checkout-required" aria-hidden="true" /></legend>
             <RadioGroup
               name="payment"
               value={payment}
               onValueChange={setPayment}
               required
               aria-label="Способ оплаты"
+              aria-invalid={(attempted && !!paymentError) || undefined}
+              aria-describedby={
+                attempted && paymentError ? "payment-error" : undefined
+              }
             >
               {[
                 ["revolut", "Револют"],
@@ -441,8 +567,13 @@ export function Order({
                 </label>
               ))}
             </RadioGroup>
+            {attempted && paymentError && (
+              <p className="checkout-error" id="payment-error" role="alert">
+                {paymentError}
+              </p>
+            )}
           </fieldset>
-          <Label className="checkout-section-title" htmlFor="checkout-wishes">
+          <Label className="checkout-field-title" htmlFor="checkout-wishes">
             Пожелания
           </Label>
           <Textarea

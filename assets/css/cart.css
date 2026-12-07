@@ -164,6 +164,22 @@
 .checkout-form {
   margin:0;
 }
+.checkout-hint {
+  margin:8px 0 0;
+  color:#50655d;
+  font-size:14px;
+  line-height:1.5;
+}
+.checkout-error {
+  margin:8px 0 0;
+  color:var(--color-destructive);
+  font-size:14px;
+  line-height:1.5;
+}
+.checkout-form>input[aria-invalid="true"],
+.payment-options [aria-invalid="true"] .payment-choice {
+  border-color:var(--color-destructive);
+}
 .checkout-form>label {
   display:block;
   min-height:0;
@@ -194,6 +210,19 @@
 }
 .checkout-form>.checkout-section-title:first-child {
   margin-top:0;
+}
+.checkout-form>.checkout-field-title {
+  font-size:16px;
+  line-height:1.5;
+  font-weight:600;
+  margin:24px 0 12px;
+}
+.checkout-required {
+  margin-inline-start:4px;
+  color:var(--color-destructive);
+}
+.checkout-required::after {
+  content:"*";
 }
 .checkout-form>.checkout-wishes {
   display:block;
