@@ -194,6 +194,12 @@ html {
 .dish-notes input::placeholder {
   color:#767676;
 }
+.dish-notes-hint {
+  margin:8px 0 0;
+  color:#50655d;
+  font-size:13px;
+  line-height:1.5;
+}
 .dish-notes input:focus-visible {
   outline:3px solid var(--color-ring);
   outline-offset:3px;

@@ -246,13 +246,27 @@ const { chromium } = require('playwright');
       await page.locator('.order-button').waitFor({ state: 'visible' });
       assert.equal(await card.locator('.cart-badge:visible').innerText(), String(quantity));
       const variantId = await card.locator('.cart-badge:visible').getAttribute('data-variant-id');
-      await card.click();
+      await card.getByRole('heading', { name, exact: true }).click();
+      if (variant !== null) assert.equal(await sheet.getByRole('radio').nth(variant).getAttribute('data-state'), 'checked');
+      if (variant !== null) await sheet.getByRole('radio').nth(variant).check();
       const insideBadge = sheet.locator(`.cart-badge[data-variant-id="${variantId}"]`);
       assert.equal(await insideBadge.innerText(), String(quantity));
       assert.equal(await insideBadge.getAttribute('aria-label'), `В корзине: ${quantity}`);
       assert.equal(await sheet.locator('.cart-badge:visible').count(), 1);
-      // Draft quantity is independent of the quantity already in the basket.
+      assert.equal(await sheet.locator('#dish-quantity').innerText(), String(quantity));
+      assert.match(await sheet.locator('.sheet-add').innerText(), /Сохранить/);
+      // Saving the existing total must not add the same portions twice.
+      await sheet.locator('.sheet-add').click();
+      assert.equal(await card.locator('.cart-badge:visible').innerText(), String(quantity));
+      await card.click();
+      if (variant !== null) {
+        await sheet.getByRole('radio').nth(0).check();
+        assert.equal(await sheet.locator('#dish-quantity').innerText(), '1');
+        await sheet.getByRole('radio').nth(variant).check();
+      }
+      assert.equal(await sheet.locator('#dish-quantity').innerText(), String(quantity));
       await sheet.locator('.quantity-plus').click();
+      assert.equal(await sheet.locator('#dish-quantity').innerText(), String(quantity + 1));
       assert.equal(await insideBadge.innerText(), String(quantity));
       if (name === 'Солянка') {
         const viewport = page.viewportSize();
@@ -440,18 +454,29 @@ const { chromium } = require('playwright');
     // Same option and trimmed wishes merge; different wishes stay separate.
     for (const [index, notes] of [' без лука ', 'без лука', 'Соус отдельно'].entries()) {
       await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
-      assert.equal(await page.locator('#dish-quantity').innerText(), '1');
-      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+      assert.equal(await page.locator('#dish-quantity').innerText(), String(Math.max(1, index)));
+      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), index <= 1);
       assert.equal(await page.locator('#dish-sheet .quantity-plus').isVisible(), true);
       assert.equal(await page.getByLabel('Пожелания к блюду').inputValue(), '');
       const insideBadges = page.locator('#dish-sheet .cart-badge:visible');
       assert.equal(await insideBadges.count(), index ? 1 : 0);
       if (index) assert.equal(await insideBadges.innerText(), String(index));
+      if (index) await page.locator('#dish-sheet .quantity-plus').click();
       await page.getByLabel('Пожелания к блюду').fill(notes);
       await page.locator('#dish-sheet .sheet-add').click();
       await page.locator('.order-button').waitFor({ state: 'visible' });
     }
     assert.equal(await page.locator('.cart-badge:visible').innerText(), '3');
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.locator('#dish-quantity').innerText(), '3');
+    await page.locator('#dish-sheet .quantity-minus').click();
+    await page.locator('#dish-sheet .sheet-add').click();
+    assert.equal(await page.locator('.cart-badge:visible').innerText(), '2');
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.locator('#dish-quantity').innerText(), '2');
+    await page.locator('#dish-sheet .quantity-plus').click();
+    await page.getByLabel('Пожелания к блюду').fill('Соус отдельно');
+    await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('.order-button').click();
     assert.equal(await page.locator('.cart-item').count(), 2);
     // Editing notes updates existing portions; equal variant + notes merge safely.
@@ -490,6 +515,7 @@ const { chromium } = require('playwright');
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
     assert.equal(await page.locator('#dish-sheet .cart-badge:visible').innerText(), '2');
+    await page.locator('#dish-sheet .quantity-plus').click();
     await page.getByLabel('Пожелания к блюду', { exact: true }).fill('Соус отдельно');
     await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('.order-button').click();
@@ -640,6 +666,7 @@ const { chromium } = require('playwright');
     await page.locator('#order-sheet').waitFor({ state: 'hidden' });
     // Items added during the request are not part of the sent snapshot and must survive.
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    await page.locator('#dish-sheet .quantity-plus').click();
     await page.locator('#dish-sheet .sheet-add').click();
     releaseApi();
     await confirmation.waitFor({ state: 'visible' });

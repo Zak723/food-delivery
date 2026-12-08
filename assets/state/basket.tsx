@@ -66,6 +66,23 @@ function useBasketState() {
         .filter((row) => row.quantity > 0),
     );
   }
+  function setVariantQuantity(product: Product, variant: Variant, target: number, notes: string) {
+    const current = quantities.get(variant.id) || 0;
+    if (target > current) {
+      add(product, variant, target - current, notes);
+    } else if (target < current) {
+      setItems(rows => {
+        let remove = Math.max(0, rows.filter(row => row.variant_id === variant.id).reduce((sum, row) => sum + row.quantity, 0) - target);
+        // Remove the newest portions first, preserving wishes on retained rows.
+        return rows.slice().reverse().map(row => {
+          if (row.variant_id !== variant.id || !remove) return row;
+          const reduction = Math.min(row.quantity, remove);
+          remove -= reduction;
+          return { ...row, quantity: row.quantity - reduction };
+        }).reverse().filter(row => row.quantity > 0);
+      });
+    }
+  }
   function completeOrder(submitted: BasketItem[]) {
     const sent = new Map<string, number>();
     for (const item of submitted)
@@ -89,7 +106,7 @@ function useBasketState() {
       return [...merged.values()];
     });
   }
-  return { items, quantity, subtotal, quantities, add, change, updateNotes, completeOrder, itemKey };
+  return { items, quantity, subtotal, quantities, add, change, setVariantQuantity, updateNotes, completeOrder, itemKey };
 }
 const BasketContext = createContext<ReturnType<typeof useBasketState> | null>(
   null,

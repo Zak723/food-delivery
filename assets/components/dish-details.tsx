@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,15 +28,18 @@ export function DishDetails({
   onClose: () => void;
   openingCard: HTMLElement | null;
 }) {
+  const basket = useBasket();
   const [variantId, setVariantId] = useState(
     () =>
       product.variants.find((variant) => variant.id === initialVariantId)?.id ||
+      product.variants.find((variant) => (basket.quantities.get(variant.id) || 0) > 0)?.id ||
       product.variants[0].id,
   );
-  const [quantity, setQuantity] = useState(1);
+  const inBasket = basket.quantities.get(variantId) || 0;
+  const [quantity, setQuantity] = useState(() => Math.max(1, inBasket));
   const [notes, setNotes] = useState("");
   const plus = useRef<HTMLButtonElement>(null);
-  const basket = useBasket();
+  useEffect(() => { setQuantity(Math.max(1, inBasket)); }, [variantId, inBasket]);
   const variant = product.variants.find((v) => v.id === variantId)!;
   const rows = product.variants.map((item) => {
     const inBasket = basket.quantities.get(item.id) || 0;
@@ -143,11 +146,11 @@ export function DishDetails({
           <Button
             className="sheet-add"
             onClick={() => {
-              basket.add(product, variant, quantity, notes);
+              basket.setVariantQuantity(product, variant, quantity, notes);
               onClose();
             }}
           >
-            <span>Добавить</span>
+            <span>{inBasket ? "Сохранить" : "Добавить"}</span>
             <span id="sheet-price">
               {moneyLabel(variant.price_minor * quantity)}
             </span>
@@ -177,7 +180,7 @@ export function DishDetails({
           <RadioGroup
             name="dish-variant"
             value={variantId}
-            onValueChange={setVariantId}
+            onValueChange={value => { setVariantId(value); setNotes(""); }}
             aria-label="Выберите вариант"
           >
             <ul>{rows}</ul>
@@ -204,8 +207,13 @@ export function DishDetails({
           maxLength={300}
           placeholder="Например, соус отдельно"
           value={notes}
+          disabled={inBasket > 0 && quantity <= inBasket}
+          aria-describedby={inBasket ? "dish-notes-hint" : undefined}
           onChange={(event) => setNotes(event.target.value)}
         />
+        {inBasket > 0 && <p id="dish-notes-hint" className="dish-notes-hint">
+          {quantity > inBasket ? "Пожелания относятся только к добавляемым порциям." : "Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе."}
+        </p>}
       </div>
     </ResponsiveSheet>
   );
