@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createWorker } from "../server/worker.ts";
 import { localDatabase } from "../server/local-database.ts";
+import { configureKitchenMenu } from "../server/telegram-workflow.ts";
 
 const menu = JSON.parse(readFileSync(new URL("../output/menu_delivery/menu.json", import.meta.url), "utf8"));
 const product = menu.products[0], variant = product.variants[0];
@@ -35,6 +36,7 @@ function fixture(t, telegramFetch, options = {}) {
   });
   const env = {
     TELEGRAM_ENABLED: "true", TELEGRAM_BOT_TOKEN: "123:test-token", TELEGRAM_CHAT_ID: "12345",
+    TELEGRAM_WEBHOOK_SECRET: "local-test-webhook-secret",
     TURNSTILE_SITE_KEY: "production-site-key", TURNSTILE_SECRET_KEY: "production-secret-key", TURNSTILE_HOSTNAMES: "food.example",
     ORDERS_DB: database,
     ASSETS: { async fetch() { return Response.json(menu); } },
@@ -357,4 +359,315 @@ test("IP allowance uses a rolling window and counts failed verification", async 
   f.advance(2);
   assert.equal((await f.send()).status, 201);
   assert.equal(f.calls.length, 1);
+});
+
+async function webhook(f, { text, data, chat = "12345", user = chat, type = "private", secret = f.env.TELEGRAM_WEBHOOK_SECRET, message = 42 } = {}) {
+  const msg = { message_id: message, chat: { id: Number(chat), type }, from: { id: Number(user) }, text };
+  return f.worker.fetch(new Request("https://food.example/api/telegram/webhook", {
+    method: "POST", headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": secret },
+    body: JSON.stringify(data ? { update_id: 1, callback_query: { id: crypto.randomUUID(), from: { id: Number(user) }, message: msg, data } } : { update_id: 1, message: msg }),
+  }), f.env);
+}
+const workflow = (f, id) => f.database.prepare("SELECT * FROM order_workflow WHERE order_id = ?").bind(id).first();
+async function action(f, id, stage) {
+  const w = await workflow(f, id);
+  assert.equal((await webhook(f, { data: `s:${id}:${w.revision}:${stage}` })).status, 200);
+}
+async function complete(f, id) {
+  await action(f, id, "accepted");
+  assert.equal((await webhook(f, { text: "18:00–19:00" })).status, 200);
+  for (const stage of ["cooking", "ready", "delivering", "completed"]) await action(f, id, stage);
+}
+
+test("tracking link is stable on retries, unguessable and bound to one private customer", async t => {
+  const f = fixture(t);
+  const key = crypto.randomUUID();
+  const receipt = await (await f.send(order(), key)).json();
+  assert.match(receipt.tracking_url, /^https:\/\/t.me\/TestZakharFoodBot\?start=order_[a-f0-9]{32}$/);
+  assert.equal((await (await f.send(order(), key)).json()).tracking_url, receipt.tracking_url);
+  const command = "/start " + new URL(receipt.tracking_url).searchParams.get("start");
+  assert.equal((await webhook(f, { text: command, chat: "20001" })).status, 200);
+  assert.equal((await workflow(f, receipt.id)).customer_chat, "20001");
+  await webhook(f, { text: command, chat: "20002" });
+  assert.equal((await workflow(f, receipt.id)).customer_chat, "20001");
+  assert.match(f.calls.at(-1).body.text, /другому аккаунту/);
+  await webhook(f, { text: command, chat: "20001" });
+  assert.equal((await workflow(f, receipt.id)).customer_notice, "connected");
+  assert.equal(f.calls.some(c => c.body.chat_id === "20001" && c.body.text?.includes("Уведомления подключены")), true);
+  await webhook(f, { text: "/start order_" + "0".repeat(32), chat: "20003" });
+  assert.match(f.calls.at(-1).body.text, /Ссылка недействительна/);
+});
+
+test("webhook and kitchen actions reject forged secrets, customer callbacks and non-private chats", async t => {
+  const f = fixture(t);
+  const receipt = await (await f.send()).json();
+  const data = `s:${receipt.id}:0:accepted`;
+  assert.equal((await webhook(f, { data, secret: "wrong" })).status, 403);
+  await webhook(f, { data, chat: "20001" });
+  await webhook(f, { data, user: "20001" });
+  await webhook(f, { data, type: "group" });
+  assert.equal((await workflow(f, receipt.id)).stage, "new");
+  assert.equal(await f.database.prepare("SELECT * FROM bot_sessions").first(), null);
+  await webhook(f, { text: "/orders", chat: "20001" });
+  assert.equal(f.calls.at(-1).body.text.includes("Ларнака, Main"), false);
+});
+
+test("full workflow notifies customer once per transition; completion starts 30-minute unpaid timer", async t => {
+  const f = fixture(t);
+  const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/start " + new URL(receipt.tracking_url).searchParams.get("start"), chat: "20001" });
+  // Illegal jump cannot bypass preparation.
+  await action(f, receipt.id, "completed");
+  assert.equal((await workflow(f, receipt.id)).stage, "new");
+  await complete(f, receipt.id);
+  let w = await workflow(f, receipt.id);
+  assert.equal(w.stage, "completed");
+  assert.equal(w.received_at, Date.parse("2026-12-02T10:00:00Z"));
+  const notices = f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.startsWith("Заказ №"));
+  assert.equal(notices.length, 5);
+  assert.match(notices[0].body.text, /5 декабря.*18:00–19:00/);
+  const before = f.calls.length;
+  await webhook(f, { data: `s:${receipt.id}:4:completed` }); // stale, cannot notify twice/reset timer
+  assert.equal(f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.startsWith("Заказ №")).length, 5);
+  assert.equal((await workflow(f, receipt.id)).received_at, w.received_at);
+  f.advance(30 * 60_000 - 1);
+  await f.worker.scheduled(null, f.env);
+  assert.equal((await workflow(f, receipt.id)).unpaid_reminded, 0);
+  f.advance(1);
+  await f.worker.scheduled(null, f.env);
+  w = await workflow(f, receipt.id);
+  assert.equal(w.unpaid_reminded, 1);
+  assert.equal(f.calls.slice(before).filter(c => c.body.text?.includes("⚠️ Оплата не подтверждена более 30 минут")).length, 1);
+  await f.worker.scheduled(null, f.env);
+  assert.equal(f.calls.slice(before).filter(c => c.body.text?.includes("⚠️ Оплата не подтверждена более 30 минут")).length, 1);
+  // It is a kitchen reminder, never a customer debt message.
+  assert.equal(f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.includes("30 минут")).length, 0);
+  await webhook(f, { data: "list:unpaid:0" });
+  assert.match(f.calls.at(-1).body.text, /все даты/);
+  assert.equal(f.calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, `o:${receipt.id}`);
+  await webhook(f, { data: `p:${receipt.id}:${w.revision}:revolut` });
+  assert.equal((await workflow(f, receipt.id)).paid_method, "revolut");
+  assert.equal((await workflow(f, receipt.id)).paid_at, Date.parse("2026-12-02T10:30:00Z"));
+  assert.equal(f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.includes("Оплата получена (Revolut)")).length, 1);
+  await webhook(f, { data: `p:${receipt.id}:${w.revision}:cash` });
+  assert.equal((await workflow(f, receipt.id)).paid_method, "revolut");
+  await webhook(f, { data: "list:unpaid:0" });
+  assert.match(f.calls.at(-1).body.text, /Заказов нет/);
+});
+
+test("cash payment before deadline prevents unpaid notification, duplicate click cannot overwrite it", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/orders" });
+  await complete(f, receipt.id);
+  const w = await workflow(f, receipt.id);
+  await webhook(f, { data: `p:${receipt.id}:${w.revision}:cash` });
+  f.advance(31 * 60_000);
+  await f.worker.scheduled(null, f.env);
+  assert.equal((await workflow(f, receipt.id)).paid_method, "cash");
+  assert.equal((await workflow(f, receipt.id)).unpaid_reminded, 0);
+  assert.equal(f.calls.filter(c => c.body.text?.includes("⚠️ Оплата не подтверждена более 30 минут")).length, 0);
+});
+
+test("kitchen date picker validates custom dates and retains selected date across navigation", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/orders" });
+  await webhook(f, { data: "dates:2026-12-02" });
+  const buttons = f.calls.at(-1).body.reply_markup.inline_keyboard.flat();
+  assert.equal(buttons.some(b => b.callback_data === "date:2026-12-05" && b.text.includes("(1)")), true);
+  await webhook(f, { data: "custom_date" });
+  await webhook(f, { text: "31.02.2026" });
+  assert.match(f.calls.at(-1).body.text, /существующую дату/);
+  await webhook(f, { text: "05.12.2026" });
+  let s = await f.database.prepare("SELECT * FROM bot_sessions WHERE chat_id = '12345'").first();
+  assert.equal(s.selected_date, "2026-12-05");
+  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  await webhook(f, { data: "list:accepted:0" });
+  assert.equal(f.calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, `o:${receipt.id}`);
+  await webhook(f, { data: "menu" });
+  assert.match(f.calls.at(-1).body.text, /5 декабря/);
+  await webhook(f, { data: "today" });
+  await webhook(f, { data: "list:accepted:0" });
+  assert.match(f.calls.at(-1).body.text, /Заказов нет/);
+  // New preorders are visible regardless of selected day.
+  const second = order(); second.wishes = "Второй заказ";
+  const r2 = await (await f.send(second)).json();
+  await webhook(f, { data: "list:new:0" });
+  assert.equal(f.calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, `o:${r2.id}`);
+});
+
+test("cancellation requires reason, persists it and notifies subscribed customer", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/start " + new URL(receipt.tracking_url).searchParams.get("start"), chat: "20001" });
+  await action(f, receipt.id, "cancelled");
+  assert.equal((await workflow(f, receipt.id)).stage, "new");
+  await webhook(f, { text: "Нет продуктов на выбранную дату" });
+  assert.equal((await workflow(f, receipt.id)).stage, "cancelled");
+  assert.equal((await workflow(f, receipt.id)).cancellation_reason, "Нет продуктов на выбранную дату");
+  assert.equal(f.calls.some(c => c.body.chat_id === "20001" && c.body.text?.includes("Причина: Нет продуктов")), true);
+  await action(f, receipt.id, "cooking");
+  assert.equal((await workflow(f, receipt.id)).stage, "cancelled");
+});
+
+test("client notification failures preserve kitchen status and are retried durably", async t => {
+  let fail = false;
+  const f = fixture(t);
+  const original = f.worker; // use a second handler with same DB to simulate upstream outage
+  const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/start " + new URL(receipt.tracking_url).searchParams.get("start"), chat: "20001" });
+  f.worker = createWorker({ now: () => new Date("2026-12-02T10:00:00Z"), telegramFetch: async (url, init) => {
+    const body = JSON.parse(init.body);
+    if (fail && body.chat_id === "20001") return Response.json({ ok: false, error_code: 500 }, { status: 500 });
+    return Response.json({ ok: true, result: { message_id: 42 } });
+  } });
+  fail = true;
+  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  assert.equal((await workflow(f, receipt.id)).stage, "accepted");
+  assert.equal((await workflow(f, receipt.id)).customer_notice, "failed");
+  assert.equal((await f.database.prepare("SELECT delivered FROM bot_events").first()).delivered, 0);
+  fail = false;
+  await f.database.prepare("UPDATE bot_events SET retry_at = 0").run();
+  await f.worker.scheduled(null, f.env);
+  assert.equal((await f.database.prepare("SELECT delivered FROM bot_events").first()).delivered, 1);
+  assert.equal((await workflow(f, receipt.id)).customer_notice, "connected");
+  f.worker = original;
+});
+
+test("new-order reminder is once after 15 minutes; time zone uses Cyprus day", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  f.advance(15 * 60_000 - 1); await f.worker.scheduled(null, f.env);
+  assert.equal((await workflow(f, receipt.id)).new_reminded, 0);
+  f.advance(1); await f.worker.scheduled(null, f.env); await f.worker.scheduled(null, f.env);
+  assert.equal(f.calls.filter(c => c.body.text?.includes("ждёт решения кухни более 15 минут")).length, 1);
+  // UTC evening is already tomorrow in Cyprus.
+  f.advance(13 * 60 * 60_000); await webhook(f, { data: "today" });
+  assert.equal((await f.database.prepare("SELECT selected_date FROM bot_sessions").first()).selected_date, "2026-12-03");
+});
+
+test("delayed notifications retain event order; blocked customer does not break kitchen workflow", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/start " + new URL(receipt.tracking_url).searchParams.get("start"), chat: "20001" });
+  let code = 500;
+  const sent = [];
+  f.worker = createWorker({ now: () => new Date("2026-12-02T10:00:00Z"), telegramFetch: async (url, init) => {
+    const body = JSON.parse(init.body);
+    if (body.chat_id === "20001") {
+      sent.push(body.text);
+      if (code) return Response.json({ ok: false, error_code: code }, { status: code });
+    }
+    return Response.json({ ok: true, result: { message_id: 42 } });
+  } });
+  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  await action(f, receipt.id, "cooking");
+  assert.equal(sent.length, 1); // acceptance failed, cooking must wait
+  code = 0;
+  await f.database.prepare("UPDATE bot_events SET retry_at = 0").run();
+  await f.worker.scheduled(null, f.env);
+  assert.match(sent[1], /Заказ подтверждён/);
+  assert.match(sent[2], /Начали готовить/);
+  code = 403;
+  await action(f, receipt.id, "ready");
+  assert.equal((await workflow(f, receipt.id)).stage, "ready");
+  assert.equal((await workflow(f, receipt.id)).customer_notice, "blocked");
+  assert.equal((await f.database.prepare("SELECT COUNT(*) AS n FROM bot_events WHERE delivered = 0").first()).n, 0);
+});
+
+test("expired prompts cannot accept orders; menu back cancels pending input", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  await action(f, receipt.id, "accepted");
+  f.advance(16 * 60_000);
+  await webhook(f, { text: "18:00–19:00" });
+  assert.equal((await workflow(f, receipt.id)).stage, "new");
+  await action(f, receipt.id, "accepted");
+  await webhook(f, { data: "menu" });
+  await webhook(f, { text: "18:00–19:00" });
+  assert.equal((await workflow(f, receipt.id)).stage, "new");
+});
+
+test("legacy sent orders appear in menu and long lists have paging", async t => {
+  const f = fixture(t);
+  const receipt = await (await f.send()).json();
+  const saved = await f.database.prepare("SELECT * FROM orders WHERE id = ?").bind(receipt.id).first();
+  for (let i = 0; i < 10; i++) {
+    await f.database.prepare("INSERT INTO orders(id,request_key,payload_hash,payload_json,status,created_at) VALUES(?,?,?,?,'sent',?)")
+      .bind(crypto.randomUUID(), crypto.randomUUID(), saved.payload_hash, saved.payload_json, saved.created_at + i).run();
+  }
+  await webhook(f, { text: "/orders" });
+  assert.equal((await f.database.prepare("SELECT COUNT(*) AS n FROM order_workflow").first()).n, 11);
+  await webhook(f, { data: "list:new:0" });
+  let buttons = f.calls.at(-1).body.reply_markup.inline_keyboard.flat();
+  assert.equal(buttons.filter(b => b.callback_data.startsWith("o:")).length, 8);
+  assert.equal(buttons.some(b => b.callback_data === "list:new:1"), true);
+  await webhook(f, { data: "list:new:1" });
+  buttons = f.calls.at(-1).body.reply_markup.inline_keyboard.flat();
+  assert.equal(buttons.filter(b => b.callback_data.startsWith("o:")).length, 3);
+  assert.equal(buttons.some(b => b.callback_data === "list:new:0"), true);
+});
+
+test("expired Telegram callback acknowledgement does not strand a retried update", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  f.worker = createWorker({ now: () => new Date("2026-12-02T10:00:00Z"), telegramFetch: async url =>
+    url.endsWith("/answerCallbackQuery") ? Response.json({ ok: false, error_code: 400 }, { status: 400 }) : Response.json({ ok: true, result: { message_id: 42 } }),
+  });
+  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  assert.equal((await workflow(f, receipt.id)).stage, "accepted");
+});
+
+test("native hamburger menu registers commands only for the kitchen private chat", async () => {
+  const calls = [];
+  await configureKitchenMenu({ TELEGRAM_BOT_TOKEN: "123:test", TELEGRAM_CHAT_ID: "12345" }, async (url, init) => {
+    calls.push({ method: url.split("/").at(-1), body: JSON.parse(init.body) });
+    return Response.json({ ok: true, result: true });
+  });
+  assert.deepEqual(calls, [
+    { method: "setMyCommands", body: { scope: { type: "chat", chat_id: "12345" }, commands: [
+      { command: "orders", description: "Все заказы по статусам" }, { command: "today", description: "Заказы на сегодня" },
+    ] } },
+    { method: "setChatMenuButton", body: { chat_id: "12345", menu_button: { type: "commands" } } },
+  ]);
+  await assert.rejects(() => configureKitchenMenu({ TELEGRAM_BOT_TOKEN: "123:test", TELEGRAM_CHAT_ID: "@customer" }), /личный чат/);
+  assert.equal(calls.length, 2);
+});
+
+test("hamburger all-orders command counts and lists statuses across dates; date filters still work", async t => {
+  const f = fixture(t);
+  const first = await (await f.send()).json();
+  const input = order(); input.delivery_date = "2026-12-06";
+  const second = await (await f.send(input)).json();
+  for (const id of [first.id, second.id]) { await action(f, id, "accepted"); await webhook(f, { text: "18:00–19:00" }); }
+  await webhook(f, { text: "/orders" });
+  assert.match(f.calls.at(-1).body.text, /Все заказы · все даты/);
+  const accepted = f.calls.at(-1).body.reply_markup.inline_keyboard.flat().find(b => b.callback_data === "list:accepted:0");
+  assert.match(accepted.text, /Принятые · 2/);
+  await webhook(f, { data: "list:accepted:0" });
+  let buttons = f.calls.at(-1).body.reply_markup.inline_keyboard.flat();
+  assert.deepEqual(buttons.filter(b => b.callback_data.startsWith("o:")).map(b => b.callback_data), [`o:${first.id}`, `o:${second.id}`]);
+  await webhook(f, { data: `o:${first.id}` });
+  assert.equal(f.calls.at(-1).body.reply_markup.inline_keyboard.flat().some(b => b.text === "☰ Заказы" && b.callback_data === "all"), true);
+  await webhook(f, { data: "menu" });
+  assert.match(f.calls.at(-1).body.text, /Все заказы · все даты/);
+  await webhook(f, { data: "date:2026-12-05" });
+  await webhook(f, { data: "list:accepted:0" });
+  buttons = f.calls.at(-1).body.reply_markup.inline_keyboard.flat();
+  assert.deepEqual(buttons.filter(b => b.callback_data.startsWith("o:")).map(b => b.callback_data), [`o:${first.id}`]);
+  await webhook(f, { data: "all" });
+  assert.match(f.calls.at(-1).body.text, /Все заказы · все даты/);
+  await webhook(f, { text: "/today" });
+  await webhook(f, { data: "list:accepted:0" });
+  assert.match(f.calls.at(-1).body.text, /Заказов нет/);
+});
+
+test("customers cannot register the kitchen menu; menu setup outage does not block the order list", async t => {
+  const f = fixture(t);
+  await f.send();
+  await webhook(f, { text: "/orders", chat: "20001" });
+  assert.equal(f.calls.some(c => /setMyCommands|setChatMenuButton/.test(c.url)), false);
+  assert.equal(f.calls.at(-1).body.text.includes("Все заказы"), false);
+  let last;
+  f.worker = createWorker({ now: () => new Date("2026-12-02T10:00:00Z"), telegramFetch: async (url, init) => {
+    if (url.endsWith("/setMyCommands")) return Response.json({ ok: false, error_code: 503 }, { status: 503 });
+    last = JSON.parse(init.body);
+    return Response.json({ ok: true, result: { message_id: 42 } });
+  } });
+  assert.equal((await webhook(f, { text: "/orders" })).status, 200);
+  assert.match(last.text, /Все заказы · все даты/);
 });

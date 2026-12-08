@@ -255,6 +255,7 @@ export function Order({
         id: result.id, test: result.test,
         sentAt: typeof result.created_at === "number" ? new Date(result.created_at).toISOString() : new Date().toISOString(),
         order: structuredClone(result.order ?? request), duplicate: result.duplicate === true,
+        trackingUrl: typeof result.tracking_url === "string" && /^https:\/\/t\.me\/TestZakharFoodBot\?start=order_[a-f0-9]{32}$/.test(result.tracking_url) ? result.tracking_url : undefined,
       };
       basket.completeOrder(request.items);
       setCustomerName("");

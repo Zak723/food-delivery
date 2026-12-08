@@ -80,13 +80,13 @@ const { chromium } = require('playwright');
         body: JSON.stringify({ message: apiMode === 'rate-limit' ? 'С этого контакта уже оформлено 3 заказа за 15 минут. Попробуйте позже.' : 'Проверка безопасности устарела. Повторите её.' }),
       });
       if (apiMode === 'duplicate') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-        id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent', duplicate: true,
+        id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent', duplicate: true, tracking_url: 'https://t.me/TestZakharFoodBot?start=order_' + 'a'.repeat(32),
         order: { ...route.request().postDataJSON(), wishes: 'Пожелания из сохранённого заказа' }, created_at: Date.parse('2026-12-02T10:00:00Z'),
       }) });
       if (apiMode === 'sent' || apiMode === 'held') {
         if (apiMode === 'held') await new Promise(resolve => { releaseApi = resolve; });
         else await new Promise(resolve => setTimeout(resolve, 150));
-        return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent' }) });
+        return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: '36a16711-5482-465c-9a05-38d32bd2ae57', test: true, status: 'sent', tracking_url: 'https://t.me/TestZakharFoodBot?start=order_' + 'a'.repeat(32) }) });
       }
       return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'Тестовая отправка пока не настроена.' }) });
     });
@@ -531,6 +531,9 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.checkout-submit').isDisabled(), true);
     const confirmation = page.getByRole('dialog', { name: 'Заказ отправлен', exact: true });
     await confirmation.waitFor({ state: 'visible' });
+    const tracking = confirmation.getByRole('link', { name: 'Следить за заказом в Telegram', exact: true });
+    assert.equal(await tracking.getAttribute('href'), 'https://t.me/TestZakharFoodBot?start=order_' + 'a'.repeat(32));
+    assert.equal(await tracking.getAttribute('target'), '_blank');
     await page.locator('#order-sheet').waitFor({ state: 'hidden' });
     assert.equal(apiRequests.length, beforeSending + 1);
     assert.equal(apiRequests.at(-1).key, retryKey);
@@ -550,6 +553,12 @@ const { chromium } = require('playwright');
       const bounds = await confirmation.boundingBox();
       assert.equal(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width && bounds.y + bounds.height <= 1000, true);
       const footer = await confirmation.locator('.confirmation-footer').boundingBox();
+      const trackingBounds = await tracking.boundingBox();
+      assert.equal(trackingBounds.height >= 44, true);
+      assert.equal(trackingBounds.width > footer.width * 0.8, true);
+      assert.equal(trackingBounds.y >= 0 && trackingBounds.y + trackingBounds.height <= 1000, true);
+      await fs.promises.mkdir(path.join(root, '.local'), { recursive: true });
+      await page.screenshot({ path: path.join(root, '.local', `order-tracking-${width}.png`) });
       assert.equal(footer.y >= 0 && footer.y + footer.height <= 1000, true);
       const itemLayout = await confirmation.locator('.confirmation-item').first().evaluate(item => ({
         headingBottom: item.querySelector('.confirmation-item-heading').getBoundingClientRect().bottom,

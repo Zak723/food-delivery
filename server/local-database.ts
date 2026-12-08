@@ -13,6 +13,7 @@ export function localDatabase(filename: string) {
       return {
         bind(...values) { params = values; return this; },
         async first<T>() { return (statement.get(...params) as T | undefined) ?? null; },
+        async all<T>() { return { results: statement.all(...params) as T[] }; },
         async run() { return { meta: { changes: Number(statement.run(...params).changes) } }; },
       };
     },

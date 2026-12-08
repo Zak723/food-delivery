@@ -2,11 +2,13 @@ import { parseCustomerContact } from "../assets/lib/contact.ts";
 import { addressWords, zoneAliases, resolveZone, deliveryDays, deliveryTimeNote } from "../assets/lib/delivery.ts";
 import type { Menu } from "../assets/lib/types.ts";
 import { OrderError, hash, contactIdentity, limit, turnstileConfig, verifyTurnstile } from "./order-security.ts";
+import { ensureWorkflow, trackingUrl, kitchenKeyboard, handleTelegram, processReminders } from "./telegram-workflow.ts";
 
 export interface Database {
   prepare(sql: string): {
     bind(...values: (string | number | null)[]): ReturnType<Database["prepare"]>;
     first<T>(): Promise<T | null>;
+    all<T>(): Promise<{ results: T[] }>;
     run(): Promise<{ meta: { changes: number } }>;
   };
 }
@@ -16,6 +18,7 @@ export interface Env {
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   TELEGRAM_ENABLED?: string;
+  TELEGRAM_WEBHOOK_SECRET?: string;
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_HOSTNAMES?: string;
@@ -104,12 +107,13 @@ async function readBody(request: Request) {
   catch { throw new OrderError(400, "invalid_json", "Не удалось прочитать данные заказа."); }
 }
 interface SavedOrder { id: string; payload_hash: string; status: string; payload_json: string; created_at: number }
-function sentOrder(row: SavedOrder, duplicate = false) {
-  return json({ id: row.id, test: true, status: "sent", duplicate, order: JSON.parse(row.payload_json), created_at: row.created_at });
+async function sentOrder(row: SavedOrder, db: Database, duplicate = false) {
+  const workflow = await ensureWorkflow(db, row.id);
+  return json({ id: row.id, test: true, status: "sent", duplicate, order: JSON.parse(row.payload_json), created_at: row.created_at, tracking_url: trackingUrl(workflow.tracking_token) });
 }
-function existingOrder(row: SavedOrder, payloadHash: string) {
+function existingOrder(row: SavedOrder, payloadHash: string, db: Database) {
   if (row.payload_hash !== payloadHash) throw new OrderError(409, "key_conflict", "Состав заказа изменился. Повторите оформление.");
-  if (row.status === "sent") return sentOrder(row);
+  if (row.status === "sent") return sentOrder(row, db);
   if (row.status === "uncertain") throw new OrderError(409, "delivery_unknown", "Отправка уже выполнялась. Проверьте чат с ботом перед повторным заказом.");
   return null;
 }
@@ -118,8 +122,10 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
   const send = options.telegramFetch ?? fetch;
   const now = options.now ?? (() => new Date());
   return {
+    async scheduled(_controller: unknown, env: Env) { await processReminders(env, send, now()); },
     async fetch(request: Request, env: Env): Promise<Response> {
       const url = new URL(request.url);
+      if (url.pathname === "/api/telegram/webhook") return handleTelegram(request, env, send, now());
       if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
       if (url.pathname === "/api/order-config" && request.method === "GET") {
         try { return json({ siteKey: turnstileConfig(env, url, options.allowLocalTestKeys).siteKey }); }
@@ -153,7 +159,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
         const payloadHash = await hash(payload);
         let saved = byKey;
         if (saved) {
-          const response = existingOrder(saved, payloadHash);
+          const response = await existingOrder(saved, payloadHash, db);
           if (response) return response;
           if (saved.status === "pending") throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите и повторите проверку.");
         }
@@ -172,13 +178,13 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
         }));
         const id = saved?.id ?? crypto.randomUUID();
         const message = telegramMessage(order, id);
-        if (message.length > 3900) throw new OrderError(400, "message_too_long", "Заказ слишком большой. Сократите пожелания или количество позиций.");
+        if (message.length > 3100) throw new OrderError(400, "message_too_long", "Заказ слишком большой. Сократите пожелания или количество позиций.");
         await db.prepare("DELETE FROM order_duplicate_guards WHERE expires_at <= ?").bind(timestamp).run();
         const guard = await db.prepare("INSERT INTO order_duplicate_guards (fingerprint, order_id, expires_at) VALUES (?, ?, ?) ON CONFLICT(fingerprint) DO NOTHING RETURNING order_id")
           .bind(fingerprint, id, timestamp + 120_000).first<{ order_id: string }>();
         if (!guard) {
           const previous = await db.prepare("SELECT orders.* FROM order_duplicate_guards JOIN orders ON orders.id = order_duplicate_guards.order_id WHERE fingerprint = ?").bind(fingerprint).first<SavedOrder>();
-          if (previous?.status === "sent") return sentOrder(previous, true);
+          if (previous?.status === "sent") return sentOrder(previous, db, true);
           if (previous?.status === "uncertain") throw new OrderError(409, "delivery_unknown", "Такой заказ уже отправлялся. Проверьте чат с ботом перед повторным заказом.");
           throw new OrderError(409, "in_progress", "Такой заказ уже отправляется. Подождите и повторите проверку.");
         }
@@ -192,7 +198,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
               .bind(id, key, payloadHash, payload, timestamp).run();
             if (!inserted.meta.changes) {
               saved = await db.prepare("SELECT * FROM orders WHERE request_key = ?").bind(key).first<SavedOrder>();
-              if (saved) { const response = existingOrder(saved, payloadHash); if (response) return response; }
+              if (saved) { const response = await existingOrder(saved, payloadHash, db); if (response) return response; }
               throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите.");
             }
           }
@@ -202,10 +208,11 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
         }
         let response: Response;
         let result: any;
+        const workflow = await ensureWorkflow(db, id);
         try {
           response = await send(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message, link_preview_options: { is_disabled: true } }),
+            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message + "\n\n🆕 Новый\n⏳ Оплата не подтверждена\nУведомления клиенту: не подключены", reply_markup: kitchenKeyboard(workflow), link_preview_options: { is_disabled: true } }),
             signal: AbortSignal.timeout(15_000),
           });
           result = await response.json();
@@ -222,7 +229,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
             : "Telegram не принял тестовый заказ. Проверьте настройки бота и повторите попытку.");
         }
         await db.prepare("UPDATE orders SET status = 'sent', telegram_message_id = ? WHERE id = ?").bind(result.result.message_id, id).run();
-        return json({ id, test: true, status: "sent" }, 201);
+        return json({ id, test: true, status: "sent", tracking_url: trackingUrl(workflow.tracking_token) }, 201);
       } catch (error) {
         if (error instanceof OrderError) return json({ error: error.code, message: error.message }, error.status);
         // Never log tokens, addresses, contact data or upstream response bodies.

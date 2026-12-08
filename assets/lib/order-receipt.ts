@@ -22,6 +22,7 @@ export interface OrderReceipt {
   sentAt: string;
   order: CheckoutRequest;
   duplicate?: boolean;
+  trackingUrl?: string;
 }
 export const receiptDate = (date: string) => new Intl.DateTimeFormat("ru-RU", {
   timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric",

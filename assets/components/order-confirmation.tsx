@@ -114,8 +114,12 @@ export function OrderConfirmation({ receipt, onClose }: { receipt: OrderReceipt;
             </div>}
           </div>
           <footer className="confirmation-footer">
+            {receipt.trackingUrl && <div className="confirmation-tracking">
+              <Button asChild className="confirmation-telegram"><a href={receipt.trackingUrl} target="_blank" rel="noopener noreferrer">Следить за заказом в Telegram</a></Button>
+              <p>Откройте бота и нажмите «Запустить», чтобы получать статусы заказа.</p>
+            </div>}
             <Button className="confirmation-share" variant="outline" disabled={sharing} onClick={share}><Share2 size={18} aria-hidden="true" />Поделиться</Button>
-            <Dialog.Close asChild><Button className="confirmation-close">Закрыть</Button></Dialog.Close>
+            <Dialog.Close asChild><Button className="confirmation-close" variant="outline">Закрыть</Button></Dialog.Close>
           </footer>
         </Dialog.Content>
       </Dialog.Portal>

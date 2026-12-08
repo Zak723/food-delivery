@@ -12,6 +12,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 8080 --strictPort",
     "test:server": "node --test tests/orders.test.mjs",
     "telegram:setup": "node scripts/telegram_setup.mjs",
+    "telegram:poll": "node scripts/telegram_poll.mjs",
+    "telegram:webhook": "node scripts/telegram_webhook.mjs",
     "test": "npm run build && npm run test:server && node tests/smoke.cjs"
   },
   "devDependencies": {
