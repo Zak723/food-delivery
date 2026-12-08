@@ -442,6 +442,9 @@
   left:14px;
   top:16px;
 }
+.checkout-form fieldset {
+  margin-top:32px;
+}
 .delivery-date {
   border:0;
   padding:0;

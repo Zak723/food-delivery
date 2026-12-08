@@ -544,9 +544,9 @@ export function Order({
               if (parsed?.type === "telegram") setContact(parsed.value);
             }}
           />
-          <p className="checkout-hint" id="contact-hint">
+{/*          <p className="checkout-hint" id="contact-hint">
             Чтобы мы могли подтвердить заказ и связаться с вами перед доставкой
-          </p>
+          </p>*/}
           {attempted && contactError && (
             <p className="checkout-error" id="contact-error" role="alert">
               {contactError}

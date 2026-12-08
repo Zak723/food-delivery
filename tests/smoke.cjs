@@ -278,7 +278,7 @@ const { chromium } = require('playwright');
       assert.equal(await insideBadge.getAttribute('aria-label'), `В корзине: ${quantity}`);
       assert.equal(await sheet.locator('.cart-badge:visible').count(), 1);
       assert.equal(await sheet.locator('#dish-quantity').innerText(), String(quantity));
-      assert.match(await sheet.locator('.sheet-add').innerText(), /Сохранить/);
+      assert.match(await sheet.locator('.sheet-add').innerText(), /СОХРАНИТЬ/);
       // Saving the existing total must not add the same portions twice.
       await sheet.locator('.sheet-add').click();
       assert.equal(await card.locator('.cart-badge:visible').innerText(), String(quantity));

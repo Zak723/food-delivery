@@ -171,7 +171,7 @@ html {
   color:#234b3a;
 }
 .dish-notes {
-  margin:20px 0 8px;
+  margin:8px 0 8px;
 }
 .dish-notes label {
   display:block;
@@ -217,17 +217,20 @@ html {
   display:flex;
   flex:1;
   min-width:0;
-  justify-content:space-between;
+  justify-content:center;
   align-items:center;
-  gap:12px;
+  gap:8px;
   min-height:54px;
   padding:14px 20px;
   border:0;
   border-radius:27px;
-  background:#386641;
-  color:#fff;
+  background:#a7c957;
+  color:#294d30;
   font:600 16px/1.5 system-ui;
   cursor:pointer;
+}
+.sheet-add>span:first-child {
+  text-transform:uppercase;
 }
 .sheet-quantity {
   flex:none;
@@ -291,10 +294,10 @@ html {
   white-space:nowrap;
 }
 .sheet-add:hover {
-  background:#193e2e;
+  background:#a7c957;
 }
 .sheet-add:active {
-  background:#123426;
+  background:#a7c957;
 }
 .sheet-close:focus-visible,.sheet-add:focus-visible,.variant-choice input:focus-visible {
   outline:3px solid var(--color-ring);
