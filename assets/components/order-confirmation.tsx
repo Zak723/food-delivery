@@ -98,7 +98,7 @@ export function OrderConfirmation({ receipt, onClose }: { receipt: OrderReceipt;
             <section aria-labelledby="confirmation-delivery-title" className="confirmation-section">
               <h3 id="confirmation-delivery-title">Доставка и оплата</h3>
               <dl className="confirmation-details">
-                <div><dt>Имя</dt><dd>{order.customer.name}</dd></div>
+                <div><dt>Имя</dt><dd>{order.customer.name || "Не указано"}</dd></div>
                 <div><dt>Контакт</dt><dd>{order.customer.contact.value}</dd></div>
                 <div><dt>Куда доставить</dt><dd>{order.address}</dd></div>
                 <div><dt>Когда доставить</dt><dd>{receiptDate(order.delivery_date)}<span className="confirmation-time">{order.delivery_time_note}</span></dd></div>

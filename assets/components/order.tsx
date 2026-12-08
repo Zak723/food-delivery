@@ -123,7 +123,6 @@ export function Order({
   const [sendError, setSendError] = useState(false);
   const sendingRef = useRef(false);
   const attempt = useRef<{ signature: string; key: string } | null>(null);
-  const nameInput = useRef<HTMLInputElement>(null);
   const contactInput = useRef<HTMLInputElement>(null);
   const addressInput = useRef<HTMLInputElement>(null);
   const paymentSection = useRef<HTMLFieldSetElement>(null);
@@ -139,14 +138,13 @@ export function Order({
     const next = deliveryDays();
     setDays(next);
     setDate((current) =>
-      next.some((day) => day.value === current) ? current : next[0].value,
+      next.some((day) => day.value === current) ? current : "",
     );
   }, [open]);
   const zone = resolveZone(address, zones);
   const total = zone ? basket.subtotal + zone.fee_minor : null;
   const checkout = step === "checkout";
   const customerContact = parseCustomerContact(contact);
-  const nameError = customerName.trim() ? "" : "Укажите, как к вам обращаться.";
   const contactError = !contact.trim()
     ? "Укажите телефон или Telegram для связи."
     : !customerContact
@@ -182,11 +180,9 @@ export function Order({
     setAttempted(true);
     setMessage("");
     setSendError(false);
-    if (nameError || contactError || addressError || dateError || paymentError || !zone || !customerContact) {
+    if (contactError || addressError || dateError || paymentError || !zone || !customerContact) {
       requestAnimationFrame(() => {
-        const section = nameError
-          ? nameInput.current
-          : contactError
+        const section = contactError
             ? contactInput.current
             : addressError
               ? addressInput.current
@@ -322,7 +318,7 @@ export function Order({
       id="order-sheet"
       open={open}
       onOpenChange={onOpenChange}
-      title={checkout ? "Адрес и оплата" : "Корзина"}
+      title={checkout ? "Оформление заказа" : "Корзина"}
       returnFocus={document.querySelector(".order-button")}
       restoreFocus={!confirmationOpen}
       onEscapeKeyDown={event => {
@@ -502,28 +498,19 @@ export function Order({
           onSubmit={submit}
           onInput={() => setMessage("")}
         >
-          <h3 className="checkout-section-title">Ваши контакты</h3>
+          {/*<h3 className="checkout-section-title">Ваши контакты</h3>*/}
           <Label htmlFor="customer-name">
-            Как к вам обращаться<span className="checkout-required" aria-hidden="true" />
+            Как к вам обращаться
           </Label>
           <Input
-            ref={nameInput}
             id="customer-name"
             name="customer-name"
             autoComplete="name"
             maxLength={80}
-            placeholder="Ваше имя"
-            required
-            aria-invalid={(attempted && !!nameError) || undefined}
-            aria-describedby={attempted && nameError ? "name-error" : undefined}
+            placeholder="Ваше имя (необязательно)"
             value={customerName}
             onChange={(event) => setCustomerName(event.target.value)}
           />
-          {attempted && nameError && (
-            <p className="checkout-error" id="name-error" role="alert">
-              {nameError}
-            </p>
-          )}
           <Label htmlFor="customer-contact">
             Телефон или Telegram<span className="checkout-required" aria-hidden="true" />
           </Label>

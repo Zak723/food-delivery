@@ -1,4 +1,7 @@
 export function parseCustomerContact(raw: string) {
+  // Reject markup and invisible controls before normalizing the contact.
+  // Never strip them into a different, apparently valid phone or username.
+  if (/[<>"'`&\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(raw)) return null;
   const value = raw.trim();
   const telegram = /^(?:@|(?:https?:\/\/)?t\.me\/)([a-z\d_]{4,32})\/?$/i.exec(value);
   if (telegram)

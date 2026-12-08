@@ -29,6 +29,26 @@
 .catalog-search input[type=search] {
   min-width:0;
   padding-left:44px;
+  padding-right:52px;
+}
+.catalog-search input::-webkit-search-cancel-button {
+  -webkit-appearance:none;
+  display:none;
+}
+.catalog-search .search-clear {
+  position:absolute;
+  right:4px;
+  top:50%;
+  transform:translateY(-50%);
+  width:36px;
+  height:36px;
+  padding:0;
+  border-radius:50%;
+}
+.search-clear img { width:20px; height:20px; }
+@media(max-width:600px) {
+  .catalog-search .search-clear { width:44px; height:44px; }
+  .search-clear img { width:24px; height:24px; }
 }
 .catalog-review-filter {
   margin:12px 0;

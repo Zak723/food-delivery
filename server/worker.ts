@@ -33,7 +33,7 @@ function text(value: unknown, label: string, max: number, required = false) {
 }
 function canonicalOrder(input: any, menu: Menu, now: Date) {
   if (!input || typeof input !== "object") throw new OrderError(400, "invalid_order", "Проверьте данные заказа.");
-  const name = text(input.customer?.name, "Имя", 80, true);
+  const name = text(input.customer?.name ?? "", "Имя", 80);
   const contact = parseCustomerContact(text(input.customer?.contact?.value, "Телефон или Telegram", 100, true));
   if (!contact) throw new OrderError(400, "invalid_contact", "Укажите телефон или Telegram для связи.");
   const address = text(input.address, "Куда доставить", 500, true);

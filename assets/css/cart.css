@@ -7,7 +7,7 @@
 #order-sheet>.order-content {
   padding-top:24px;
 }
-#order-sheet:has(.checkout-view:not([hidden])) #order-title {
+#order-sheet #order-title {
   margin-top:0;
 }
 #order-sheet:has(.cart-view:not([hidden])) #order-title {
@@ -26,7 +26,7 @@
 .cart-back {
   position:absolute;
   left:16px;
-  top:6px;
+  top:16px;
   min-height:44px;
   padding:8px 12px;
   border:0;
@@ -296,6 +296,8 @@
   line-height:1.5;
 }
 .checkout-error {
+  position:relative;
+  padding-left:24px;
   margin:8px 0 0;
   color:var(--color-destructive);
   font-size:14px;
@@ -395,9 +397,26 @@
   background:#f3f7ef;
 }
 .checkout-message[data-error="true"] {
+  position:relative;
+  padding-left:38px;
   color:var(--color-destructive);
   border-color:var(--color-destructive);
   background:white;
+}
+.checkout-error::before,
+.checkout-message[data-error="true"]::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:2px;
+  width:18px;
+  height:18px;
+  background-color:currentColor;
+  mask:url("/output/menu_delivery/icons/triangle-exclamation-point.svg") center / contain no-repeat;
+}
+.checkout-message[data-error="true"]::before {
+  left:14px;
+  top:16px;
 }
 .delivery-date {
   border:0;

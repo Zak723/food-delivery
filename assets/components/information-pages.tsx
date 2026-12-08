@@ -114,9 +114,9 @@ export function InformationPages({
             Вход в личный кабинет
           </h1>
           <p id="login-availability">
-            Вход скоро появится. Пока можно оформить заказ без регистрации.
+            Вход скоро появится. Пока можно оформить заказ без регистрации!
           </p>
-          <form
+{/*          <form
             className="login-form"
             aria-label="Форма входа"
             onSubmit={(event) => event.preventDefault()}
@@ -134,7 +134,7 @@ export function InformationPages({
             <Button type="submit" disabled>
               Получить код
             </Button>
-          </form>
+          </form>*/}
           <a className="login-return" href="#catalog">
             Вернуться в меню
           </a>

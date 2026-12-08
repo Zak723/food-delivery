@@ -134,6 +134,7 @@ export function Catalog({
   const [arrows, setArrows] = useState({ previous: false, next: false });
   const controls = useRef<HTMLDivElement>(null),
     strip = useRef<HTMLDivElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const drag = useRef<{
     id: number;
     x: number;
@@ -149,10 +150,11 @@ export function Catalog({
       new Map(
         menu?.products.map((product) => [
           product.id,
-          normalize(
-            [
-              product.name,
-              product.description,
+          {
+            name: normalize(product.name),
+            variants: normalize(product.variants.map(v => v.name).join(" ")),
+            description: normalize(product.description),
+            details: normalize([
               ...product.variants.map(
                 (v) =>
                   `${v.name} ${portionLabel(v.portion)} ${allergenLabel(v, menu)}`,
@@ -161,21 +163,22 @@ export function Catalog({
               ...product.category_ids.map(
                 (id) => menu.categories.find((c) => c.id === id)?.name,
               ),
-            ].join(" "),
-          ),
+            ].join(" ")),
+          },
         ]),
       ),
     [menu],
   );
-  const matches = useMemo(
-    () =>
-      new Set(
-        menu?.products
-          .filter((p) => index.get(p.id)!.includes(search))
-          .map((p) => p.id),
-      ),
+  const rankedProducts = useMemo(
+    () => (menu?.products || []).map(product => {
+      const fields = index.get(product.id)!;
+      const rank = fields.name.includes(search) ? 0 : fields.variants.includes(search) ? 1
+        : fields.details.includes(search) ? 2 : fields.description.includes(search) ? 3 : Infinity;
+      return { product, rank };
+    }).filter(row => Number.isFinite(row.rank)).sort((a, b) => a.rank - b.rank).map(row => row.product),
     [menu, index, search],
   );
+  const matches = useMemo(() => new Set(rankedProducts.map(p => p.id)), [rankedProducts]);
   const visibleCategories = useMemo(
     () =>
       menu?.categories.filter((c) =>
@@ -272,7 +275,7 @@ export function Catalog({
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", measure);
     };
-  }, [active, menu, categoryKey, updateArrows]);
+  }, [active, menu, categoryKey, search, updateArrows]);
   useLayoutEffect(() => {
     const tab = strip.current?.querySelector<HTMLElement>(
       `.category-tab[data-category="${activeCategory}"]`,
@@ -332,6 +335,7 @@ export function Catalog({
               height={20}
             />
             <Input
+              ref={searchInput}
               id="q"
               type="search"
               aria-label="Поиск блюда"
@@ -340,12 +344,17 @@ export function Catalog({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
+            <Button type="button" variant="ghost" className="search-clear" aria-label="Очистить поиск" hidden={!query}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => { setQuery(""); searchInput.current?.focus(); }}>
+              <img src={iconPath("icons/close.svg")} width={20} height={20} alt="" aria-hidden="true" />
+            </Button>
           </div>
         </div>
         <nav
           className="category-nav"
           aria-label="Категории блюд"
-          hidden={!visibleCategories.length}
+          hidden={!!search || !visibleCategories.length}
         >
           <Button
             type="button"
@@ -466,7 +475,12 @@ export function Catalog({
         {error}
       </p>
       <div id="catalog" aria-busy={loading}>
-        {menu?.categories.map((category) => (
+        {search ? <section id="search-results" className="category-section" data-category="search" aria-labelledby="search-title" hidden={!matches.size}>
+          <h2 id="search-title" className="category-heading">Результаты поиска</h2>
+          <div className="grid">
+            {rankedProducts.map(product => <ProductCard key={product.id} product={product} hidden={false} quantities={basket.quantities} onOpen={onOpen} />)}
+          </div>
+        </section> : menu?.categories.map((category) => (
           <section
             id={"category-" + category.id}
             data-category={category.id}

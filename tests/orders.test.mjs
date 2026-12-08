@@ -69,6 +69,20 @@ test("test notification uses menu prices/names, stored order and configured reci
   assert.equal(saved.telegram_message_id, 42);
   assert.equal(JSON.parse(saved.payload_json).items[0].price_minor, variant.price_minor);
 });
+test("orders accept an empty or omitted name and show a fallback to the kitchen", async t => {
+  for (const name of ["", "   ", undefined]) {
+    const f = fixture(t);
+    const input = order();
+    input.customer.name = name;
+    const response = await f.send(input);
+    assert.equal(response.status, 201);
+    const result = await response.json();
+    assert.match(f.calls[0].body.text, /Имя клиента: Не указано/);
+    const saved = await f.database.prepare("SELECT payload_json FROM orders WHERE id = ?").bind(result.id).first();
+    assert.equal(JSON.parse(saved.payload_json).customer.name, "");
+  }
+});
+
 test("configuration, same-origin and protocol checks happen before notification", async t => {
   const f = fixture(t);
   f.env.TELEGRAM_ENABLED = "false";
@@ -87,7 +101,8 @@ test("configuration, same-origin and protocol checks happen before notification"
 test("invalid quantities, contacts, address, dates, payment and totals cannot send", async t => {
   const f = fixture(t);
   const cases = [
-    input => input.customer.name = " ",
+    input => input.customer.name = "x".repeat(81),
+    input => input.customer.name = 123,
     input => input.customer.contact.value = "not a contact",
     input => input.address = "Ларнака",
     input => input.address = "Ларнака и Никосия, Main 5",
@@ -111,6 +126,21 @@ test("invalid quantities, contacts, address, dates, payment and totals cannot se
   assert.equal((await response.json()).error, "price_changed");
   assert.equal(f.calls.length, 0);
 });
+test("contact markup and control characters are rejected before storing or notifying", async t => {
+  const f = fixture(t);
+  for (const contact of [
+    '<script>alert(1)</script>', '<b>@guest_customer</b>',
+    ...['<', '>', '"', "'", '`', '&', '\n', '\r', '\t', '\u0000', '\u200b', '\u202e', '\u2028', '\u2029'].map(char => '+35799' + char + '123456'),
+  ]) {
+    const input = order(); input.customer.contact.value = contact;
+    const response = await f.send(input, undefined, { 'CF-Connecting-IP': crypto.randomUUID() });
+    assert.equal(response.status, 400, JSON.stringify(contact));
+    assert.equal((await response.json()).error, 'invalid_contact');
+  }
+  assert.equal(f.calls.length, 0);
+  assert.equal((await f.database.prepare('SELECT COUNT(*) AS count FROM orders').first()).count, 0);
+});
+
 test("same key and simultaneous retries deliver once; changed order is rejected", async t => {
   const f = fixture(t, async () => {
     await new Promise(resolve => setTimeout(resolve, 15));
@@ -593,7 +623,7 @@ test("accept button immediately confirms afternoon delivery, without text input 
   const w = await workflow(f, receipt.id);
   assert.equal(w.stage, "accepted");
   assert.equal(w.revision, 1);
-  assert.equal(w.agreed_time, "Доставка во второй половине дня");
+  assert.equal(w.agreed_time, "Доставка во второй половине дня. Точное время согласуем с вами");
   assert.equal((await f.database.prepare("SELECT pending_action FROM bot_sessions WHERE chat_id = '12345'").first()).pending_action, null);
   const calls = f.calls.slice(before);
   assert.equal(calls.some(c => /Согласуйте время|введите.*время|18:00/.test(c.body.text ?? "")), false);

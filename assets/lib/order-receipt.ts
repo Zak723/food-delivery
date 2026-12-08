@@ -48,7 +48,7 @@ export function receiptText(receipt: OrderReceipt) {
     `Блюда: ${moneyLabel(order.subtotal_minor)}`,
     `Доставка: ${moneyLabel(order.delivery_fee_minor)}`,
     `Итого: ${moneyLabel(order.total_minor)}`, "",
-    `Имя: ${order.customer.name}`, `Контакт: ${order.customer.contact.value}`,
+    `Имя: ${order.customer.name || "Не указано"}`, `Контакт: ${order.customer.contact.value}`,
     `Адрес: ${order.address}`, `Когда: ${receiptDate(order.delivery_date)}`,
     order.delivery_time_note, `Способ оплаты: ${receiptPayment(order.payment)}`,
     order.courier_instructions ? `Курьеру: ${order.courier_instructions}` : "",

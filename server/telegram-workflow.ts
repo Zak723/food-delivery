@@ -109,7 +109,7 @@ export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = 
       incomplete && "Вес/объём указаны не для всех блюд.",
       o.wishes ? `Пожелания: ${o.wishes}` : "",
     ]),
-    lines([`Имя клиента: ${o.customer.name}`, `Контакт: ${o.customer.contact.value}`, `Адрес: ${o.address}`, o.courier_instructions ? `Курьеру: ${o.courier_instructions}` : ""]),
+    lines([`Имя клиента: ${o.customer.name || "Не указано"}`, `Контакт: ${o.customer.contact.value}`, `Адрес: ${o.address}`, o.courier_instructions ? `Курьеру: ${o.courier_instructions}` : ""]),
     `Уведомления клиенту: ${notice(r)}`,
     lines([
       `Способ оплаты: ${(r.paid_method ?? o.payment) === "cash" ? "наличные" : "Revolut"}`, payment(r),

@@ -1,11 +1,11 @@
 import type { DeliveryZone } from "./types.ts";
 
-export const deliveryTimeNote = "Доставка во второй половине дня";
+export const deliveryTimeNote = "Доставка во второй половине дня. Точное время согласуем с вами";
 const cityAliases: Record<string, string[]> = {
-  Никосия: ["nicosia", "lefkosia"],
-  Ларнака: ["larnaca", "larnaka"],
-  Лимассол: ["limassol", "lemesos"],
-  Пафос: ["paphos", "pafos"],
+  Никосия: ["nicosia", "lefkosia", "никосия", "лефкосия"],
+  Ларнака: ["larnaca", "larnaka", "ларнака"],
+  Лимассол: ["limassol", "lemesos", "лимассол"],
+  Пафос: ["paphos", "pafos", "пафос"],
 };
 export const addressWords = (address: string): string[] =>
   address.toLocaleLowerCase("ru").match(/[a-zа-яё]+/giu) || [];
