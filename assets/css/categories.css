@@ -12,6 +12,24 @@
 .catalog-controls>.bar {
   margin-bottom:4px;
 }
+.catalog-search {
+  position:relative;
+  flex:1;
+  min-width:0;
+}
+.catalog-search-icon {
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  width:20px;
+  height:20px;
+  pointer-events:none;
+}
+.catalog-search input[type=search] {
+  min-width:0;
+  padding-left:44px;
+}
 .catalog-review-filter {
   margin:12px 0;
 }

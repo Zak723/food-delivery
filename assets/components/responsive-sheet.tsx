@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useSwipeToDismiss } from "@/hooks/use-swipe-to-dismiss";
 import {
   Sheet,
   SheetContent,
@@ -16,6 +17,8 @@ export function ResponsiveSheet({
   back,
   returnFocus,
   restoreFocus = true,
+  swipeToClose = false,
+  onEscapeKeyDown,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -26,9 +29,13 @@ export function ResponsiveSheet({
   back?: ReactNode;
   returnFocus?: HTMLElement | null;
   restoreFocus?: boolean;
+  swipeToClose?: boolean;
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
+  const [sheet, setSheet] = useState<HTMLDivElement | null>(null);
+  useSwipeToDismiss(sheet, body, open && swipeToClose, onOpenChange);
   useEffect(() => {
     if (open) {
       heading.current?.focus({ preventScroll: true });
@@ -38,10 +45,12 @@ export function ResponsiveSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
+        ref={setSheet}
         id={id}
         className={`dish-sheet ${id === "order-sheet" ? "order-sheet" : ""}`}
         side="bottom"
         showCloseButton={false}
+        onEscapeKeyDown={onEscapeKeyDown}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           heading.current?.focus({ preventScroll: true });

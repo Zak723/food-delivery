@@ -240,7 +240,6 @@ const { chromium } = require('playwright');
       assert.equal(await sheet.locator('.allergen-text:visible').count() > 0, true);
       if (variant !== null) await sheet.getByRole('radio').nth(variant).check();
       if (quantity > 1) {
-        await sheet.locator('.quantity-compact').click();
         for (let i = 1; i < quantity; i++) await sheet.locator('.quantity-plus').click();
       }
       await sheet.locator('.sheet-add').click();
@@ -277,7 +276,7 @@ const { chromium } = require('playwright');
     assert.equal(await customerContact.getAttribute('aria-invalid'), null);
     assert.equal(await deliveryAddress.getAttribute('aria-invalid'), null);
     await deliveryAddress.fill('Atlantis');
-    await order.getByLabel('Инструкции для курьера', { exact: true }).click();
+    await customerName.click();
     assert.equal(await order.locator('.checkout-error').count(), 0);
     await deliveryAddress.fill('');
     await page.evaluate(() => {
@@ -312,8 +311,7 @@ const { chromium } = require('playwright');
     assert.equal(paymentErrorBounds.y >= contentBounds.y && paymentErrorBounds.y + paymentErrorBounds.height <= contentBounds.y + contentBounds.height, true);
     assert.equal(await page.evaluate(() => window.invalidCheckoutRequests), 0);
     assert.equal(await page.evaluate(() => window.nativeValidationEvents), 0);
-    await order.getByLabel('Инструкции для курьера', { exact: true }).fill('Вход со двора');
-    assert.equal(await order.locator('#courier-instructions').evaluate(node => node.tagName), 'INPUT');
+    assert.equal(await order.getByLabel('Инструкции для курьера', { exact: true }).count(), 0);
     assert.equal(await order.locator('.delivery-day').count(), 5);
     assert.equal(await order.locator('.delivery-day').first().textContent(), 'чт3дек');
     await order.locator('.delivery-day').nth(2).click();
@@ -323,7 +321,7 @@ const { chromium } = require('playwright');
     await order.locator('#payment-error').waitFor({ state: 'hidden' });
     await order.getByLabel('Пожелания', { exact: true }).fill('Отдельный пакет');
     assert.match(await order.locator('.checkout-submit').innerText(), /26,00/);
-    await order.getByRole('button', { name: /В корзину/ }).click();
+    await order.getByRole('button', { name: 'Назад', exact: true }).click();
     await order.getByRole('button', { name: /Продолжить/ }).click();
     assert.equal(await order.getByLabel('Пожелания', { exact: true }).inputValue(), 'Отдельный пакет');
     assert.equal(await order.locator('.delivery-time-notice').isVisible(), true);
@@ -334,7 +332,7 @@ const { chromium } = require('playwright');
     assert.equal(result.delivery_date, '2026-12-05');
     assert.equal(result.delivery_time_note, 'Доставка после 18:00 зимой');
     assert.equal('delivery_period' in result, false);
-    assert.equal(result.courier_instructions, 'Вход со двора');
+    assert.equal(result.courier_instructions, '');
     assert.equal(result.payment, 'cash');
     assert.deepEqual(result.customer, { name: 'Анна', contact: { type: 'phone', value: '+35799123456' } });
     assert.equal(await customerContact.inputValue(), '+357 (99) 123-456');
@@ -365,7 +363,7 @@ const { chromium } = require('playwright');
     }
     await customerContact.fill('@guest_customer');
     assert.equal(await order.locator('#contact-error').count(), 0);
-    await order.getByRole('button', { name: /В корзину/ }).click();
+    await order.getByRole('button', { name: 'Назад', exact: true }).click();
     await order.getByRole('button', { name: /Продолжить/ }).click();
     assert.equal(await customerContact.inputValue(), '@guest_customer');
     assert.equal(await order.locator('.checkout-error').count(), 0);
@@ -417,7 +415,9 @@ const { chromium } = require('playwright');
     // Same option and trimmed wishes merge; different wishes stay separate.
     for (const notes of [' без лука ', 'без лука', 'Соус отдельно']) {
       await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
-      assert.equal(await page.locator('.quantity-compact').innerText(), '1×');
+      assert.equal(await page.locator('#dish-quantity').innerText(), '1');
+      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+      assert.equal(await page.locator('#dish-sheet .quantity-plus').isVisible(), true);
       assert.equal(await page.getByLabel('Пожелания к блюду').inputValue(), '');
       await page.getByLabel('Пожелания к блюду').fill(notes);
       await page.locator('#dish-sheet .sheet-add').click();
@@ -426,6 +426,44 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.cart-badge:visible').innerText(), '3');
     await page.locator('.order-button').click();
     assert.equal(await page.locator('.cart-item').count(), 2);
+    // Editing notes updates existing portions; equal variant + notes merge safely.
+    const noteRows = page.locator('.cart-item');
+    await noteRows.first().getByRole('button', { name: 'Изменить', exact: true }).click();
+    assert.match(await noteRows.first().locator('.cart-notes-hint').innerText(), /2 шт/);
+    assert.equal(await page.locator('.cart-continue').isDisabled(), true);
+    await noteRows.first().getByLabel('Пожелания к блюду', { exact: true }).fill('Не сохранять');
+    await noteRows.first().getByRole('button', { name: 'Отмена', exact: true }).click();
+    assert.match(await noteRows.first().locator('.cart-notes-text').innerText(), /без лука/);
+    await noteRows.first().getByRole('button', { name: 'Изменить', exact: true }).click();
+    await noteRows.first().getByLabel('Пожелания к блюду', { exact: true }).fill('Отменить через Escape');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#order-sheet').isVisible(), true);
+    assert.equal(await noteRows.first().locator('.cart-notes-editor').count(), 0);
+    assert.match(await noteRows.first().locator('.cart-notes-text').innerText(), /без лука/);
+    await noteRows.first().getByRole('button', { name: 'Изменить', exact: true }).click();
+    await noteRows.first().getByRole('button', { name: 'Удалить пожелание', exact: true }).click();
+    assert.equal(await noteRows.first().locator('.cart-notes-text').count(), 0);
+    await noteRows.first().getByRole('button', { name: 'Добавить пожелание', exact: true }).click();
+    await noteRows.first().getByLabel('Пожелания к блюду', { exact: true }).fill('  Без соли  ');
+    await noteRows.first().getByRole('button', { name: 'Сохранить', exact: true }).click();
+    assert.equal(await noteRows.first().locator('.cart-stepper output').innerText(), '2');
+    assert.equal(await noteRows.count(), 2);
+    await noteRows.last().getByRole('button', { name: 'Изменить', exact: true }).click();
+    await noteRows.last().getByLabel('Пожелания к блюду', { exact: true }).fill('Без соли');
+    await noteRows.last().getByRole('button', { name: 'Сохранить', exact: true }).click();
+    assert.equal(await noteRows.count(), 1);
+    assert.equal(await noteRows.locator('.cart-stepper output').innerText(), '3');
+    assert.match(await page.locator('.cart-subtotal').innerText(), /33,00/);
+    await page.waitForFunction(() => document.activeElement?.classList.contains('cart-notes-trigger'));
+    await noteRows.getByRole('button', { name: 'Изменить', exact: true }).click();
+    await noteRows.getByLabel('Пожелания к блюду', { exact: true }).fill('без лука');
+    await noteRows.getByRole('button', { name: 'Сохранить', exact: true }).click();
+    await noteRows.locator('button[data-delta="-1"]').click();
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    await page.getByLabel('Пожелания к блюду', { exact: true }).fill('Соус отдельно');
+    await page.locator('#dish-sheet .sheet-add').click();
+    await page.locator('.order-button').click();
     await page.locator('.cart-continue').click();
     await page.getByLabel('Как к вам обращаться', { exact: true }).fill('Борис');
     await page.getByLabel('Телефон или Telegram', { exact: true }).fill('@guest_customer');
@@ -447,7 +485,6 @@ const { chromium } = require('playwright');
     assert.deepEqual(withNotes.items.map(item => [item.quantity, item.notes]), [[2, 'без лука'], [1, 'Соус отдельно']]);
     await page.waitForFunction(() => !document.querySelector('.checkout-submit').disabled);
     await page.getByLabel('Пожелания', { exact: true }).fill('Позвонить в Telegram');
-    await page.getByLabel('Инструкции для курьера', { exact: true }).fill('Код домофона 1234');
     const beforeSecurity = apiRequests.length;
     await page.evaluate(() => { window.securityAutoPass = false; window.expireSecurity(); });
     await page.locator('.checkout-submit').click();
@@ -470,7 +507,7 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.cart-item').count(), 2);
     assert.equal(await page.locator('#order-confirmation').count(), 0);
     await page.evaluate(() => { window.securityAutoPass = true; });
-    await page.getByRole('button', { name: /В корзину/ }).click();
+    await page.getByRole('button', { name: 'Назад', exact: true }).click();
     securityMode = 'unconfigured';
     await page.locator('.cart-continue').click();
     await page.waitForFunction(() => document.querySelector('.checkout-security').textContent.includes('пока не настроена'));
@@ -500,9 +537,10 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.order-button').isHidden(), true);
     assert.equal(await page.locator('.cart-badge:visible').count(), 0);
     assert.equal(await confirmation.locator('.confirmation-item').count(), 2);
-    for (const text of ['Борис', '@guest_customer', 'Ларнака, Main 5', 'Код домофона 1234', 'Позвонить в Telegram', 'без лука', 'Соус отдельно', '37,00', '3 л', 'Наличные курьеру', '36a16711-5482-465c-9a05-38d32bd2ae57']) {
+    for (const text of ['Борис', '@guest_customer', 'Ларнака, Main 5', 'Позвонить в Telegram', 'без лука', 'Соус отдельно', '37,00', '3 л', 'Наличные курьеру', '36a16711-5482-465c-9a05-38d32bd2ae57']) {
       assert.equal((await confirmation.innerText()).includes(text), true, text);
     }
+    assert.equal((await confirmation.innerText()).includes('Инструкции для курьера'), false);
     await page.waitForFunction(() => document.activeElement?.classList.contains('confirmation-title'));
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => !!document.activeElement?.closest('#order-confirmation')), true);
@@ -526,7 +564,7 @@ const { chromium } = require('playwright');
     await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
     const shared = await page.evaluate(() => window.sharedReceipt);
     assert.match(shared.text, /ТЕСТОВЫЙ ЗАКАЗ ОТПРАВЛЕН/);
-    for (const text of ['Солянка', '× 2', '× 1', '37,00', '3 л', 'Борис', '@guest_customer', 'Ларнака, Main 5', 'Код домофона 1234', 'Позвонить в Telegram', 'без лука', 'Соус отдельно']) assert.equal(shared.text.includes(text), true, text);
+    for (const text of ['Солянка', '× 2', '× 1', '37,00', '3 л', 'Борис', '@guest_customer', 'Ларнака, Main 5', 'Позвонить в Telegram', 'без лука', 'Соус отдельно']) assert.equal(shared.text.includes(text), true, text);
     assert.equal('url' in shared, false);
     await page.evaluate(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });
     await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
@@ -550,7 +588,7 @@ const { chromium } = require('playwright');
     await add('Солянка', 1);
     await page.locator('.order-button').click();
     await page.locator('.cart-continue').click();
-    for (const name of ['Как к вам обращаться', 'Телефон или Telegram', 'Куда доставить', 'Инструкции для курьера', 'Пожелания']) assert.equal(await page.getByLabel(name, { exact: true }).inputValue(), '');
+    for (const name of ['Как к вам обращаться', 'Телефон или Telegram', 'Куда доставить', 'Пожелания']) assert.equal(await page.getByLabel(name, { exact: true }).inputValue(), '');
     assert.equal(await page.locator('.payment-options [role="radio"][data-state="checked"]').count(), 0);
     assert.equal(await page.locator('.checkout-error').count(), 0);
     await page.getByLabel('Как к вам обращаться', { exact: true }).fill('Новый клиент');
@@ -607,6 +645,77 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.order-button').isHidden(), true);
     await confirmation.getByRole('button', { name: 'Закрыть', exact: true }).click();
     assert.deepEqual(errors, []);
+    // Native mobile gestures: dismiss only a dish sheet pulled down from the top.
+    const mobile = await browser.newPage({
+      viewport: { width: 414, height: 1000 }, isMobile: true, hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    mobile.on('pageerror', error => errors.push(error.message));
+    await mobile.route('**/api/orders', route => route.abort());
+    const touch = await mobile.context().newCDPSession(mobile);
+    async function swipe(locator, dx, dy, { duration = 400, cancel = false } = {}) {
+      const box = await locator.boundingBox();
+      assert.ok(box);
+      const x = box.x + Math.min(70, box.width / 2);
+      const y = box.y + Math.min(20, box.height / 2);
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] });
+      for (let step = 1; step <= 8; step++) {
+        await new Promise(resolve => setTimeout(resolve, duration / 8));
+        await touch.send('Input.dispatchTouchEvent', {
+          type: 'touchMove', touchPoints: [{ x: x + dx * step / 8, y: y + dy * step / 8, id: 1 }],
+        });
+      }
+      await touch.send('Input.dispatchTouchEvent', { type: cancel ? 'touchCancel' : 'touchEnd', touchPoints: [] });
+    }
+    async function openMobileDish(name) {
+      await mobile.locator('#q').fill(name);
+      await mobile.getByRole('button', { name: 'Открыть блюдо: ' + name, exact: true }).tap();
+      await mobile.locator('#dish-sheet').waitFor({ state: 'visible' });
+    }
+    await mobile.goto(baseURL);
+    await mobile.waitForFunction(() => !document.querySelector('#q').disabled);
+    const mobileSheet = mobile.locator('#dish-sheet');
+    await openMobileDish('Борщ');
+    await swipe(mobileSheet.locator('#sheet-title'), 0, 22);
+    assert.equal(await mobileSheet.isVisible(), true);
+    await swipe(mobileSheet.locator('#sheet-title'), 120, 12);
+    assert.equal(await mobileSheet.isVisible(), true);
+    await swipe(mobileSheet.locator('#sheet-title'), 0, 150, { cancel: true });
+    assert.equal(await mobileSheet.isVisible(), true);
+    assert.equal(await mobileSheet.evaluate(node => node.style.transform), 'translateY(0px)');
+    const catalogY = await mobile.evaluate(() => scrollY);
+    await swipe(mobileSheet.locator('#sheet-title'), 0, 180);
+    await mobileSheet.waitFor({ state: 'hidden' });
+    await mobile.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Борщ');
+    assert.equal(await mobile.evaluate(() => scrollY), catalogY);
+    assert.equal(await mobile.locator('.order-button').isHidden(), true);
+    await openMobileDish('Блины с начинкой');
+    const mobileBody = mobileSheet.locator('.sheet-body');
+    await swipe(mobileSheet.locator('.dish-description'), 0, -200);
+    assert.ok(await mobileBody.evaluate(node => node.scrollTop) > 20);
+    const scrolled = await mobileBody.evaluate(node => node.scrollTop);
+    await swipe(mobileBody, 0, 100);
+    assert.equal(await mobileSheet.isVisible(), true);
+    assert.ok(await mobileBody.evaluate(node => node.scrollTop) < scrolled);
+    await mobileBody.evaluate(node => { node.scrollTop = 0; });
+    await swipe(mobileSheet.locator('#sheet-title'), 0, 180);
+    await mobileSheet.waitFor({ state: 'hidden' });
+    await openMobileDish('Борщ');
+    await swipe(mobileSheet.locator('#dish-notes'), 0, 100);
+    assert.equal(await mobileSheet.isVisible(), true);
+    await mobileSheet.locator('#dish-notes').fill('Без лука');
+    await mobileSheet.locator('.sheet-add').tap();
+    await mobile.locator('.order-button').tap();
+    await swipe(mobile.locator('#order-title'), 0, 180);
+    assert.equal(await mobile.locator('#order-sheet').isVisible(), true);
+    await mobile.keyboard.press('Escape');
+    await mobile.setViewportSize({ width: 1280, height: 1000 });
+    await openMobileDish('Борщ');
+    await swipe(mobileSheet.locator('#sheet-title'), 0, 180);
+    assert.equal(await mobileSheet.isVisible(), true);
+    assert.deepEqual(errors, []);
+    await mobile.close();
+    console.log('PASS: native mobile swipe dismissal, cancelled/short/horizontal gestures, list scrolling, notes, focus restoration; cart and desktop unchanged');
     // Failed data requests show feedback instead of a permanently empty catalog.
     await page.route('**/menu.json', route => route.fulfill({ status: 503, body: 'Unavailable' }));
     await page.reload();

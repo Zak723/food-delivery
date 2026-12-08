@@ -5,17 +5,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
+import { CartItemNotes } from "./cart-item-notes";
 import { useBasket } from "@/state/basket";
 import {
   addressWords,
   amountRange,
   basketMeasures,
   deliveryDays,
+  iconPath,
   moneyLabel,
   resolveZone,
   zoneAliases,
 } from "@/lib/menu";
-import type { DeliveryZone } from "@/lib/types";
+import type { BasketItem, DeliveryZone, Product } from "@/lib/types";
 import { parseCustomerContact } from "@/lib/contact";
 import { deliveryTimeNote } from "@/lib/delivery";
 import type { CheckoutRequest, OrderReceipt } from "@/lib/order-receipt";
@@ -73,7 +75,17 @@ export function OrderButton({ onClick }: { onClick: () => void }) {
           </span>
         )}
       </span>
-      <span>ПОСМОТРЕТЬ ЗАКАЗ</span>
+      <span className="order-button-label">
+        <img
+          className="order-button-icon"
+          src={iconPath("icons/shopping-basket.svg")}
+          width={20}
+          height={20}
+          alt=""
+          aria-hidden="true"
+        />
+        <span>ПОСМОТРЕТЬ ЗАКАЗ</span>
+      </span>
       <span className="order-button-price">{moneyLabel(subtotal)}</span>
     </Button>
   );
@@ -83,21 +95,24 @@ export function Order({
   open,
   onOpenChange,
   zones,
+  products,
   onSubmitted,
   confirmationOpen,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   zones: DeliveryZone[];
+  products: Product[];
   onSubmitted: (receipt: OrderReceipt) => void;
   confirmationOpen: boolean;
 }) {
   const basket = useBasket();
   const [step, setStep] = useState<"cart" | "checkout">("cart");
+  const [editingNotes, setEditingNotes] = useState<string | null>(null);
+  const hasNotesEditor = basket.items.some(item => basket.itemKey(item) === editingNotes);
   const [customerName, setCustomerName] = useState("");
   const [contact, setContact] = useState("");
   const [address, setAddress] = useState(""),
-    [courier, setCourier] = useState(""),
     [wishes, setWishes] = useState("");
   const [payment, setPayment] = useState(""),
     [date, setDate] = useState(""),
@@ -116,6 +131,7 @@ export function Order({
   const cartItems = useRef<HTMLDivElement>(null);
   const security = useRef<TurnstileHandle>(null);
   useEffect(() => {
+    setEditingNotes(null);
     if (!open) return;
     setStep("cart");
     setMessage("");
@@ -208,7 +224,7 @@ export function Order({
       city: zone.city,
       delivery_date: date,
       delivery_time_note: timeNote,
-      courier_instructions: courier.trim(),
+      courier_instructions: "",
       payment,
       wishes: wishes.trim(),
       subtotal_minor: basket.subtotal,
@@ -244,7 +260,6 @@ export function Order({
       setCustomerName("");
       setContact("");
       setAddress("");
-      setCourier("");
       setWishes("");
       setPayment("");
       setDate("");
@@ -291,6 +306,16 @@ export function Order({
       target?.focus({ preventScroll: true });
     });
   }
+  function saveNotes(item: BasketItem, notes: string) {
+    const key = basket.itemKey({ ...item, notes: notes.trim() });
+    basket.updateNotes(basket.itemKey(item), notes);
+    setEditingNotes(null);
+    requestAnimationFrame(() => {
+      [...(cartItems.current?.querySelectorAll<HTMLElement>(".cart-item") || [])]
+        .find(row => row.dataset.cartKey === key)
+        ?.querySelector<HTMLButtonElement>(".cart-notes-trigger")?.focus();
+    });
+  }
   return (
     <ResponsiveSheet
       id="order-sheet"
@@ -299,6 +324,17 @@ export function Order({
       title={checkout ? "Адрес и оплата" : "Корзина"}
       returnFocus={document.querySelector(".order-button")}
       restoreFocus={!confirmationOpen}
+      onEscapeKeyDown={event => {
+        if (!hasNotesEditor) return;
+        event.preventDefault();
+        const key = editingNotes;
+        setEditingNotes(null);
+        requestAnimationFrame(() => {
+          [...(cartItems.current?.querySelectorAll<HTMLElement>(".cart-item") || [])]
+            .find(row => row.dataset.cartKey === key)
+            ?.querySelector<HTMLButtonElement>(".cart-notes-trigger")?.focus();
+        });
+      }}
       back={
         checkout ? (
           <Button
@@ -307,7 +343,8 @@ export function Order({
             disabled={sending}
             onClick={() => setStep("cart")}
           >
-            ← В корзину
+            <img src={iconPath("icons/arrow-left.svg")} alt="" aria-hidden="true" width={16} height={16} />
+            Назад
           </Button>
         ) : undefined
       }
@@ -329,9 +366,11 @@ export function Order({
         ) : (
           basket.items.length > 0 && (
             <div className="sheet-footer cart-footer" key="cart-footer">
+              {hasNotesEditor && <p className="cart-notes-pending" role="status">Сохраните или отмените изменения пожелания.</p>}
               <Button
                 type="button"
                 className="sheet-add cart-continue"
+                disabled={hasNotesEditor}
                 onClick={(event) => {
                   event.preventDefault();
                   setStep("checkout");
@@ -355,9 +394,10 @@ export function Order({
             <div
               className="cart-item"
               data-cart-key={basket.itemKey(item)}
+              data-single-variant={products.find(product => product.id === item.product_id)?.variants.length === 1 || undefined}
               key={basket.itemKey(item)}
             >
-              <div>
+              <div className="cart-item-info">
                 <h3>{item.product_name}</h3>
                 {item.variant_name !== "Порция" && <p>{item.variant_name}</p>}
                 <small>
@@ -370,7 +410,6 @@ export function Order({
                       )
                     : "Фасовка не указана"}
                 </small>
-                {item.notes && <p>Пожелания: {item.notes}</p>}
               </div>
               <div className="cart-item-right">
                 <b
@@ -412,6 +451,9 @@ export function Order({
                   </Button>
                 </div>
               </div>
+              <CartItemNotes item={item} editing={editingNotes === basket.itemKey(item)}
+                disabled={hasNotesEditor} onEdit={() => setEditingNotes(basket.itemKey(item))}
+                onCancel={() => setEditingNotes(null)} onSave={notes => saveNotes(item, notes)} />
             </div>
           ))}
         </div>
@@ -450,9 +492,6 @@ export function Order({
         </div>
       </div>
       <div className="checkout-view" hidden={!checkout}>
-        <p className="checkout-intro">
-          Укажите адрес доставки и выберите, как вам удобнее оплатить заказ.
-        </p>
         <form
           className="checkout-form"
           id="checkout-form"
@@ -569,19 +608,6 @@ export function Order({
               )
               .join(" · ")}
           </p>
-          <Label
-            className="checkout-field-title"
-            htmlFor="courier-instructions"
-          >
-            Инструкции для курьера
-          </Label>
-          <Input
-            id="courier-instructions"
-            name="courier-instructions"
-            placeholder="Например, код домофона или как найти вход"
-            value={courier}
-            onChange={(event) => setCourier(event.target.value)}
-          />
           <fieldset className="delivery-date" ref={dateSection}>
             <legend>Когда доставить<span className="checkout-required" aria-hidden="true" /></legend>
             <RadioGroup

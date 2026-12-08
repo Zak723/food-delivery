@@ -35,7 +35,7 @@ const ProductCard = memo(function ProductCard({
   product: Product;
   hidden: boolean;
   quantities: Map<string, number>;
-  onOpen: (product: Product, card: HTMLElement) => void;
+  onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
 }) {
   return (
     <Card asChild className="product-card">
@@ -47,7 +47,13 @@ const ProductCard = memo(function ProductCard({
         role="button"
         aria-haspopup="dialog"
         aria-label={"Открыть блюдо: " + product.name}
-        onClick={(event) => onOpen(product, event.currentTarget)}
+        onClick={(event) => {
+          const row =
+            event.target instanceof Element
+              ? event.target.closest<HTMLElement>(".variant-row[data-variant-id]")
+              : null;
+          onOpen(product, event.currentTarget, row?.dataset.variantId);
+        }}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
@@ -63,7 +69,11 @@ const ProductCard = memo(function ProductCard({
             {product.variants.map((variant) => {
               const quantity = quantities.get(variant.id) || 0;
               return (
-                <li className="variant-row" key={variant.id}>
+                <li
+                  className="variant-row"
+                  key={variant.id}
+                  data-variant-id={variant.id}
+                >
                   <span>
                     {variant.name}
                     <small
@@ -117,7 +127,7 @@ export function Catalog({
   loading: boolean;
   error: string;
   active: boolean;
-  onOpen: (product: Product, card: HTMLElement) => void;
+  onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
 }) {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -312,15 +322,25 @@ export function Catalog({
     >
       <div className="catalog-controls" ref={controls}>
         <div className="bar">
-          <Input
-            id="q"
-            type="search"
-            aria-label="Поиск блюда"
-            placeholder="Найти самое вкусное среди 300+ домашних блюд"
-            disabled={loading || !menu}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
+          <div className="catalog-search">
+            <img
+              className="catalog-search-icon"
+              src={iconPath("icons/search.svg")}
+              alt=""
+              aria-hidden="true"
+              width={20}
+              height={20}
+            />
+            <Input
+              id="q"
+              type="search"
+              aria-label="Поиск блюда"
+              placeholder="Найти самое вкусное"
+              disabled={loading || !menu}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
         </div>
         <nav
           className="category-nav"

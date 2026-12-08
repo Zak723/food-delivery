@@ -180,22 +180,21 @@ html {
   font-size:14px;
   font-weight:600;
 }
-.dish-notes textarea {
+.dish-notes input {
   display:block;
   width:100%;
-  min-height:92px;
+  height:48px;
   padding:12px;
   border:1px solid #9baea7;
   border-radius:10px;
   background:#fff;
   color:#1e302c;
   font:400 16px/1.5 system-ui;
-  resize:vertical;
 }
-.dish-notes textarea::placeholder {
+.dish-notes input::placeholder {
   color:#767676;
 }
-.dish-notes textarea:focus-visible {
+.dish-notes input:focus-visible {
   outline:3px solid var(--color-ring);
   outline-offset:3px;
 }
@@ -235,18 +234,6 @@ html {
 .sheet-quantity [hidden] {
   display:none;
 }
-.quantity-compact {
-  display:grid;
-  place-items:center;
-  width:54px;
-  height:54px;
-  border:0;
-  border-radius:50%;
-  background:transparent;
-  color:inherit;
-  font:600 16px/1 system-ui;
-  cursor:pointer;
-}
 .quantity-expanded {
   display:flex;
   align-items:center;
@@ -269,7 +256,7 @@ html {
   font:400 23px/1 system-ui;
   cursor:pointer;
 }
-.quantity-expanded button:hover:not(:disabled),.quantity-compact:hover {
+.quantity-expanded button:hover:not(:disabled) {
   background:#e5ece7;
 }
 .quantity-expanded button:disabled {
@@ -363,6 +350,18 @@ html {
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
+.order-button-label {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.order-button-icon {
+  display:block;
+  width:20px;
+  height:20px;
+  flex:none;
+}
 html.has-order main {
   padding-bottom:120px;
 }
@@ -406,8 +405,14 @@ html.sheet-open .order-button {
 @media(max-width:380px) {
   .order-button {
     font-size:14px;
+    padding-block:8px;
     padding-inline:14px;
     gap:8px;
+  }
+  .order-button-label>span {
+    min-width:0;
+    white-space:normal;
+    line-height:1.15;
   }
 }
 @keyframes sheet-in {

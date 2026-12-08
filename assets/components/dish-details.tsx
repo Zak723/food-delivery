@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
@@ -16,18 +16,23 @@ import { useBasket } from "@/state/basket";
 
 export function DishDetails({
   product,
+  initialVariantId,
   menu,
   onClose,
   openingCard,
 }: {
   product: Product;
+  initialVariantId?: string;
   menu: Menu;
   onClose: () => void;
   openingCard: HTMLElement | null;
 }) {
-  const [variantId, setVariantId] = useState(product.variants[0].id);
+  const [variantId, setVariantId] = useState(
+    () =>
+      product.variants.find((variant) => variant.id === initialVariantId)?.id ||
+      product.variants[0].id,
+  );
   const [quantity, setQuantity] = useState(1);
-  const [expanded, setExpanded] = useState(false);
   const [notes, setNotes] = useState("");
   const plus = useRef<HTMLButtonElement>(null);
   const basket = useBasket();
@@ -88,6 +93,7 @@ export function DishDetails({
         if (!open) onClose();
       }}
       title={product.name}
+      swipeToClose
       returnFocus={openingCard}
       footer={
         <div className="sheet-footer">
@@ -96,47 +102,32 @@ export function DishDetails({
             role="group"
             aria-label="Количество блюда"
           >
-            {!expanded ? (
+            <div className="quantity-expanded" id="quantity-expanded">
               <Button
                 variant="ghost"
-                className="quantity-compact"
-                aria-label="Изменить количество, сейчас 1"
-                aria-expanded={false}
+                className="quantity-minus"
+                aria-label="Уменьшить количество"
+                disabled={quantity === 1}
                 onClick={() => {
-                  setExpanded(true);
-                  requestAnimationFrame(() => plus.current?.focus());
+                  setQuantity((q) => q - 1);
+                  if (quantity === 2) plus.current?.focus();
                 }}
               >
-                1×
+                −
               </Button>
-            ) : (
-              <div className="quantity-expanded" id="quantity-expanded">
-                <Button
-                  variant="ghost"
-                  className="quantity-minus"
-                  aria-label="Уменьшить количество"
-                  disabled={quantity === 1}
-                  onClick={() => {
-                    setQuantity((q) => q - 1);
-                    if (quantity === 2) plus.current?.focus();
-                  }}
-                >
-                  −
-                </Button>
-                <output id="dish-quantity" aria-label="Количество">
-                  {quantity}
-                </output>
-                <Button
-                  variant="ghost"
-                  ref={plus}
-                  className="quantity-plus"
-                  aria-label="Увеличить количество"
-                  onClick={() => setQuantity((q) => q + 1)}
-                >
-                  +
-                </Button>
-              </div>
-            )}
+              <output id="dish-quantity" aria-label="Количество">
+                {quantity}
+              </output>
+              <Button
+                variant="ghost"
+                ref={plus}
+                className="quantity-plus"
+                aria-label="Увеличить количество"
+                onClick={() => setQuantity((q) => q + 1)}
+              >
+                +
+              </Button>
+            </div>
             <span className="quantity-status" role="status" aria-live="polite">
               Количество: {quantity}
             </span>
@@ -198,10 +189,11 @@ export function DishDetails({
       </div>
       <div className="dish-notes">
         <Label htmlFor="dish-notes">Пожелания к блюду</Label>
-        <Textarea
+        <Input
+          type="text"
           id="dish-notes"
           name="dish-notes"
-          rows={3}
+          maxLength={300}
           placeholder="Например, соус отдельно"
           value={notes}
           onChange={(event) => setNotes(event.target.value)}

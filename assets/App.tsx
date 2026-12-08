@@ -42,6 +42,7 @@ function Shop() {
   const [dish, setDish] = useState<{
     product: Product;
     card: HTMLElement;
+    variantId?: string;
   } | null>(null);
   const [orderOpen, setOrderOpen] = useState(false);
   const [receipt, setReceipt] = useState<OrderReceipt | null>(null);
@@ -118,7 +119,8 @@ function Shop() {
     return () => controller.abort();
   }, []);
   const openDish = useCallback(
-    (product: Product, card: HTMLElement) => setDish({ product, card }),
+    (product: Product, card: HTMLElement, variantId?: string) =>
+      setDish({ product, card, variantId }),
     [],
   );
   return (
@@ -177,6 +179,7 @@ function Shop() {
         <DishDetails
           key={dish.product.id}
           product={dish.product}
+          initialVariantId={dish.variantId}
           menu={menu}
           openingCard={dish.card}
           onClose={() => setDish(null)}
@@ -187,6 +190,7 @@ function Shop() {
           open={orderOpen}
           onOpenChange={setOrderOpen}
           zones={menu.service.delivery_zones}
+          products={menu.products}
           confirmationOpen={!!receipt}
           onSubmitted={sent => { setOrderOpen(false); setReceipt(sent); }}
         />

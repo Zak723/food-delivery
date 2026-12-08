@@ -74,7 +74,22 @@ function useBasketState() {
     setItems(rows => rows.map(row => ({ ...row, quantity: row.quantity - (sent.get(itemKey(row)) || 0) }))
       .filter(row => row.quantity > 0));
   }
-  return { items, quantity, subtotal, quantities, add, change, completeOrder, itemKey };
+  function updateNotes(key: string, notes: string) {
+    setItems(rows => {
+      if (!rows.some(row => itemKey(row) === key)) return rows;
+      const merged = new Map<string, BasketItem>();
+      for (const row of rows) {
+        const next = itemKey(row) === key ? { ...row, notes: notes.trim() } : row;
+        const nextKey = itemKey(next);
+        const existing = merged.get(nextKey);
+        merged.set(nextKey, existing
+          ? { ...existing, quantity: existing.quantity + next.quantity }
+          : next);
+      }
+      return [...merged.values()];
+    });
+  }
+  return { items, quantity, subtotal, quantities, add, change, updateNotes, completeOrder, itemKey };
 }
 const BasketContext = createContext<ReturnType<typeof useBasketState> | null>(
   null,

@@ -7,6 +7,22 @@
 #order-sheet>.order-content {
   padding-top:24px;
 }
+#order-sheet:has(.checkout-view:not([hidden])) #order-title {
+  margin-top:0;
+}
+#order-sheet:has(.cart-view:not([hidden])) #order-title {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+#order-sheet:has(.cart-view:not([hidden])) #order-title::before {
+  content:"";
+  flex:none;
+  width:24px;
+  height:24px;
+  background-color:currentColor;
+  mask:url("/output/menu_delivery/icons/shopping-basket.svg") center / contain no-repeat;
+}
 .cart-back {
   position:absolute;
   left:16px;
@@ -53,6 +69,85 @@
   align-items:flex-end;
   justify-content:space-between;
   gap:14px;
+}
+.cart-notes {
+  grid-column:1 / -1;
+  min-width:0;
+}
+.cart-item[data-single-variant=true]:not(:has(.cart-notes-editor))>.cart-item-right {
+  display:contents;
+}
+.cart-item[data-single-variant=true]:not(:has(.cart-notes-editor))>.cart-item-info {
+  grid-column:1;
+  grid-row:1;
+}
+.cart-item[data-single-variant=true]:not(:has(.cart-notes-editor)) .cart-line-price {
+  grid-column:2;
+  grid-row:1;
+  justify-self:end;
+  align-self:start;
+}
+.cart-item[data-single-variant=true]:not(:has(.cart-notes-editor)) .cart-stepper {
+  grid-column:2;
+  grid-row:2;
+  align-self:center;
+}
+.cart-item[data-single-variant=true]:not(:has(.cart-notes-editor))>.cart-notes {
+  grid-column:1;
+  grid-row:2;
+  align-self:center;
+}
+.cart-notes-trigger {
+  min-height:44px;
+  padding:8px 0;
+  color:#386641;
+  gap:8px;
+  white-space:normal;
+}
+.cart-notes-editor {
+  display:grid;
+  gap:10px;
+}
+.cart-notes-summary {
+  display:flex;
+  align-items:center;
+  /* 2px gap + 14px button padding = 16px from text to the pencil. */
+  gap:2px;
+}
+.cart-notes-summary>.cart-notes-text {
+  min-width:0;
+  margin:0;
+}
+.cart-notes-trigger.cart-notes-edit {
+  flex:none;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:14px;
+}
+.cart-notes-editor input {
+  height:48px;
+  font-size:16px;
+}
+.cart-notes-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.cart-notes-actions button {
+  min-height:44px;
+}
+.cart-notes-delete {
+  color:#a83226;
+}
+.cart-footer:has(.cart-notes-pending) {
+  flex-wrap:wrap;
+}
+.cart-footer .cart-notes-pending {
+  flex-basis:100%;
+  margin:0;
+  font-size:13px;
+  color:#50655d;
 }
 .cart-line-price {
   font-size:16px;
