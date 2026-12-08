@@ -375,7 +375,6 @@ async function action(f, id, stage) {
 }
 async function complete(f, id) {
   await action(f, id, "accepted");
-  assert.equal((await webhook(f, { text: "18:00–19:00" })).status, 200);
   for (const stage of ["cooking", "ready", "delivering", "completed"]) await action(f, id, stage);
 }
 
@@ -425,7 +424,7 @@ test("full workflow notifies customer once per transition; completion starts 30-
   assert.equal(w.received_at, Date.parse("2026-12-02T10:00:00Z"));
   const notices = f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.startsWith("Заказ №"));
   assert.equal(notices.length, 5);
-  assert.match(notices[0].body.text, /5 декабря.*18:00–19:00/);
+  assert.match(notices[0].body.text, /5 декабря.*во второй половине дня/);
   const before = f.calls.length;
   await webhook(f, { data: `s:${receipt.id}:4:completed` }); // stale, cannot notify twice/reset timer
   assert.equal(f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.startsWith("Заказ №")).length, 5);
@@ -480,7 +479,7 @@ test("kitchen date picker validates custom dates and retains selected date acros
   await webhook(f, { text: "05.12.2026" });
   let s = await f.database.prepare("SELECT * FROM bot_sessions WHERE chat_id = '12345'").first();
   assert.equal(s.selected_date, "2026-12-05");
-  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  await action(f, receipt.id, "accepted");
   await webhook(f, { data: "list:accepted:0" });
   assert.equal(f.calls.at(-1).body.reply_markup.inline_keyboard[0][0].callback_data, `o:${receipt.id}`);
   await webhook(f, { data: "menu" });
@@ -520,7 +519,7 @@ test("client notification failures preserve kitchen status and are retried durab
     return Response.json({ ok: true, result: { message_id: 42 } });
   } });
   fail = true;
-  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  await action(f, receipt.id, "accepted");
   assert.equal((await workflow(f, receipt.id)).stage, "accepted");
   assert.equal((await workflow(f, receipt.id)).customer_notice, "failed");
   assert.equal((await f.database.prepare("SELECT delivered FROM bot_events").first()).delivered, 0);
@@ -556,7 +555,7 @@ test("delayed notifications retain event order; blocked customer does not break 
     }
     return Response.json({ ok: true, result: { message_id: 42 } });
   } });
-  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  await action(f, receipt.id, "accepted");
   await action(f, receipt.id, "cooking");
   assert.equal(sent.length, 1); // acceptance failed, cooking must wait
   code = 0;
@@ -571,16 +570,48 @@ test("delayed notifications retain event order; blocked customer does not break 
   assert.equal((await f.database.prepare("SELECT COUNT(*) AS n FROM bot_events WHERE delivered = 0").first()).n, 0);
 });
 
-test("expired prompts cannot accept orders; menu back cancels pending input", async t => {
+test("expired cancellation prompts and menu back do not cancel orders", async t => {
   const f = fixture(t); const receipt = await (await f.send()).json();
-  await action(f, receipt.id, "accepted");
+  await action(f, receipt.id, "cancelled");
   f.advance(16 * 60_000);
-  await webhook(f, { text: "18:00–19:00" });
+  await webhook(f, { text: "Отмена клиентом" });
   assert.equal((await workflow(f, receipt.id)).stage, "new");
-  await action(f, receipt.id, "accepted");
+  await action(f, receipt.id, "cancelled");
   await webhook(f, { data: "menu" });
+  await webhook(f, { text: "Отмена клиентом" });
+  assert.equal((await workflow(f, receipt.id)).stage, "new");
+});
+
+test("accept button immediately confirms afternoon delivery, without text input or duplicate notifications", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  assert.equal(f.calls[0].body.reply_markup.inline_keyboard.flat().filter(b => b.callback_data.endsWith(":accepted")).length, 1);
+  await webhook(f, { text: "/start " + new URL(receipt.tracking_url).searchParams.get("start"), chat: "20001" });
+  const before = f.calls.length;
+  const data = `s:${receipt.id}:0:accepted`;
+  const responses = await Promise.all([webhook(f, { data }), webhook(f, { data })]);
+  assert.equal(responses.every(r => r.status === 200), true);
+  const w = await workflow(f, receipt.id);
+  assert.equal(w.stage, "accepted");
+  assert.equal(w.revision, 1);
+  assert.equal(w.agreed_time, "Доставка во второй половине дня");
+  assert.equal((await f.database.prepare("SELECT pending_action FROM bot_sessions WHERE chat_id = '12345'").first()).pending_action, null);
+  const calls = f.calls.slice(before);
+  assert.equal(calls.some(c => /Согласуйте время|введите.*время|18:00/.test(c.body.text ?? "")), false);
+  assert.equal(calls.filter(c => c.body.chat_id === "20001" && c.body.text?.includes("Заказ подтверждён")).length, 1);
+  assert.equal(calls.some(c => c.body.chat_id === "20001" && /5 декабря.*во второй половине дня/.test(c.body.text ?? "")), true);
+  assert.equal(calls.some(c => c.body.reply_markup?.inline_keyboard.flat().some(b => b.text === "Начать готовить")), true);
+});
+
+test("legacy delivery-time prompt cannot cancel or accept an order after upgrade", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  await webhook(f, { text: "/orders" });
+  await f.database.prepare("UPDATE bot_sessions SET pending_action = 'accept',pending_order = ?,pending_revision = 0,expires_at = ? WHERE chat_id = '12345'")
+    .bind(receipt.id, Date.parse("2026-12-02T10:15:00Z")).run();
   await webhook(f, { text: "18:00–19:00" });
   assert.equal((await workflow(f, receipt.id)).stage, "new");
+  assert.equal((await f.database.prepare("SELECT pending_action FROM bot_sessions WHERE chat_id = '12345'").first()).pending_action, null);
+  await action(f, receipt.id, "accepted");
+  assert.equal((await workflow(f, receipt.id)).stage, "accepted");
 });
 
 test("legacy sent orders appear in menu and long lists have paging", async t => {
@@ -608,7 +639,7 @@ test("expired Telegram callback acknowledgement does not strand a retried update
   f.worker = createWorker({ now: () => new Date("2026-12-02T10:00:00Z"), telegramFetch: async url =>
     url.endsWith("/answerCallbackQuery") ? Response.json({ ok: false, error_code: 400 }, { status: 400 }) : Response.json({ ok: true, result: { message_id: 42 } }),
   });
-  await action(f, receipt.id, "accepted"); await webhook(f, { text: "18:00–19:00" });
+  await action(f, receipt.id, "accepted");
   assert.equal((await workflow(f, receipt.id)).stage, "accepted");
 });
 
@@ -633,7 +664,7 @@ test("hamburger all-orders command counts and lists statuses across dates; date 
   const first = await (await f.send()).json();
   const input = order(); input.delivery_date = "2026-12-06";
   const second = await (await f.send(input)).json();
-  for (const id of [first.id, second.id]) { await action(f, id, "accepted"); await webhook(f, { text: "18:00–19:00" }); }
+  for (const id of [first.id, second.id]) { await action(f, id, "accepted"); }
   await webhook(f, { text: "/orders" });
   assert.match(f.calls.at(-1).body.text, /Все заказы · все даты/);
   const accepted = f.calls.at(-1).body.reply_markup.inline_keyboard.flat().find(b => b.callback_data === "list:accepted:0");

@@ -1,6 +1,6 @@
 import type { DeliveryZone } from "./types.ts";
 
-export const deliveryTimeNote = "Доставка после 18:00 зимой";
+export const deliveryTimeNote = "Доставка во второй половине дня";
 const cityAliases: Record<string, string[]> = {
   Никосия: ["nicosia", "lefkosia"],
   Ларнака: ["larnaca", "larnaka"],

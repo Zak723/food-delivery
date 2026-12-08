@@ -1,5 +1,6 @@
 import type { Database, Env } from "./worker.ts";
 import type { CheckoutRequest } from "../assets/lib/order-receipt.ts";
+import { deliveryTimeNote } from "../assets/lib/delivery.ts";
 
 export const stages = {
   new: "🆕 Новые", accepted: "✅ Принятые", cooking: "🍳 Готовим", ready: "📦 Готовы к отправке",
@@ -25,7 +26,7 @@ const button = (text: string, callback_data: string): Button => ({ text, callbac
 const keyboard = (...rows: Button[][]): Keyboard => ({ inline_keyboard: rows });
 const money = (value: number) => new Intl.NumberFormat("ru-RU", { style: "currency", currency: "EUR" }).format(value / 100);
 const shortId = (id: string) => id.slice(0, 8);
-const next: Partial<Record<Stage, Stage>> = { accepted: "cooking", cooking: "ready", ready: "delivering", delivering: "completed" };
+const next: Partial<Record<Stage, Stage>> = { new: "accepted", accepted: "cooking", cooking: "ready", ready: "delivering", delivering: "completed" };
 const actionText: Partial<Record<Stage, string>> = { cooking: "Начать готовить", ready: "Готов к отправке", delivering: "Передан курьеру", completed: "Заказ получен клиентом" };
 const select = "SELECT w.*, o.payload_json, o.created_at, o.telegram_message_id FROM order_workflow w JOIN orders o ON o.id = w.order_id WHERE o.status = 'sent'";
 const dateLabel = (date: string) => new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", weekday: "short", day: "numeric", month: "long" }).format(new Date(date + "T12:00:00Z"));
@@ -47,7 +48,7 @@ export function kitchenKeyboard(w: Workflow): Keyboard {
   const rows: Button[][] = [];
   const cmd = (prefix: string, action: string) => `${prefix}:${w.order_id}:${w.revision}:${action}`;
   if (w.stage === "new") rows.push([button("✅ Принять", cmd("s", "accepted")), button("Уточнить", `q:${w.order_id}`)]);
-  if (next[w.stage]) rows.push([button(actionText[next[w.stage]!]!, cmd("s", next[w.stage]!))]);
+  if (w.stage !== "new" && next[w.stage]) rows.push([button(actionText[next[w.stage]!]!, cmd("s", next[w.stage]!))]);
   if (w.stage === "completed" && !w.paid_method) rows.push([button("💵 Получены наличные", cmd("p", "cash"))], [button("💳 Получен перевод Revolut", cmd("p", "revolut"))]);
   if (!["completed", "cancelled"].includes(w.stage)) rows.push([button("❌ Отменить", cmd("s", "cancelled"))]);
   rows.push([button("☰ Заказы", "all")]);
@@ -94,7 +95,7 @@ function card(r: Row, now: Date) {
     ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания: " + i.notes : ""}`),
     `Блюда: ${money(o.subtotal_minor)} · Доставка: ${money(o.delivery_fee_minor)}`, `Итого: ${money(o.total_minor)}`,
     `Клиент: ${o.customer.name}`, `Контакт: ${o.customer.contact.value}`, `Адрес: ${o.address}`,
-    `Доставка: ${dateLabel(o.delivery_date)} · ${r.agreed_time || o.delivery_time_note}`, payment(r),
+    `Доставка: ${dateLabel(o.delivery_date)} · во второй половине дня`, payment(r),
     r.paid_at ? `Подтверждена: ${new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Nicosia", dateStyle: "short", timeStyle: "short" }).format(r.paid_at)}` : "",
     unpaid(r, now) ? "⚠️ НЕОПЛАЧЕН · более 30 минут после получения" : "",
     o.courier_instructions ? `Курьеру: ${o.courier_instructions}` : "", o.wishes ? `Пожелания: ${o.wishes}` : "",
@@ -158,7 +159,7 @@ async function orderList(env: Env, send: Sender, chat: string, date: string, sta
 }
 async function customerSummary(env: Env, send: Sender, chat: string, r: Row) {
   const o = JSON.parse(r.payload_json) as CheckoutRequest;
-  await show(env, send, chat, `Уведомления подключены ✅\nЗаказ №${shortId(r.order_id)}\n${stageLabel[r.stage]}\nДоставка: ${dateLabel(o.delivery_date)} · ${r.agreed_time || o.delivery_time_note}\n${money(o.total_minor)} · ${payment(r)}${r.cancellation_reason ? "\nПричина отмены: " + r.cancellation_reason : ""}`);
+  await show(env, send, chat, `Уведомления подключены ✅\nЗаказ №${shortId(r.order_id)}\n${stageLabel[r.stage]}\nДоставка: ${dateLabel(o.delivery_date)} · во второй половине дня\n${money(o.total_minor)} · ${payment(r)}${r.cancellation_reason ? "\nПричина отмены: " + r.cancellation_reason : ""}`);
 }
 
 // Events are written by SQLite triggers in the same transaction as the change.
@@ -176,7 +177,7 @@ export async function flushEvents(env: Env, send: Sender, now: Date) {
     if (!claimed.meta.changes) continue;
     const order = await getRow(db, e.order_id);
     const deliveryDate = order ? dateLabel(JSON.parse(order.payload_json).delivery_date) : "";
-    const messages: Record<Stage, string> = { new: "Заказ получен кухней.", accepted: `Заказ подтверждён ✅\nДоставка: ${deliveryDate} · ${e.agreed_time}`, cooking: "Начали готовить ваш заказ 👨‍🍳", ready: "Ваш заказ упакован и готов к отправке 📦", delivering: "Заказ передан курьеру 🚗", completed: "Спасибо за заказ! Приятного аппетита ❤️", cancelled: `Заказ отменён. Причина: ${e.reason}` };
+    const messages: Record<Stage, string> = { new: "Заказ получен кухней.", accepted: `Заказ подтверждён ✅\nДоставка: ${deliveryDate} · во второй половине дня`, cooking: "Начали готовить ваш заказ 👨‍🍳", ready: "Ваш заказ упакован и готов к отправке 📦", delivering: "Заказ передан курьеру 🚗", completed: "Спасибо за заказ! Приятного аппетита ❤️", cancelled: `Заказ отменён. Причина: ${e.reason}` };
     try {
       await show(env, send, e.target_chat, `Заказ №${shortId(e.order_id)}\n${e.kind === "paid" ? `Оплата получена (${e.paid_method === "cash" ? "наличные" : "Revolut"}), спасибо!` : messages[e.stage]}`);
       await db.prepare("UPDATE bot_events SET delivered = 1 WHERE id = ?").bind(e.id).run();
@@ -267,16 +268,18 @@ export async function handleTelegram(request: Request, env: Env, send: Sender, n
           if (!date) { await show(env, send, chat, "Введите существующую дату в формате ДД.ММ.ГГГГ, например 15.12.2026."); return new Response("ok"); }
           await db.prepare("UPDATE bot_sessions SET selected_date = ? WHERE chat_id = ?").bind(date, chat).run();
           await clearPending(db, chat); await menu(env, send, chat, date, now);
-        } else {
+        } else if (s.pending_action === "cancel") {
           if (!text || text.length > 120 || text.startsWith("/")) { await show(env, send, chat, "Введите текст от 1 до 120 символов или /cancel."); return new Response("ok"); }
-          const accepting = s.pending_action === "accept";
-          const changed = await db.prepare(accepting
-            ? "UPDATE order_workflow SET stage = 'accepted',agreed_time = ?,revision = revision + 1 WHERE order_id = ? AND stage = 'new' AND revision = ?"
-            : "UPDATE order_workflow SET stage = 'cancelled',cancellation_reason = ?,revision = revision + 1 WHERE order_id = ? AND stage NOT IN ('completed','cancelled') AND revision = ?")
+          const changed = await db.prepare("UPDATE order_workflow SET stage = 'cancelled',cancellation_reason = ?,revision = revision + 1 WHERE order_id = ? AND stage NOT IN ('completed','cancelled') AND revision = ?")
             .bind(text, s.pending_order, s.pending_revision).run();
           await clearPending(db, chat);
-          await show(env, send, chat, changed.meta.changes ? (accepting ? "Заказ принят ✅" : "Заказ отменён.") : "Заказ уже изменён. Откройте актуальную карточку.");
+          await show(env, send, chat, changed.meta.changes ? "Заказ отменён." : "Заказ уже изменён. Откройте актуальную карточку.");
           await flushEvents(env, send, now); await refresh(env, send, s.pending_order!, now);
+        } else {
+          // A pre-upgrade prompt for delivery time must not become a cancellation.
+          await clearPending(db, chat);
+          await show(env, send, chat, "Время больше не нужно вводить. Нажмите «Принять» в карточке — доставка во второй половине дня.");
+          if (s.pending_order) await refresh(env, send, s.pending_order, now);
         }
       } else { await clearPending(db, chat); await menu(env, send, chat, s.selected_date, now); }
     } else {
@@ -299,14 +302,13 @@ export async function handleTelegram(request: Request, env: Env, send: Sender, n
         if (parts[0] === "o") await show(env, send, chat, card(r, now), kitchenKeyboard(r), message);
         else if (parts[0] === "q") {
           const o = JSON.parse(r.payload_json) as CheckoutRequest;
-          await show(env, send, chat, `Уточните состав, сумму и время у клиента: ${o.customer.name}\n${o.customer.contact.value}\nЗаказ остаётся в текущем статусе.`, keyboard([button("← К заказу", `o:${r.order_id}`)]));
+          await show(env, send, chat, `При необходимости уточните детали заказа у клиента: ${o.customer.name}\n${o.customer.contact.value}\n${deliveryTimeNote}. Заказ остаётся в текущем статусе.`, keyboard([button("← К заказу", `o:${r.order_id}`)]));
         } else if (Number(parts[2]) !== r.revision) { await show(env, send, chat, "Карточка устарела. Показываю актуальный заказ."); await refresh(env, send, r.order_id, now, message); }
-        else if (parts[0] === "s" && parts[3] === "accepted" && r.stage === "new") await prompt(env, send, chat, "accept", `Согласуйте время с клиентом, затем введите его для заказа №${shortId(r.order_id)} (например «18:00–19:00»). Оно попадёт в уведомление клиенту.`, now, r);
         else if (parts[0] === "s" && parts[3] === "cancelled" && !["completed", "cancelled"].includes(r.stage)) await prompt(env, send, chat, "cancel", "Укажите причину отмены. Она будет отправлена клиенту, если уведомления подключены.", now, r);
         else {
           if (parts[0] === "s" && next[r.stage] === parts[3]) {
-            await db.prepare("UPDATE order_workflow SET stage = ?,received_at = CASE WHEN ? = 'completed' THEN ? ELSE received_at END,revision = revision + 1 WHERE order_id = ? AND revision = ?")
-              .bind(parts[3], parts[3], now.getTime(), r.order_id, r.revision).run();
+            await db.prepare("UPDATE order_workflow SET stage = ?,agreed_time = ?,received_at = CASE WHEN ? = 'completed' THEN ? ELSE received_at END,revision = revision + 1 WHERE order_id = ? AND revision = ?")
+              .bind(parts[3], deliveryTimeNote, parts[3], now.getTime(), r.order_id, r.revision).run();
           } else if (parts[0] === "p" && r.stage === "completed" && !r.paid_method && ["cash", "revolut"].includes(parts[3])) {
             await db.prepare("UPDATE order_workflow SET paid_method = ?,paid_at = ?,revision = revision + 1 WHERE order_id = ? AND revision = ? AND paid_method IS NULL")
               .bind(parts[3], now.getTime(), r.order_id, r.revision).run();
