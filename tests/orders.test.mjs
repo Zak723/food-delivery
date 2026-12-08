@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createWorker } from "../server/worker.ts";
 import { localDatabase } from "../server/local-database.ts";
-import { configureKitchenMenu } from "../server/telegram-workflow.ts";
+import { configureKitchenMenu, kitchenOrderText } from "../server/telegram-workflow.ts";
 
 const menu = JSON.parse(readFileSync(new URL("../output/menu_delivery/menu.json", import.meta.url), "utf8"));
 const product = menu.products[0], variant = product.variants[0];
@@ -701,4 +701,56 @@ test("customers cannot register the kitchen menu; menu setup outage does not blo
   } });
   assert.equal((await webhook(f, { text: "/orders" })).status, 200);
   assert.match(last.text, /Все заказы · все даты/);
+});
+
+test("new and accepted Telegram cards keep the requested block order and human delivery date", async t => {
+  const f = fixture(t); const receipt = await (await f.send()).json();
+  const initial = f.calls[0].body.text;
+  const sections = initial.split("\n\n");
+  assert.equal(sections.length, 6);
+  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${receipt.id.slice(0,8)}\\nДата: 5 декабря · во второй половине дня\\nГород: Ларнака\\nИтого: .+\\n🆕 Новый$`));
+  assert.match(sections[1], /^Состав заказа\n/);
+  assert.match(sections[1], /Пожелания к блюду: Без лука/);
+  assert.match(sections[2], /^Стоимость блюд: .+\nСтоимость доставки: .+/);
+  assert.match(sections[2], /Количество по меню: 2/);
+  assert.equal(sections[2].endsWith("Пожелания: Спасибо!"), true);
+  assert.equal(sections[3], "Имя клиента: Анна\nКонтакт: @guest_customer\nАдрес: Ларнака, Main 5\nКурьеру: Вход со двора");
+  assert.equal(sections[4], "Уведомления клиенту: не подключены");
+  assert.equal(sections[5], "Способ оплаты: наличные\n⏳ Оплата не подтверждена");
+  await action(f, receipt.id, "accepted");
+  const edited = f.calls.filter(c=>c.url.endsWith("/editMessageText")).at(-1).body.text;
+  assert.equal(edited, initial.replace("🆕 Новый", "✅ Принят"));
+});
+
+test("Telegram measures preserve mixed ranges, portions and per-dish wishes without inventing unknown weight", () => {
+  const base = { product_id: "p", variant_id: "v", variant_name: "Порция", price_minor: 800, quantity: 1, notes: "" };
+  const text = kitchenOrderText({
+    customer: { name: "Ильнар", contact: { type: "phone", value: "97961909" } },
+    delivery_date: "2026-12-09", city: "Ларнака", address: "Ларнака, Ливадия, 13", payment: "revolut", delivery_time_note: "", courier_instructions: "",
+    wishes: "Шоб всё было хорошо", currency: "EUR", subtotal_minor: 6400, delivery_fee_minor: 400, total_minor: 6800,
+    items: [
+      { ...base, product_name: "Суп", quantity: 2, portion: { min: 500, max: 500, unit: "ml" }, notes: "С шпинатом" },
+      { ...base, product_name: "Салат", quantity: 2, portion: { min: 200, max: 250, unit: "g" } },
+      { ...base, product_name: "Пирожки", quantity: 2, portion: { min: 1, max: 1, unit: "piece" } },
+      { ...base, product_name: "Горячее", portion: { min: 1, max: 1, unit: "serving" } },
+      { ...base, product_name: "Десерт", portion: null },
+    ],
+  }, "de3507fc-0000-0000-0000-000000000000");
+  assert.match(text, /Дата: 9 декабря/);
+  assert.match(text, /Объём: 1 л\nВес: 400–500 г\nШтучные блюда: 2 шт\.\nКоличество по меню: 8/);
+  assert.match(text, /Вес\/объём указаны не для всех блюд\./);
+  assert.match(text, /Пожелания к блюду: С шпинатом/);
+  assert.doesNotMatch(text, /^Вес: 0 г$/m);
+  assert.equal(text.endsWith("Способ оплаты: Revolut\n⏳ Оплата не подтверждена"), true);
+});
+
+test("oversized formatted Telegram order is rejected before storing or sending", async t => {
+  const f = fixture(t); const input = order();
+  input.items = Array.from({length:20},()=>({...input.items[0],quantity:1,notes:"а".repeat(300)}));
+  input.total_minor = variant.price_minor * 20 + 400;
+  const response = await f.send(input);
+  assert.equal(response.status,400);
+  assert.equal((await response.json()).error,"message_too_long");
+  assert.equal(f.calls.length,0);
+  assert.equal((await f.database.prepare("SELECT COUNT(*) AS n FROM orders").first()).n,0);
 });

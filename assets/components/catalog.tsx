@@ -38,7 +38,7 @@ const ProductCard = memo(function ProductCard({
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
 }) {
   return (
-    <Card asChild className="product-card">
+    <Card asChild className="product-card gap-4">
       <article
         hidden={hidden}
         data-product-id={product.id}

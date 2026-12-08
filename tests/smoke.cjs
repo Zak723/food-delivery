@@ -245,6 +245,31 @@ const { chromium } = require('playwright');
       await sheet.locator('.sheet-add').click();
       await page.locator('.order-button').waitFor({ state: 'visible' });
       assert.equal(await card.locator('.cart-badge:visible').innerText(), String(quantity));
+      const variantId = await card.locator('.cart-badge:visible').getAttribute('data-variant-id');
+      await card.click();
+      const insideBadge = sheet.locator(`.cart-badge[data-variant-id="${variantId}"]`);
+      assert.equal(await insideBadge.innerText(), String(quantity));
+      assert.equal(await insideBadge.getAttribute('aria-label'), `В корзине: ${quantity}`);
+      assert.equal(await sheet.locator('.cart-badge:visible').count(), 1);
+      // Draft quantity is independent of the quantity already in the basket.
+      await sheet.locator('.quantity-plus').click();
+      assert.equal(await insideBadge.innerText(), String(quantity));
+      if (name === 'Солянка') {
+        const viewport = page.viewportSize();
+        for (const width of [320, 1440]) {
+          await page.setViewportSize({ width, height: 900 });
+          assert.equal(await insideBadge.isVisible(), true);
+          const badgeBounds = await insideBadge.boundingBox();
+          const priceBounds = await insideBadge.locator('..').boundingBox();
+          assert.equal(badgeBounds.x >= priceBounds.x && badgeBounds.x + badgeBounds.width <= priceBounds.x + priceBounds.width + 1, true);
+          assert.equal(await sheet.evaluate(node => node.scrollWidth > node.clientWidth), false);
+          await fs.promises.mkdir(path.join(root, '.local'), { recursive: true });
+          await page.screenshot({ path: path.join(root, '.local', `dish-basket-badge-${width}.png`) });
+        }
+        await page.setViewportSize(viewport);
+      }
+      await page.keyboard.press('Escape');
+      await sheet.waitFor({ state: 'hidden' });
     }
 
     await add('Солянка', 2, 1);
@@ -413,12 +438,15 @@ const { chromium } = require('playwright');
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Солянка');
     // Same option and trimmed wishes merge; different wishes stay separate.
-    for (const notes of [' без лука ', 'без лука', 'Соус отдельно']) {
+    for (const [index, notes] of [' без лука ', 'без лука', 'Соус отдельно'].entries()) {
       await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
       assert.equal(await page.locator('#dish-quantity').innerText(), '1');
       assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
       assert.equal(await page.locator('#dish-sheet .quantity-plus').isVisible(), true);
       assert.equal(await page.getByLabel('Пожелания к блюду').inputValue(), '');
+      const insideBadges = page.locator('#dish-sheet .cart-badge:visible');
+      assert.equal(await insideBadges.count(), index ? 1 : 0);
+      if (index) assert.equal(await insideBadges.innerText(), String(index));
       await page.getByLabel('Пожелания к блюду').fill(notes);
       await page.locator('#dish-sheet .sheet-add').click();
       await page.locator('.order-button').waitFor({ state: 'visible' });
@@ -461,6 +489,7 @@ const { chromium } = require('playwright');
     await noteRows.locator('button[data-delta="-1"]').click();
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.locator('#dish-sheet .cart-badge:visible').innerText(), '2');
     await page.getByLabel('Пожелания к блюду', { exact: true }).fill('Соус отдельно');
     await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('.order-button').click();
@@ -633,6 +662,7 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.cart-badge:visible').count(), 0);
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Солянка');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.locator('#dish-sheet .cart-badge:visible').count(), 0);
     await page.locator('#dish-sheet').waitFor({ state: 'visible' });
     await page.mouse.click(5, 5);
     await page.locator('#dish-sheet').waitFor({ state: 'hidden' });

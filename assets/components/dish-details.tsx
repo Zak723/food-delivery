@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
 import {
@@ -37,54 +38,61 @@ export function DishDetails({
   const plus = useRef<HTMLButtonElement>(null);
   const basket = useBasket();
   const variant = product.variants.find((v) => v.id === variantId)!;
-  const rows = product.variants.map((item) => (
-    <li className="variant-row" key={item.id}>
-      {product.variants.length > 1 ? (
-        <label className="variant-choice" htmlFor={item.id}>
-          <span>
-            {item.name}
-            <small
-              className={
-                !item.portion || item.portion.unit === "serving"
-                  ? "portion-missing"
-                  : ""
-              }
-            >
-              {portionLabel(item.portion)}
-            </small>
-          </span>
-          <div className="variant-price">
-            <b>{moneyLabel(item.price_minor)}</b>
-          </div>
-          <RadioGroupItem
-            id={item.id}
-            value={item.id}
-            aria-label={`${item.name} — ${moneyLabel(item.price_minor)}`}
-          />
-          <small className="allergen-text">{allergenLabel(item, menu)}</small>
-        </label>
-      ) : (
-        <>
-          <span>
-            {item.name}
-            <small
-              className={
-                !item.portion || item.portion.unit === "serving"
-                  ? "portion-missing"
-                  : ""
-              }
-            >
-              {portionLabel(item.portion)}
-            </small>
-          </span>
-          <div className="variant-price">
-            <b>{moneyLabel(item.price_minor)}</b>
-          </div>
-          <small className="allergen-text">{allergenLabel(item, menu)}</small>
-        </>
-      )}
-    </li>
-  ));
+  const rows = product.variants.map((item) => {
+    const inBasket = basket.quantities.get(item.id) || 0;
+    const price = (
+      <div className="variant-price">
+        <b>{moneyLabel(item.price_minor)}</b>
+        <Badge className="cart-badge" data-variant-id={item.id} hidden={!inBasket} aria-label={"В корзине: " + inBasket}>
+          {inBasket || ""}
+        </Badge>
+      </div>
+    );
+    return (
+      <li className="variant-row" key={item.id} data-variant-id={item.id}>
+        {product.variants.length > 1 ? (
+          <label className="variant-choice" htmlFor={item.id}>
+            <span>
+              {item.name}
+              <small
+                className={
+                  !item.portion || item.portion.unit === "serving"
+                    ? "portion-missing"
+                    : ""
+                }
+              >
+                {portionLabel(item.portion)}
+              </small>
+            </span>
+            {price}
+            <RadioGroupItem
+              id={item.id}
+              value={item.id}
+              aria-label={`${item.name} — ${moneyLabel(item.price_minor)}`}
+            />
+            <small className="allergen-text">{allergenLabel(item, menu)}</small>
+          </label>
+        ) : (
+          <>
+            <span>
+              {item.name}
+              <small
+                className={
+                  !item.portion || item.portion.unit === "serving"
+                    ? "portion-missing"
+                    : ""
+                }
+              >
+                {portionLabel(item.portion)}
+              </small>
+            </span>
+            {price}
+            <small className="allergen-text">{allergenLabel(item, menu)}</small>
+          </>
+        )}
+      </li>
+    );
+  });
   return (
     <ResponsiveSheet
       id="dish-sheet"

@@ -2,7 +2,7 @@ import { parseCustomerContact } from "../assets/lib/contact.ts";
 import { addressWords, zoneAliases, resolveZone, deliveryDays, deliveryTimeNote } from "../assets/lib/delivery.ts";
 import type { Menu } from "../assets/lib/types.ts";
 import { OrderError, hash, contactIdentity, limit, turnstileConfig, verifyTurnstile } from "./order-security.ts";
-import { ensureWorkflow, trackingUrl, kitchenKeyboard, handleTelegram, processReminders } from "./telegram-workflow.ts";
+import { ensureWorkflow, trackingUrl, kitchenKeyboard, kitchenOrderText, handleTelegram, processReminders } from "./telegram-workflow.ts";
 
 export interface Database {
   prepare(sql: string): {
@@ -70,23 +70,6 @@ function canonicalOrder(input: any, menu: Menu, now: Date) {
     payment: input.payment as string, wishes: text(input.wishes ?? "", "Пожелания", 500),
     subtotal_minor: subtotal, delivery_fee_minor: zone.fee_minor, total_minor: total, currency: "EUR",
   };
-}
-type Order = ReturnType<typeof canonicalOrder>;
-function telegramMessage(order: Order, id: string) {
-  const money = (n: number) => new Intl.NumberFormat("ru-RU", { style: "currency", currency: "EUR" }).format(n / 100);
-  return [
-    "ТЕСТОВЫЙ ЗАКАЗ", `№ ${id}`, "",
-    ...order.items.map((row: Order["items"][number]) => [
-      `${row.product_name}${row.variant_name === "Порция" ? "" : " · " + row.variant_name} × ${row.quantity} — ${money(row.price_minor * row.quantity)}`,
-      row.notes ? `  Пожелания: ${row.notes}` : "",
-    ].filter(Boolean).join("\n")), "",
-    `Блюда: ${money(order.subtotal_minor)}`, `Доставка: ${money(order.delivery_fee_minor)}`, `Итого: ${money(order.total_minor)}`, "",
-    `Клиент: ${order.customer.name}`, `Контакт: ${order.customer.contact.value}`,
-    `Адрес: ${order.address}`, `День доставки: ${order.delivery_date}`, order.delivery_time_note,
-    `Оплата: ${order.payment === "cash" ? "Наличные курьеру" : "Револют (перевод не проверен)"}`,
-    order.courier_instructions ? `Курьеру: ${order.courier_instructions}` : "",
-    order.wishes ? `Пожелания: ${order.wishes}` : "",
-  ].filter(line => line !== "").join("\n");
 }
 async function readBody(request: Request) {
   const reader = request.body?.getReader();
@@ -177,7 +160,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
           items: [...lines].sort(([a], [b]) => a.localeCompare(b)),
         }));
         const id = saved?.id ?? crypto.randomUUID();
-        const message = telegramMessage(order, id);
+        const message = kitchenOrderText(order, id, undefined, clock);
         if (message.length > 3100) throw new OrderError(400, "message_too_long", "Заказ слишком большой. Сократите пожелания или количество позиций.");
         await db.prepare("DELETE FROM order_duplicate_guards WHERE expires_at <= ?").bind(timestamp).run();
         const guard = await db.prepare("INSERT INTO order_duplicate_guards (fingerprint, order_id, expires_at) VALUES (?, ?, ?) ON CONFLICT(fingerprint) DO NOTHING RETURNING order_id")
@@ -212,7 +195,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
         try {
           response = await send(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message + "\n\n🆕 Новый\n⏳ Оплата не подтверждена\nУведомления клиенту: не подключены", reply_markup: kitchenKeyboard(workflow), link_preview_options: { is_disabled: true } }),
+            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message, reply_markup: kitchenKeyboard(workflow), link_preview_options: { is_disabled: true } }),
             signal: AbortSignal.timeout(15_000),
           });
           result = await response.json();

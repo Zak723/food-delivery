@@ -1,6 +1,7 @@
 import type { Database, Env } from "./worker.ts";
 import type { CheckoutRequest } from "../assets/lib/order-receipt.ts";
 import { deliveryTimeNote } from "../assets/lib/delivery.ts";
+import { amountRange, basketMeasures } from "../assets/lib/measures.ts";
 
 export const stages = {
   new: "🆕 Новые", accepted: "✅ Принятые", cooking: "🍳 Готовим", ready: "📦 Готовы к отправке",
@@ -86,21 +87,39 @@ async function rows(db: Database) {
   await db.prepare("INSERT OR IGNORE INTO order_workflow(order_id,tracking_token) SELECT id,lower(hex(randomblob(16))) FROM orders WHERE status = 'sent'").run();
   return (await db.prepare(select + " ORDER BY json_extract(o.payload_json,'$.delivery_date'), o.created_at").all<Row>()).results;
 }
-const unpaid = (r: Workflow, now: Date) => r.stage === "completed" && !r.paid_method && r.received_at !== null && r.received_at <= now.getTime() - 30 * 60_000;
-const payment = (r: Workflow) => r.paid_method ? `${r.paid_method === "cash" ? "💵 Наличные" : "💳 Revolut"} · оплата подтверждена` : "⏳ Оплата не подтверждена";
-const notice = (r: Workflow) => ({ not_connected: "не подключены", connected: "подключены", blocked: "бот заблокирован / чат недоступен", failed: "ошибка доставки, повторим" })[r.customer_notice] ?? "не подключены";
+const unpaid = (r: Pick<Workflow, "stage" | "paid_method" | "received_at">, now: Date) => r.stage === "completed" && !r.paid_method && r.received_at !== null && r.received_at <= now.getTime() - 30 * 60_000;
+const payment = (r: Pick<Workflow, "paid_method">) => r.paid_method ? `${r.paid_method === "cash" ? "💵 Наличные" : "💳 Revolut"} · оплата подтверждена` : "⏳ Оплата не подтверждена";
+const notice = (r: Pick<Workflow, "customer_notice">) => ({ not_connected: "не подключены", connected: "подключены", blocked: "бот заблокирован / чат недоступен", failed: "ошибка доставки, повторим" })[r.customer_notice] ?? "не подключены";
+type CardState = Pick<Workflow, "stage" | "paid_method" | "paid_at" | "received_at" | "customer_notice" | "cancellation_reason">;
+export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = {
+  stage: "new", paid_method: null, paid_at: null, received_at: null, customer_notice: "not_connected", cancellation_reason: "",
+}, now = new Date()) {
+  const date = new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", day: "numeric", month: "long" }).format(new Date(o.delivery_date + "T12:00:00Z"));
+  const { sums, incomplete } = basketMeasures(o.items);
+  const lines = (values: (string | false)[]) => values.filter(Boolean).join("\n");
+  return [
+    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${shortId(id)}`, `Дата: ${date} · во второй половине дня`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, stageLabel[r.stage], r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
+    lines(["Состав заказа", ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания к блюду: " + i.notes : ""}`)]),
+    lines([
+      `Стоимость блюд: ${money(o.subtotal_minor)}`, `Стоимость доставки: ${money(o.delivery_fee_minor)}`,
+      sums.ml.max > 0 && `Объём: ${amountRange(sums.ml.min, sums.ml.max, "ml")}`,
+      sums.g.max > 0 && `Вес: ${amountRange(sums.g.min, sums.g.max, "g")}`,
+      sums.piece.max > 0 && `Штучные блюда: ${amountRange(sums.piece.min, sums.piece.max, "piece")}`,
+      `Количество по меню: ${o.items.reduce((sum, i) => sum + i.quantity, 0)}`,
+      incomplete && "Вес/объём указаны не для всех блюд.",
+      o.wishes ? `Пожелания: ${o.wishes}` : "",
+    ]),
+    lines([`Имя клиента: ${o.customer.name}`, `Контакт: ${o.customer.contact.value}`, `Адрес: ${o.address}`, o.courier_instructions ? `Курьеру: ${o.courier_instructions}` : ""]),
+    `Уведомления клиенту: ${notice(r)}`,
+    lines([
+      `Способ оплаты: ${(r.paid_method ?? o.payment) === "cash" ? "наличные" : "Revolut"}`, payment(r),
+      r.paid_at ? `Подтверждена: ${new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Nicosia", dateStyle: "short", timeStyle: "short" }).format(r.paid_at)}` : "",
+      unpaid(r, now) && "⚠️ НЕОПЛАЧЕН · более 30 минут после получения",
+    ]),
+  ].join("\n\n");
+}
 function card(r: Row, now: Date) {
-  const o = JSON.parse(r.payload_json) as CheckoutRequest;
-  return ["ТЕСТОВЫЙ ЗАКАЗ", `№ ${shortId(r.order_id)}`, stageLabel[r.stage],
-    ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания: " + i.notes : ""}`),
-    `Блюда: ${money(o.subtotal_minor)} · Доставка: ${money(o.delivery_fee_minor)}`, `Итого: ${money(o.total_minor)}`,
-    `Клиент: ${o.customer.name}`, `Контакт: ${o.customer.contact.value}`, `Адрес: ${o.address}`,
-    `Доставка: ${dateLabel(o.delivery_date)} · во второй половине дня`, payment(r),
-    r.paid_at ? `Подтверждена: ${new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Nicosia", dateStyle: "short", timeStyle: "short" }).format(r.paid_at)}` : "",
-    unpaid(r, now) ? "⚠️ НЕОПЛАЧЕН · более 30 минут после получения" : "",
-    o.courier_instructions ? `Курьеру: ${o.courier_instructions}` : "", o.wishes ? `Пожелания: ${o.wishes}` : "",
-    r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : "", `Уведомления клиенту: ${notice(r)}`,
-  ].filter(Boolean).join("\n");
+  return kitchenOrderText(JSON.parse(r.payload_json) as CheckoutRequest, r.order_id, r, now);
 }
 async function show(env: Env, send: Sender, chat: string, text: string, markup?: Keyboard, message?: number) {
   return telegram(env, send, message ? "editMessageText" : "sendMessage", {

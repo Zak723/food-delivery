@@ -267,6 +267,9 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
   min-width:0;
   overflow-wrap:anywhere;
 }
+.product-card .variant-row:last-child {
+  padding-bottom:0;
+}
 .meta {
   display:flex;
   flex-wrap:wrap;
