@@ -118,7 +118,8 @@
   min-width:0;
   margin:0;
 }
-.cart-notes-trigger.cart-notes-edit {
+.cart-notes-trigger.cart-notes-edit,
+.cart-notes-delete {
   flex:none;
   width:44px;
   height:44px;

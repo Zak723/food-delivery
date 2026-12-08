@@ -204,12 +204,18 @@ export function DishDetails({
           type="text"
           id="dish-notes"
           name="dish-notes"
+          enterKeyHint="next"
           maxLength={300}
           placeholder="Например, соус отдельно"
           value={notes}
           disabled={inBasket > 0 && quantity <= inBasket}
           aria-describedby={inBasket ? "dish-notes-hint" : undefined}
           onChange={(event) => setNotes(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.nativeEvent.isComposing || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+            event.preventDefault();
+            plus.current?.focus();
+          }}
         />
         {inBasket > 0 && <p id="dish-notes-hint" className="dish-notes-hint">
           {quantity > inBasket ? "Пожелания относятся только к добавляемым порциям." : "Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе."}

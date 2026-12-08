@@ -495,6 +495,10 @@ const { chromium } = require('playwright');
       if (index) assert.equal(await insideBadges.innerText(), String(index));
       if (index) await page.locator('#dish-sheet .quantity-plus').click();
       await page.getByLabel('Пожелания к блюду').fill(notes);
+      if (!index) {
+        await page.getByLabel('Пожелания к блюду').press('Tab');
+        assert.equal(await page.locator('#dish-sheet .quantity-plus').evaluate(node => node === document.activeElement), true);
+      }
       await page.locator('#dish-sheet .sheet-add').click();
       await page.locator('.order-button').waitFor({ state: 'visible' });
     }
@@ -778,6 +782,15 @@ const { chromium } = require('playwright');
     await mobile.waitForFunction(() => !document.querySelector('#q').disabled);
     const mobileSheet = mobile.locator('#dish-sheet');
     await openMobileDish('Борщ');
+    const mobileNotes = mobileSheet.locator('#dish-notes');
+    assert.equal(await mobileNotes.getAttribute('enterkeyhint'), 'next');
+    await mobileNotes.fill('Без лука');
+    await mobileNotes.press('Enter');
+    assert.equal(await mobileSheet.locator('.quantity-plus').evaluate(node => node === document.activeElement), true);
+    assert.equal(await mobileNotes.inputValue(), 'Без лука');
+    assert.equal(await mobileSheet.locator('#dish-quantity').innerText(), '1');
+    assert.equal(await mobile.locator('.order-button').isHidden(), true);
+    await mobileSheet.locator('.sheet-body').evaluate(node => { node.scrollTop = 0; });
     await swipe(mobileSheet.locator('#sheet-title'), 0, 22);
     assert.equal(await mobileSheet.isVisible(), true);
     await swipe(mobileSheet.locator('#sheet-title'), 120, 12);

@@ -50,7 +50,10 @@ export function CartItemNotes({ item, editing, disabled, onEdit, onCancel, onSav
         <Button type="button" onClick={() => onSave(draft)}>Сохранить</Button>
         <Button type="button" variant="ghost" onClick={cancel}>Отмена</Button>
         {item.notes && <Button type="button" variant="ghost" className="cart-notes-delete"
-          onClick={() => onSave("")}>Удалить пожелание</Button>}
+          aria-label="Удалить пожелание" title="Удалить пожелание"
+          onClick={() => onSave("")}>
+          <img src={iconPath("icons/trash.svg")} alt="" aria-hidden="true" width={16} height={16} />
+        </Button>}
       </div>
     </div>}
   </div>;
