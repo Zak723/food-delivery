@@ -2,7 +2,7 @@ import { parseCustomerContact } from "../assets/lib/contact.ts";
 import { addressWords, zoneAliases, resolveZone, deliveryDays, deliveryTimeNote } from "../assets/lib/delivery.ts";
 import type { Menu } from "../assets/lib/types.ts";
 import { OrderError, hash, contactIdentity, limit, turnstileConfig, verifyTurnstile } from "./order-security.ts";
-import { ensureWorkflow, trackingUrl, kitchenKeyboard, kitchenOrderText, handleTelegram, processReminders } from "./telegram-workflow.ts";
+import { ensureWorkflow, trackingUrl, kitchenKeyboard, kitchenOrderText, kitchenOrderEntities, handleTelegram, processReminders } from "./telegram-workflow.ts";
 
 export interface Database {
   prepare(sql: string): {
@@ -195,7 +195,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
         try {
           response = await send(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
             method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message, reply_markup: kitchenKeyboard(workflow), link_preview_options: { is_disabled: true } }),
+            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message, entities: kitchenOrderEntities(message), reply_markup: kitchenKeyboard(workflow), link_preview_options: { is_disabled: true } }),
             signal: AbortSignal.timeout(15_000),
           });
           result = await response.json();

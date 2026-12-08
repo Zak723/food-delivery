@@ -79,10 +79,10 @@
 }
 .confirmation-footer button {
   min-width:0;
-  height:54px;
-  padding:12px 16px;
+  height:44px;
+  padding:8px 16px;
   border-radius:27px;
-  font-size:16px;
+  font-size:14px;
   font-weight:600;
 }
 .confirmation-share { border-color:#9baea7; color:#294d30; }
@@ -94,7 +94,7 @@
   min-height:56px;
   height:auto;
   padding:15px 18px;
-  border-radius:18px;
+  border-radius:9999px;
   background:#0077ad;
   color:white;
   font-size:17px;
@@ -113,6 +113,6 @@
   .confirmation-body { padding:24px 20px; }
   .confirmation-title { font-size:26px; }
   .confirmation-footer { padding:16px; gap:10px; }
-  .confirmation-footer button { padding:10px; font-size:14px; gap:6px; }
+  .confirmation-footer button { padding:8px 12px; font-size:14px; gap:6px; }
 }
 @media print { .order-confirmation,.confirmation-overlay { display:none!important; } }

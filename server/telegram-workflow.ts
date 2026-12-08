@@ -98,14 +98,13 @@ export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = 
   const { sums, incomplete } = basketMeasures(o.items);
   const lines = (values: (string | false)[]) => values.filter(Boolean).join("\n");
   return [
-    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${shortId(id)}`, `Дата: ${date} · во второй половине дня`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, stageLabel[r.stage], r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
+    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${shortId(id)}`, stageLabel[r.stage], `Дата: ${date} · во второй половине дня`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
     lines(["Состав заказа", ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания к блюду: " + i.notes : ""}`)]),
     lines([
       `Стоимость блюд: ${money(o.subtotal_minor)}`, `Стоимость доставки: ${money(o.delivery_fee_minor)}`,
       sums.ml.max > 0 && `Объём: ${amountRange(sums.ml.min, sums.ml.max, "ml")}`,
       sums.g.max > 0 && `Вес: ${amountRange(sums.g.min, sums.g.max, "g")}`,
       sums.piece.max > 0 && `Штучные блюда: ${amountRange(sums.piece.min, sums.piece.max, "piece")}`,
-      `Количество по меню: ${o.items.reduce((sum, i) => sum + i.quantity, 0)}`,
       incomplete && "Вес/объём указаны не для всех блюд.",
       o.wishes ? `Пожелания: ${o.wishes}` : "",
     ]),
@@ -118,12 +117,22 @@ export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = 
     ]),
   ].join("\n\n");
 }
+export function kitchenOrderEntities(text: string) {
+  if (!text.startsWith("ТЕСТОВЫЙ ЗАКАЗ\n№ ")) return [];
+  // Telegram entity offsets use UTF-16, just like JavaScript string indices.
+  let offset = 0;
+  return text.split("\n").slice(0, 6).flatMap((line, index) => {
+    const entity = index >= 3 ? [{ type: "bold" as const, offset, length: line.length }] : [];
+    offset += line.length + 1;
+    return entity;
+  });
+}
 function card(r: Row, now: Date) {
   return kitchenOrderText(JSON.parse(r.payload_json) as CheckoutRequest, r.order_id, r, now);
 }
 async function show(env: Env, send: Sender, chat: string, text: string, markup?: Keyboard, message?: number) {
   return telegram(env, send, message ? "editMessageText" : "sendMessage", {
-    chat_id: chat, ...(message ? { message_id: message } : {}), text, ...(markup ? { reply_markup: markup } : {}), link_preview_options: { is_disabled: true },
+    chat_id: chat, ...(message ? { message_id: message } : {}), text, entities: kitchenOrderEntities(text), ...(markup ? { reply_markup: markup } : {}), link_preview_options: { is_disabled: true },
   });
 }
 async function refresh(env: Env, send: Sender, id: string, now: Date, message?: number) {

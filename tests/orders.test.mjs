@@ -738,11 +738,17 @@ test("new and accepted Telegram cards keep the requested block order and human d
   const initial = f.calls[0].body.text;
   const sections = initial.split("\n\n");
   assert.equal(sections.length, 6);
-  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${receipt.id.slice(0,8)}\\nДата: 5 декабря · во второй половине дня\\nГород: Ларнака\\nИтого: .+\\n🆕 Новый$`));
+  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${receipt.id.slice(0,8)}\\n🆕 Новый\\nДата: 5 декабря · во второй половине дня\\nГород: Ларнака\\nИтого: .+$`));
   assert.match(sections[1], /^Состав заказа\n/);
   assert.match(sections[1], /Пожелания к блюду: Без лука/);
   assert.match(sections[2], /^Стоимость блюд: .+\nСтоимость доставки: .+/);
-  assert.match(sections[2], /Количество по меню: 2/);
+  assert.doesNotMatch(initial, /Количество по меню/);
+  const boldLines = body => body.entities.map(e => {
+    assert.equal(e.type, "bold");
+    return body.text.slice(e.offset, e.offset + e.length);
+  });
+  assert.deepEqual(boldLines(f.calls[0].body), sections[0].split("\n").slice(3, 6));
+  assert.equal(f.calls[0].body.parse_mode, undefined);
   assert.equal(sections[2].endsWith("Пожелания: Спасибо!"), true);
   assert.equal(sections[3], "Имя клиента: Анна\nКонтакт: @guest_customer\nАдрес: Ларнака, Main 5\nКурьеру: Вход со двора");
   assert.equal(sections[4], "Уведомления клиенту: не подключены");
@@ -750,6 +756,7 @@ test("new and accepted Telegram cards keep the requested block order and human d
   await action(f, receipt.id, "accepted");
   const edited = f.calls.filter(c=>c.url.endsWith("/editMessageText")).at(-1).body.text;
   assert.equal(edited, initial.replace("🆕 Новый", "✅ Принят"));
+  assert.deepEqual(boldLines(f.calls.filter(c=>c.url.endsWith("/editMessageText")).at(-1).body), sections[0].split("\n").slice(3, 6));
 });
 
 test("Telegram measures preserve mixed ranges, portions and per-dish wishes without inventing unknown weight", () => {
@@ -767,7 +774,8 @@ test("Telegram measures preserve mixed ranges, portions and per-dish wishes with
     ],
   }, "de3507fc-0000-0000-0000-000000000000");
   assert.match(text, /Дата: 9 декабря/);
-  assert.match(text, /Объём: 1 л\nВес: 400–500 г\nШтучные блюда: 2 шт\.\nКоличество по меню: 8/);
+  assert.match(text, /Объём: 1 л\nВес: 400–500 г\nШтучные блюда: 2 шт\./);
+  assert.doesNotMatch(text, /Количество по меню/);
   assert.match(text, /Вес\/объём указаны не для всех блюд\./);
   assert.match(text, /Пожелания к блюду: С шпинатом/);
   assert.doesNotMatch(text, /^Вес: 0 г$/m);
