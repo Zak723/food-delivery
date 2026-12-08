@@ -15,6 +15,7 @@ export function ResponsiveSheet({
   children,
   footer,
   back,
+  headerAction,
   returnFocus,
   restoreFocus = true,
   swipeToClose = false,
@@ -27,6 +28,7 @@ export function ResponsiveSheet({
   children: ReactNode;
   footer: ReactNode;
   back?: ReactNode;
+  headerAction?: ReactNode;
   returnFocus?: HTMLElement | null;
   restoreFocus?: boolean;
   swipeToClose?: boolean;
@@ -74,7 +76,7 @@ export function ResponsiveSheet({
           target?.focus({ preventScroll: true });
         }}
       >
-        {back && <div className="sheet-top">{back}</div>}
+        {back && <div className="sheet-top">{back}{headerAction}</div>}
         <div
           className={`sheet-body ${id === "order-sheet" ? "order-content" : ""}`}
           ref={body}
@@ -86,6 +88,7 @@ export function ResponsiveSheet({
           >
             {title}
           </SheetTitle>
+          {!back && headerAction}
           <SheetDescription className="sr-only">
             {id === "dish-sheet"
               ? "Выбор варианта, количества и пожеланий к блюду."

@@ -5,10 +5,33 @@
   display:none;
 }
 #order-sheet>.order-content {
+  position:relative;
   padding-top:24px;
 }
 #order-sheet #order-title {
   margin-top:0;
+  padding-right:52px;
+}
+.order-close {
+  position:absolute;
+  top:16px;
+  right:20px;
+  width:44px;
+  height:44px;
+  padding:10px;
+  border-radius:50%;
+}
+.order-close img { width:24px; height:24px; }
+#order-sheet .cart-continue,
+#order-sheet .checkout-submit {
+  background:#a7c957;
+  color:#294d30;
+  justify-content:center;
+  gap:8px;
+}
+.cart-continue>span:first-child,
+.checkout-submit>span:first-child {
+  text-transform:uppercase;
 }
 #order-sheet:has(.cart-view:not([hidden])) #order-title {
   display:flex;

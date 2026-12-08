@@ -91,20 +91,18 @@
 .confirmation-telegram {
   display:flex;
   width:100%;
-  min-height:56px;
+  min-height:54px;
   height:auto;
-  padding:15px 18px;
+  padding:14px 20px;
   border-radius:9999px;
-  background:#0077ad;
-  color:white;
-  font-size:17px;
-  font-weight:700;
-  line-height:1.4;
+  background:#a7c957;
+  color:#294d30;
+  font:600 16px/1.5 system-ui;
   text-align:center;
   text-decoration:none;
   white-space:normal;
 }
-.confirmation-telegram:hover { background:#00628f; color:white; }
+.confirmation-telegram:hover { background:#a7c957; color:#294d30; }
 .confirmation-telegram:focus-visible { outline:3px solid var(--color-ring); outline-offset:3px; }
 .confirmation-tracking p { margin:8px 0 0; color:#50655d; font-size:12px; line-height:1.5; }
 .confirmation-footer button:focus-visible { outline:3px solid var(--color-ring); outline-offset:2px; }

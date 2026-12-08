@@ -319,6 +319,13 @@ export function Order({
       open={open}
       onOpenChange={onOpenChange}
       title={checkout ? "Оформление заказа" : "Корзина"}
+      swipeToClose={!checkout}
+      headerAction={
+        <Button type="button" variant="ghost" className="order-close" aria-label="Закрыть корзину"
+          onClick={() => onOpenChange(false)}>
+          <img src={iconPath("icons/close.svg")} width={24} height={24} alt="" aria-hidden="true" />
+        </Button>
+      }
       returnFocus={document.querySelector(".order-button")}
       restoreFocus={!confirmationOpen}
       onEscapeKeyDown={event => {
@@ -355,8 +362,9 @@ export function Order({
               disabled={sending}
             >
               <span>{sending ? "Отправляем…" : "Оформить заказ"}</span>
+              <span aria-hidden="true">·</span>
               <span className="checkout-total">
-                {total === null ? "—" : moneyLabel(total)}
+                {moneyLabel(total ?? basket.subtotal)}
               </span>
             </Button>
           </div>
@@ -376,6 +384,7 @@ export function Order({
                 }}
               >
                 <span>Продолжить</span>
+                <span aria-hidden="true">·</span>
                 <span className="cart-continue-price">
                   {moneyLabel(basket.subtotal)}
                 </span>
@@ -536,7 +545,7 @@ export function Order({
             }}
           />
           <p className="checkout-hint" id="contact-hint">
-            Достаточно одного контакта, чтобы кухня могла подтвердить заказ и связаться при доставке.
+            Чтобы мы могли подтвердить заказ и связаться с вами перед доставкой
           </p>
           {attempted && contactError && (
             <p className="checkout-error" id="contact-error" role="alert">
