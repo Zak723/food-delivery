@@ -201,9 +201,23 @@ body {
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
+/* Card hover turns the sunken plate on, where the soft "+" fades into it:
+   fill the button with the brand color so it stays the clear action. */
+.category-section .product-card:hover .product-add,
+.category-section .product-card:has(.product-open:focus-visible) .product-add {
+  background: var(--brand);
+  color: var(--on-hero);
+}
+/* Direct hover on the button goes one step further. */
+.category-section .product-card .product-add:hover,
 .product-add:hover {
   background: var(--brand-strong);
   color: var(--on-brand);
+}
+/* In gzhel brand and brand-strong are the same cobalt: darken it instead. */
+[data-theme="gzhel"] .category-section .product-card .product-add:hover,
+[data-theme="gzhel"] .product-add:hover {
+  background: #163d7d;
 }
 .product-add:active {
   transform: scale(0.97);
