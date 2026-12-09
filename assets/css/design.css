@@ -143,6 +143,8 @@ body {
 /* Catalog dish card: the whole card opens the dish, the round "+" adds it. */
 .category-section .product-card {
   --card-bleed: var(--space-4);
+  /* Card's own vertical padding (components.css: padding 20px 0). */
+  --card-pad-y: 20px;
   position: relative;
   isolation: isolate;
 }
@@ -150,9 +152,11 @@ body {
 .category-section .product-card::before {
   content: "";
   position: absolute;
-  inset: 0 calc(-1 * var(--card-bleed));
+  /* Same gap around the photo on all sides: pull the plate in vertically. */
+  inset: calc(var(--card-pad-y) - var(--card-bleed)) calc(-1 * var(--card-bleed));
   z-index: -1;
-  border-radius: var(--fd-radius-lg);
+  /* Concentric with the photo: photo radius + the gap to the plate edge. */
+  border-radius: calc(var(--fd-radius-lg) + var(--card-bleed));
   background: transparent;
   transition: background-color 0.15s;
 }
@@ -164,12 +168,12 @@ body {
 }
 .product-open {
   position: absolute;
-  inset: 0 calc(-1 * var(--card-bleed, 0px));
+  inset: calc(var(--card-pad-y, 0px) - var(--card-bleed, 0px)) calc(-1 * var(--card-bleed, 0px));
   z-index: 1;
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: var(--fd-radius-lg);
+  border-radius: calc(var(--fd-radius-lg) + var(--card-bleed, 0px));
   background: transparent;
   cursor: pointer;
 }
