@@ -9,18 +9,16 @@ import { CartItemNotes } from "./cart-item-notes";
 import { DishPhoto } from "./dish-photo";
 import { useBasket } from "@/state/basket";
 import {
-  addressWords,
   amountRange,
   basketMeasures,
   deliveryDays,
   iconPath,
   moneyLabel,
   resolveZone,
-  zoneAliases,
 } from "@/lib/menu";
 import type { BasketItem, DeliveryZone, Product } from "@/lib/types";
 import { parseCustomerContact } from "@/lib/contact";
-import { deliveryTimeNote } from "@/lib/delivery";
+import { deliveryTimeNote, hasAddressDetails } from "@/lib/delivery";
 import type { CheckoutRequest, OrderReceipt } from "@/lib/order-receipt";
 import { Turnstile, type TurnstileHandle } from "./turnstile";
 import { Info } from "lucide-react";
@@ -154,13 +152,9 @@ export function Order({
   const addressError = !address.trim()
     ? "Укажите адрес доставки."
     : !zone
-      ? "Укажите один город доставки: Никосия, Ларнака, Лимассол или Пафос."
-      : !addressWords(address).some(
-            (word) =>
-              !zoneAliases(zone).includes(word) &&
-              !["г", "город"].includes(word),
-          )
-        ? "Добавьте к городу улицу, дом и при необходимости квартиру."
+      ? "Укажите населённый пункт или ближайший город: Никосия, Ларнака, Лимассол или Пафос."
+      : !hasAddressDetails(address)
+        ? "Добавьте улицу, дом и при необходимости квартиру."
         : "";
   const paymentError = ["revolut", "cash"].includes(payment)
     ? ""
@@ -564,7 +558,7 @@ export function Order({
             id="delivery-address"
             name="address"
             autoComplete="street-address"
-            placeholder="Город, улица, дом, квартира"
+            placeholder="Город или деревня, улица, дом, квартира"
             list="delivery-address-suggestions"
             aria-describedby={
               attempted && addressError
@@ -712,7 +706,7 @@ export function Order({
             <div>
               <dt>Доставка</dt>
               <dd className="checkout-delivery">
-                {zone ? moneyLabel(zone.fee_minor) : "Укажите город в адресе"}
+                {zone ? moneyLabel(zone.fee_minor) : "Укажите населённый пункт"}
               </dd>
             </div>
             <div className="cart-cost">

@@ -385,6 +385,12 @@ const { chromium } = require('playwright');
     assert.equal(await deliveryAddress.getAttribute('aria-invalid'), 'true');
     assert.equal(await order.locator('#payment-error').innerText(), 'Выберите способ оплаты.');
     assert.equal(await page.evaluate(() => window.invalidCheckoutRequests), 0);
+    for (const [address, city, fee] of [['Кити, Main 5', 'Ларнака', '4,00'], ['Kiti, Main 5', 'Ларнака', '4,00'], ['Κίτι, Main 5', 'Ларнака', '4,00'], ['Пейя, Main 5', 'Пафос', '5,00']]) {
+      await deliveryAddress.fill(address);
+      assert.equal(await order.locator('#address-error').count(), 0);
+      assert.equal(await order.locator('.address-delivery-label').innerText(), 'Доставка · ' + city);
+      assert.equal((await order.locator('.address-delivery-price').innerText()).includes(fee), true);
+    }
     await order.getByLabel('Куда доставить', { exact: true }).fill('Ларнака, Main 5, квартира 3');
     await order.locator('#address-error').waitFor({ state: 'hidden' });
     await order.locator('.checkout-submit').click();
@@ -585,11 +591,11 @@ const { chromium } = require('playwright');
     await addressField.fill('Atlantis, Main 5');
     await page.locator('.checkout-submit').click();
     assert.equal(await addressField.getAttribute('aria-invalid'), 'true');
-    assert.match(await page.locator('#address-error').innerText(), /Укажите один город доставки/);
+    assert.match(await page.locator('#address-error').innerText(), /Укажите населённый пункт или ближайший город/);
     await addressField.fill('Ларнака');
     await page.locator('.checkout-submit').click();
     assert.equal(await addressField.getAttribute('aria-invalid'), 'true');
-    assert.match(await page.locator('#address-error').innerText(), /Добавьте к городу улицу/);
+    assert.match(await page.locator('#address-error').innerText(), /Добавьте улицу/);
     await addressField.fill('Ларнака, Main 5');
     await page.evaluate(() => window.addEventListener('menu:checkout', event => { window.checkoutResult = event.detail; }));
     await page.locator('.checkout-submit').click();

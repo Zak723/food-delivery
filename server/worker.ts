@@ -1,5 +1,5 @@
 import { parseCustomerContact } from "../assets/lib/contact.ts";
-import { addressWords, zoneAliases, resolveZone, deliveryDays, deliveryTimeNote } from "../assets/lib/delivery.ts";
+import { hasAddressDetails, resolveZone, deliveryDays, deliveryTimeNote } from "../assets/lib/delivery.ts";
 import type { Menu } from "../assets/lib/types.ts";
 import { OrderError, hash, contactIdentity, limit, turnstileConfig, verifyTurnstile } from "./order-security.ts";
 import { ensureWorkflow, trackingUrl, kitchenKeyboard, kitchenOrderText, kitchenOrderEntities, handleTelegram, processReminders } from "./telegram-workflow.ts";
@@ -38,8 +38,8 @@ function canonicalOrder(input: any, menu: Menu, now: Date) {
   if (!contact) throw new OrderError(400, "invalid_contact", "Укажите телефон или Telegram для связи.");
   const address = text(input.address, "Куда доставить", 500, true);
   const zone = resolveZone(address, menu.service.delivery_zones);
-  if (!zone || !addressWords(address).some(word => !zoneAliases(zone).includes(word) && !["г", "город"].includes(word)))
-    throw new OrderError(400, "invalid_address", "Укажите город, улицу и дом.");
+  if (!zone || !hasAddressDetails(address))
+    throw new OrderError(400, "invalid_address", "Укажите населённый пункт, улицу и дом.");
   if (!deliveryDays(now).some(day => day.value === input.delivery_date))
     throw new OrderError(400, "invalid_date", "Выберите один из ближайших пяти дней доставки.");
   if (!["revolut", "cash"].includes(input.payment))

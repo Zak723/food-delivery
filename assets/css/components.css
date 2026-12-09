@@ -108,6 +108,12 @@ body:has(#catalog-page:not([hidden])) { background: white; }
     column-gap: 48px;
   }
 }
+@media(768px <= width < 1024px) {
+  .category-section > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
 @media(max-width:380px) {
   .category-section .product-card { column-gap: 14px; }
 }

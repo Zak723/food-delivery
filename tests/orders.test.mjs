@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { orderNumber } from "../assets/lib/order-number.ts";
+import { resolveZone, hasAddressDetails } from "../assets/lib/delivery.ts";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createWorker } from "../server/worker.ts";
@@ -51,6 +52,47 @@ function fixture(t, telegramFetch, options = {}) {
   }
   return { send, env, calls, worker, database, verifications, advance(ms) { time = new Date(time.getTime() + ms); } };
 }
+test("village addresses use the nearest delivery city and preserve address details", async t => {
+  const cases = [
+    ["Кити, Main 5", "Ларнака", 400],
+    ["Kiti, Main 5", "Ларнака", 400],
+    ["Κίτι, Main 5", "Ларнака", 400],
+    ["Ороклини, Main 5", "Ларнака", 400],
+    ["Пейя, Main 5", "Пафос", 500],
+    ["Эрими, Main 5", "Лимассол", 500],
+    ["Тсери, Main 5", "Никосия", 400],
+  ];
+  for (const [address, city, fee] of cases) await t.test(address, async t => {
+    const f = fixture(t);
+    const input = { ...order(), address, city: "Подмена города", delivery_fee_minor: 1,
+      total_minor: variant.price_minor * 2 + fee };
+    const response = await f.send(input);
+    assert.equal(response.status, 201);
+    const receipt = await response.json();
+    const saved = await f.database.prepare("SELECT payload_json FROM orders WHERE id = ?").bind(receipt.id).first();
+    const savedOrder = JSON.parse(saved.payload_json);
+    assert.equal(savedOrder.city, city);
+    assert.equal(savedOrder.address, address);
+    assert.equal(savedOrder.delivery_fee_minor, fee);
+    assert.equal(f.calls[0].body.text.includes(`Город: ${city}`), true);
+  });
+});
+
+test("unknown, conflicting and incomplete village addresses cannot select an arbitrary tariff", async t => {
+  const zones = menu.service.delivery_zones;
+  for (const address of ["Unknown village, Main 5", "Kitimat, Main 5", "Кити и Никосия, Main 5", "Ливадия, Main 5"])
+    assert.equal(resolveZone(address, zones), null, address);
+  assert.equal(resolveZone("Ливадия, Ларнака, Main 5", zones)?.city, "Ларнака");
+  assert.equal(resolveZone("Larnaca, Main 5", zones)?.city, "Ларнака");
+  assert.equal(resolveZone("Λάρνακα, Main 5", zones)?.city, "Ларнака");
+  for (const address of ["Кити", "деревня Кити", "Кити, Ларнака", "Ларнака"])
+    assert.equal(hasAddressDetails(address), false, address);
+  const f = fixture(t);
+  for (const address of ["Кити", "Кити, Никосия, Main 5", "Unknown village, Main 5"])
+    assert.equal((await f.send({ ...order(), address })).status, 400);
+  assert.equal(f.calls.length, 0);
+});
+
 test("test notification uses menu prices/names, stored order and configured recipient", async t => {
   const { send, calls, database } = fixture(t);
   const response = await send();
