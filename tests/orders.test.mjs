@@ -455,7 +455,8 @@ test("full workflow notifies customer once per transition; completion starts 30-
   assert.equal(w.received_at, Date.parse("2026-12-02T10:00:00Z"));
   const notices = f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.startsWith("Заказ №"));
   assert.equal(notices.length, 5);
-  assert.match(notices[0].body.text, /5 декабря.*во второй половине дня/);
+  assert.match(notices[0].body.text, /Доставка: .*5 декабря/);
+  assert.doesNotMatch(notices[0].body.text, /во второй половине дня/);
   const before = f.calls.length;
   await webhook(f, { data: `s:${receipt.id}:4:completed` }); // stale, cannot notify twice/reset timer
   assert.equal(f.calls.filter(c => c.body.chat_id === "20001" && c.body.text?.startsWith("Заказ №")).length, 5);
@@ -629,7 +630,8 @@ test("accept button immediately confirms afternoon delivery, without text input 
   const calls = f.calls.slice(before);
   assert.equal(calls.some(c => /Согласуйте время|введите.*время|18:00/.test(c.body.text ?? "")), false);
   assert.equal(calls.filter(c => c.body.chat_id === "20001" && c.body.text?.includes("Заказ подтверждён")).length, 1);
-  assert.equal(calls.some(c => c.body.chat_id === "20001" && /5 декабря.*во второй половине дня/.test(c.body.text ?? "")), true);
+  assert.equal(calls.some(c => c.body.chat_id === "20001" && /Доставка: .*5 декабря/.test(c.body.text ?? "")), true);
+  assert.equal(calls.some(c => /Дата:.*во второй половине дня|Доставка:.*во второй половине дня/.test(c.body.text ?? "")), false);
   assert.equal(calls.some(c => c.body.reply_markup?.inline_keyboard.flat().some(b => b.text === "Начать готовить")), true);
 });
 
@@ -739,7 +741,7 @@ test("new and accepted Telegram cards keep the requested block order and human d
   const initial = f.calls[0].body.text;
   const sections = initial.split("\n\n");
   assert.equal(sections.length, 6);
-  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${orderNumber(receipt.id)}\\n🆕 Новый\\nДата: 5 декабря · во второй половине дня\\nГород: Ларнака\\nИтого: .+$`));
+  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${orderNumber(receipt.id)}\\n🆕 Новый\\nДата: 5 декабря\\nГород: Ларнака\\nИтого: .+$`));
   assert.match(sections[1], /^Состав заказа\n/);
   assert.match(sections[1], /Пожелания к блюду: Без лука/);
   assert.match(sections[2], /^Стоимость блюд: .+\nСтоимость доставки: .+/);

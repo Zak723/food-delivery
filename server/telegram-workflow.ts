@@ -98,7 +98,7 @@ export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = 
   const { sums, incomplete } = basketMeasures(o.items);
   const lines = (values: (string | false)[]) => values.filter(Boolean).join("\n");
   return [
-    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${orderNumber(id)}`, stageLabel[r.stage], `Дата: ${date} · во второй половине дня`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
+    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${orderNumber(id)}`, stageLabel[r.stage], `Дата: ${date}`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
     lines(["Состав заказа", ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания к блюду: " + i.notes : ""}`)]),
     lines([
       `Стоимость блюд: ${money(o.subtotal_minor)}`, `Стоимость доставки: ${money(o.delivery_fee_minor)}`,
@@ -187,7 +187,7 @@ async function orderList(env: Env, send: Sender, chat: string, date: string, sta
 }
 async function customerSummary(env: Env, send: Sender, chat: string, r: Row) {
   const o = JSON.parse(r.payload_json) as CheckoutRequest;
-  await show(env, send, chat, `Уведомления подключены ✅\nЗаказ №${orderNumber(r.order_id)}\n${stageLabel[r.stage]}\nДоставка: ${dateLabel(o.delivery_date)} · во второй половине дня\n${money(o.total_minor)} · ${payment(r)}${r.cancellation_reason ? "\nПричина отмены: " + r.cancellation_reason : ""}`);
+  await show(env, send, chat, `Уведомления подключены ✅\nЗаказ №${orderNumber(r.order_id)}\n${stageLabel[r.stage]}\nДоставка: ${dateLabel(o.delivery_date)}\n${money(o.total_minor)} · ${payment(r)}${r.cancellation_reason ? "\nПричина отмены: " + r.cancellation_reason : ""}`);
 }
 
 // Events are written by SQLite triggers in the same transaction as the change.
@@ -205,7 +205,7 @@ export async function flushEvents(env: Env, send: Sender, now: Date) {
     if (!claimed.meta.changes) continue;
     const order = await getRow(db, e.order_id);
     const deliveryDate = order ? dateLabel(JSON.parse(order.payload_json).delivery_date) : "";
-    const messages: Record<Stage, string> = { new: "Заказ получен кухней.", accepted: `Заказ подтверждён ✅\nДоставка: ${deliveryDate} · во второй половине дня`, cooking: "Начали готовить ваш заказ 👨‍🍳", ready: "Ваш заказ упакован и готов к отправке 📦", delivering: "Заказ передан курьеру 🚗", completed: "Спасибо за заказ! Приятного аппетита ❤️", cancelled: `Заказ отменён. Причина: ${e.reason}` };
+    const messages: Record<Stage, string> = { new: "Заказ получен кухней.", accepted: `Заказ подтверждён ✅\nДоставка: ${deliveryDate}`, cooking: "Начали готовить ваш заказ 👨‍🍳", ready: "Ваш заказ упакован и готов к отправке 📦", delivering: "Заказ передан курьеру 🚗", completed: "Спасибо за заказ! Приятного аппетита ❤️", cancelled: `Заказ отменён. Причина: ${e.reason}` };
     try {
       await show(env, send, e.target_chat, `Заказ №${orderNumber(e.order_id)}\n${e.kind === "paid" ? `Оплата получена (${e.paid_method === "cash" ? "наличные" : "Revolut"}), спасибо!` : messages[e.stage]}`);
       await db.prepare("UPDATE bot_events SET delivered = 1 WHERE id = ?").bind(e.id).run();

@@ -60,7 +60,8 @@ const { chromium } = require('playwright');
           input.onclick = pass; node.append(input); widgets.set(id, widget);
           if (window.securityAutoPass) pass(); else interact();
           window.expireSecurity = () => { widget.token = ''; options['expired-callback'](); if (!window.securityAutoPass) interact(); };
-          window.failSecurity = () => { widget.token = ''; input.hidden = interactiveOnly; options['error-callback'](); };
+          window.failSecurity = code => { widget.token = ''; input.hidden = interactiveOnly; options['error-callback'](code); };
+          window.securityRetry = options.retry;
           return id;
         },
         getResponse(id) { return widgets.get(id)?.token || ''; },

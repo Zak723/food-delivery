@@ -25,6 +25,17 @@ function loadTurnstile(): Promise<TurnstileApi> {
   });
   return loading;
 }
+function failureNotice(code?: string): string {
+  const suffix = code && /^\d{6}$/.test(code) ? ` (код ${code})` : "";
+  if (code === "110200") return "Этот адрес сайта не разрешён в настройках проверки безопасности. Сообщите нам об ошибке" + suffix + ".";
+  if (["110100", "110110", "400020", "400021", "400070"].includes(code ?? ""))
+    return "Ошибка настройки проверки безопасности. Сообщите нам об ошибке" + suffix + ".";
+  if (code === "200100") return "Проверьте автоматическую дату и время на устройстве, затем обновите страницу" + suffix + ".";
+  if (code === "200500") return "Не удалось загрузить проверку Cloudflare. Проверьте, не блокирует ли её браузер или сеть, и повторите проверку" + suffix + ".";
+  if (code === "110600" || code === "110620") return "Время проверки истекло. Проверьте дату и время на устройстве и повторите проверку" + suffix + ".";
+  if (code === "110500") return "Браузер не поддерживает проверку. Откройте сайт в актуальном Safari или Chrome" + suffix + ".";
+  return "Не удалось пройти проверку" + suffix + ". Повторите её. Если ошибка сохраняется, откройте сайт в Safari или Chrome и попробуйте другую сеть без VPN.";
+}
 export interface TurnstileHandle { token(): string; reset(): void; focus(): void }
 export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
   const section = useRef<HTMLElement>(null);
@@ -65,15 +76,15 @@ export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
         clearTimeout(timeout);
         const api = await loadTurnstile();
         if (disposed || !container.current) return;
-        const failed = () => {
-          if (!disposed) { setError(true); setInteractive(false); setNotice("Не удалось пройти проверку. Попробуйте ещё раз."); }
+        const failed = (code?: string) => {
+          if (!disposed) { setError(true); setInteractive(false); setNotice(failureNotice(code)); }
           return true;
         };
         const id = api.render(container.current, {
           sitekey: config.siteKey, action: "checkout", theme: "light",
           appearance: "interaction-only",
           size: section.current!.clientWidth < 300 ? "compact" : "flexible",
-          language: "ru", retry: "never", "response-field": false,
+          language: "ru", retry: "auto", "retry-interval": 8000, "response-field": false,
           callback: () => { if (!disposed) { setError(false); setInteractive(false); setRequested(false); setNotice("Проверка пройдена."); } },
           "before-interactive-callback": () => {
             if (!disposed) { setInteractive(true); setError(false); setNotice("Пройдите проверку безопасности."); }
@@ -81,7 +92,7 @@ export function Turnstile({ ref }: { ref: Ref<TurnstileHandle> }) {
           "after-interactive-callback": () => {
             if (!disposed) { setInteractive(false); setRequested(false); setNotice("Завершаем проверку безопасности…"); }
           },
-          "error-callback": failed, "timeout-callback": failed,
+          "error-callback": failed, "timeout-callback": () => failed("110620"),
           "expired-callback": () => { if (!disposed) { setError(false); setInteractive(false); setRequested(false); setNotice("Обновляем проверку безопасности…"); } },
         });
         widget.current = { api, id };
