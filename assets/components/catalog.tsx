@@ -45,10 +45,11 @@ const ProductCard = memo(function ProductCard({
   const quantity = product.variants.reduce((total, variant) => total + (quantities.get(variant.id) || 0), 0);
   const selectedVariantId = product.variants.find(variant => (quantities.get(variant.id) || 0) > 0)?.id;
   const variantCount = product.variants.length;
-  const variantWord = new Intl.PluralRules("ru").select(variantCount);
   const ingredients = product.ingredient_estimate?.items.join(", ");
+  // Up to three variant names joined by a middle dot; the rest collapse into "ещё N".
+  const variantNames = product.variants.map(variant => variant.name);
   const summary = variantCount > 1
-    ? `(${variantCount} ${{ zero: "вариантов", one: "вариант", two: "варианта", few: "варианта", many: "вариантов", other: "варианта" }[variantWord]})`
+    ? [...variantNames.slice(0, 3), ...(variantCount > 3 ? [`ещё ${variantCount - 3}`] : [])].join(" · ")
     : ingredients
       ? ingredients[0].toLocaleUpperCase("ru") + ingredients.slice(1)
       : "Состав уточняется";
@@ -70,7 +71,7 @@ const ProductCard = memo(function ProductCard({
         <DishPhoto product={product} context="catalog" />
         <CardHeader className="catalog-card-heading">
           <h2>{product.name}</h2>
-          <p className="catalog-card-summary" title={variantCount > 1 ? summary : `Типовой состав: ${summary}`}>
+          <p className="catalog-card-summary" title={variantCount > 1 ? variantNames.join(" · ") : `Типовой состав: ${summary}`}>
             {summary}
           </p>
           <div className="catalog-card-price">

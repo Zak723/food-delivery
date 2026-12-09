@@ -3,7 +3,7 @@
     "products": 304,
     "variants": 348,
     "categories": 14,
-    "products_with_portion_missing": 122,
+    "products_with_portion_missing": 121,
     "products_with_unweighed_serving": 2,
     "products_with_specific_review_flags": 5
   },
@@ -198,16 +198,6 @@
     {
       "product_id": "prd_c20064a42d32",
       "name": "Пирожки духовые",
-      "source_pages": [
-        7
-      ],
-      "flags": [
-        "portion_missing"
-      ]
-    },
-    {
-      "product_id": "prd_edb371cb1ac7",
-      "name": "Блины с начинкой",
       "source_pages": [
         7
       ],

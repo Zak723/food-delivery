@@ -19,7 +19,7 @@ import { menuPath } from "@/lib/menu";
 import type { Menu, Product, Route } from "@/lib/types";
 import information from "@/content/information.json";
 
-const siteTitle = "Славянская еда от Инны Высочин";
+const siteTitle = "Славянская кухня от Инны Высочин";
 const routeLabels = {
   catalog: "Меню",
   delivery: information.delivery.title,
@@ -142,7 +142,8 @@ function Shop() {
         hidden={route !== "catalog"}
       >
         <div className="catalog-hero">
-          <h1 tabIndex={-1}>{siteTitle}</h1>
+          <h1 tabIndex={-1}>Славянская кухня</h1>
+          <p className="catalog-hero-byline">от Инны Высочин</p>
         </div>
         <div className="fd-ornament fd-ornament-sm" role="presentation" />
       </div>

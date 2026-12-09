@@ -157,7 +157,8 @@ html {
   font-weight:700;
 }
 .variant-choice>span>small,#dish-sheet .variant-row>span>small {
-  font-weight:400;
+  font-size:14px;
+  font-weight:600;
 }
 .variant-choice>.variant-price,#dish-sheet .variant-row>.variant-price {
   font-size:18px;
@@ -206,7 +207,7 @@ html {
   color:var(--ink-muted);
 }
 .dish-ingredients { margin: 0 0 16px; }
-.dish-ingredients h3 { margin: 0 0 6px; font-size: 15px; }
+.dish-ingredients-label { color: var(--ink); font-weight: 600; }
 .dish-ingredients p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
 .dish-notes-hint {
   margin:8px 0 0;
@@ -326,7 +327,7 @@ html {
   gap:12px;
   width:min(640px,calc(100% - 32px));
   min-height:54px;
-  padding:11px 18px;
+  padding:11px 18px 11px 11px;
   border:0;
   border-radius:27px;
   background:var(--brand-strong);
@@ -426,7 +427,7 @@ html.sheet-open .order-button {
   .order-button {
     font-size:14px;
     padding-block:8px;
-    padding-inline:14px;
+    padding-inline:8px 14px;
     gap:8px;
   }
   .order-button-label>span {
