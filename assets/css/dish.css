@@ -3,11 +3,11 @@
   transition:border-color .15s,box-shadow .15s;
 }
 .grid>article:hover {
-  border-color:#9bb5a7;
-  box-shadow:0 3px 14px #123e360a;
+  border-color:var(--line-strong);
+  box-shadow:var(--shadow-sm);
 }
 .grid>article:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:3px;
 }
 .variant-price {
@@ -22,8 +22,8 @@
   display:inline-block;
   padding:0 6px;
   border-radius:10px;
-  background:#A7C957;
-  color:#294D30;
+  background:var(--brand-strong);
+  color:var(--on-brand);
   font-size:12px;
   line-height:16px;
   font-weight:600;
@@ -50,9 +50,9 @@ html {
   padding:0;
   border:0;
   border-radius:22px 22px 0 0;
-  background:#fff;
-  color:#1e302c;
-  box-shadow:0 -10px 60px #123e3626;
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:var(--shadow-lg);
   overflow:hidden;
 }
 .dish-sheet[open] {
@@ -61,7 +61,7 @@ html {
   animation:sheet-in .2s ease-out;
 }
 .dish-sheet::backdrop {
-  background:#0b211b80;
+  background:var(--overlay);
 }
 .sheet-top {
   display:flex;
@@ -75,7 +75,7 @@ html {
   height:4px;
   width:40px;
   border-radius:3px;
-  background:#d5e0da;
+  background:var(--line);
 }
 .sheet-close {
   position:absolute;
@@ -87,8 +87,8 @@ html {
   height:44px;
   border:0;
   border-radius:50%;
-  background:#f0f4f1;
-  color:#345349;
+  background:var(--surface-sunken);
+  color:var(--ink-muted);
   cursor:pointer;
 }
 .sheet-close svg {
@@ -159,7 +159,7 @@ html {
   width:20px;
   height:20px;
   margin:2px 0 0;
-  accent-color:#234b3a;
+  accent-color:var(--brand-strong);
   cursor:pointer;
 }
 .variant-choice>.allergen-text {
@@ -168,7 +168,7 @@ html {
   overflow-wrap:anywhere;
 }
 .variant-choice:has(input:checked)>span {
-  color:#234b3a;
+  color:var(--ink);
 }
 .dish-notes {
   margin:8px 0 8px;
@@ -185,26 +185,26 @@ html {
   width:100%;
   height:48px;
   padding:12px;
-  border:1px solid #9baea7;
+  border:1px solid var(--line-strong);
   border-radius:10px;
-  background:#fff;
-  color:#1e302c;
-  font:400 16px/1.5 system-ui;
+  background:var(--surface);
+  color:var(--ink);
+  font:400 16px/1.5 var(--font-sans);
 }
 .dish-notes input::placeholder {
-  color:#767676;
+  color:var(--ink-muted);
 }
 .dish-ingredients { margin: 0 0 16px; }
 .dish-ingredients h3 { margin: 0 0 6px; font-size: 15px; }
-.dish-ingredients p { margin: 0; font-size: 14px; line-height: 1.5; color: #50655D; }
+.dish-ingredients p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
 .dish-notes-hint {
   margin:8px 0 0;
-  color:#50655d;
+  color:var(--ink-muted);
   font-size:13px;
   line-height:1.5;
 }
 .dish-notes input:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:3px;
 }
 .sheet-footer {
@@ -213,8 +213,8 @@ html {
   gap:12px;
   flex-shrink:0;
   padding:16px 24px max(16px,env(safe-area-inset-bottom));
-  border-top:1px solid #e4eae6;
-  background:#fff;
+  border-top:1px solid var(--line);
+  background:var(--surface);
 }
 .sheet-add {
   display:flex;
@@ -227,21 +227,18 @@ html {
   padding:14px 20px;
   border:0;
   border-radius:27px;
-  background:#a7c957;
-  color:#294d30;
-  font:600 16px/1.5 system-ui;
+  background:var(--brand-strong);
+  color:var(--on-brand);
+  font:600 16px/1.5 var(--font-sans);
   cursor:pointer;
-}
-.sheet-add>span:first-child {
-  text-transform:uppercase;
 }
 .sheet-quantity {
   flex:none;
   height:54px;
   border-radius:27px;
-  background:#f3f5f3;
-  box-shadow:0 2px 8px #123e360a;
-  color:#1e302c;
+  background:var(--surface-sunken);
+  box-shadow:inset 0 0 0 1px var(--line);
+  color:var(--ink);
 }
 .sheet-quantity [hidden] {
   display:none;
@@ -265,14 +262,14 @@ html {
   border-radius:50%;
   background:transparent;
   color:inherit;
-  font:400 23px/1 system-ui;
+  font:400 23px/1 var(--font-sans);
   cursor:pointer;
 }
 .quantity-expanded button:hover:not(:disabled) {
-  background:#e5ece7;
+  background:var(--line);
 }
 .quantity-expanded button:disabled {
-  color:#bdc7c1;
+  color:var(--line-strong);
   cursor:default;
 }
 .quantity-expanded output {
@@ -283,7 +280,7 @@ html {
   font-variant-numeric:tabular-nums;
 }
 .sheet-quantity button:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:1px;
 }
 .quantity-status {
@@ -297,13 +294,13 @@ html {
   white-space:nowrap;
 }
 .sheet-add:hover {
-  background:#a7c957;
+  filter:brightness(.93);
 }
 .sheet-add:active {
-  background:#a7c957;
+  transform:scale(.97);
 }
 .sheet-close:focus-visible,.sheet-add:focus-visible,.variant-choice input:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:3px;
 }
 .order-button {
@@ -321,20 +318,20 @@ html {
   padding:11px 18px;
   border:0;
   border-radius:27px;
-  background:#A7C957;
-  color:#294D30;
-  font:600 16px/1.5 system-ui;
-  box-shadow:0 8px 22px #2e54353d;
+  background:var(--brand-strong);
+  color:var(--on-brand);
+  font:600 16px/1.5 var(--font-sans);
+  box-shadow:var(--shadow-lg);
   cursor:pointer;
 }
 .order-button[hidden] {
   display:none;
 }
 .order-button:hover {
-  box-shadow:0 10px 26px #2e54354d;
+  filter:brightness(.93);
 }
 .order-button:focus-visible {
-  outline:3px solid #2E5435;
+  outline:2px solid var(--focus);
   outline-offset:3px;
 }
 .order-button-count {
@@ -345,7 +342,7 @@ html {
   height:32px;
   padding:0;
   border-radius:50%;
-  background:#ffffff40;
+  background:color-mix(in srgb, var(--on-brand) 22%, transparent);
   font-variant-numeric:tabular-nums;
 }
 .order-count-value {
@@ -389,7 +386,7 @@ html.sheet-open .order-button {
   align-items:start;
   gap:8px 14px;
   padding:18px 0;
-  border-top:1px solid #e4eae6;
+  border-top:1px solid var(--line);
 }
 .order-item h3 {
   margin:0;
@@ -399,7 +396,7 @@ html.sheet-open .order-button {
 .order-item p {
   margin:5px 0 0;
   font-size:14px;
-  color:#50655d;
+  color:var(--ink-muted);
   overflow-wrap:anywhere;
   white-space:pre-wrap;
 }
@@ -472,7 +469,7 @@ html.sheet-open .order-button {
     max-height:100vh;
     max-height:100dvh;
     border-radius:20px 0 0 20px;
-    box-shadow:-10px 0 60px #123e3626;
+    box-shadow:var(--shadow-lg);
   }
   .dish-sheet[open] {
     animation:sheet-from-right .2s ease-out;

@@ -1,8 +1,8 @@
+import { Icon } from "@/components/icon";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { iconPath } from "@/lib/menu";
 import type { BasketItem } from "@/lib/types";
 
 export function CartItemNotes({ item, editing, disabled, onEdit, onCancel, onSave }: {
@@ -33,8 +33,7 @@ export function CartItemNotes({ item, editing, disabled, onEdit, onCancel, onSav
         title={item.notes ? "Изменить пожелание" : undefined}
         disabled={disabled} aria-expanded={false} aria-controls={id}
         onClick={() => { setDraft(item.notes); onEdit(); }}>
-        <img src={iconPath(item.notes ? "icons/pencil.svg" : "icons/message-square-plus.svg")}
-          alt="" aria-hidden="true" width={16} height={16} />
+        <Icon src={item.notes ? "icons/pencil.svg" : "icons/message-square-plus.svg"} size={16} />
         {!item.notes && "Добавить пожелание"}
       </Button>
     </div> : <div id={id} className="cart-notes-editor">
@@ -52,7 +51,7 @@ export function CartItemNotes({ item, editing, disabled, onEdit, onCancel, onSav
         {item.notes && <Button type="button" variant="ghost" className="cart-notes-delete"
           aria-label="Удалить пожелание" title="Удалить пожелание"
           onClick={() => onSave("")}>
-          <img src={iconPath("icons/trash.svg")} alt="" aria-hidden="true" width={16} height={16} />
+          <Icon src="icons/trash.svg" size={16} />
         </Button>}
       </div>
     </div>}

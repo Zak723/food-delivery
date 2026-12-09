@@ -56,7 +56,7 @@ export function OrderConfirmation({ receipt, onClose }: { receipt: OrderReceipt;
           onCloseAutoFocus={event => {
             event.preventDefault();
             const target = document.querySelector<HTMLElement>('.order-button:not([hidden])')
-              || document.querySelector<HTMLElement>('.grid>article:not([hidden])')
+              || document.querySelector<HTMLElement>('.grid>article:not([hidden]) .product-open')
               || document.querySelector<HTMLElement>('.site-nav a[aria-current]');
             target?.focus({ preventScroll: true });
           }}

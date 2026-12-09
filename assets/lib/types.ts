@@ -55,4 +55,4 @@ export interface BasketItem {
   notes: string;
   quantity: number;
 }
-export type Route = "catalog" | "delivery" | "faq" | "login";
+export type Route = "catalog" | "delivery" | "faq";

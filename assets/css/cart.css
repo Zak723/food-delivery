@@ -21,17 +21,13 @@
   padding:10px;
   border-radius:50%;
 }
-.order-close img { width:24px; height:24px; }
+.order-close .ui-icon { width:24px; height:24px; }
 #order-sheet .cart-continue,
 #order-sheet .checkout-submit {
-  background:#a7c957;
-  color:#294d30;
+  background:var(--brand-strong);
+  color:var(--on-brand);
   justify-content:center;
   gap:8px;
-}
-.cart-continue>span:first-child,
-.checkout-submit>span:first-child {
-  text-transform:uppercase;
 }
 #order-sheet:has(.cart-view:not([hidden])) #order-title {
   display:flex;
@@ -54,13 +50,13 @@
   padding:8px 12px;
   border:0;
   border-radius:22px;
-  background:#f0f4f1;
-  color:#294D30;
+  background:var(--surface-sunken);
+  color:var(--ink);
   font:600 14px/1.5 var(--font-sans);
   cursor:pointer;
 }
 .cart-back:focus-visible,.cart-stepper button:focus-visible,.cart-return:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:2px;
 }
 .cart-item {
@@ -68,7 +64,7 @@
   grid-template-columns:minmax(0,1fr) auto;
   gap:12px;
   padding:20px 0;
-  border-top:1px solid #e4eae6;
+  border-top:1px solid var(--line);
 }
 .cart-item h3 {
   margin:0;
@@ -79,7 +75,7 @@
 .cart-item p {
   margin:6px 0 0;
   font-size:14px;
-  color:#50655d;
+  color:var(--ink-muted);
   overflow-wrap:anywhere;
   white-space:pre-wrap;
 }
@@ -123,7 +119,7 @@
 .cart-notes-trigger {
   min-height:44px;
   padding:8px 0;
-  color:#386641;
+  color:var(--link);
   gap:8px;
   white-space:normal;
 }
@@ -162,7 +158,7 @@
   min-height:44px;
 }
 .cart-notes-delete {
-  color:#a83226;
+  color:var(--danger);
 }
 .cart-footer:has(.cart-notes-pending) {
   flex-wrap:wrap;
@@ -171,7 +167,7 @@
   flex-basis:100%;
   margin:0;
   font-size:13px;
-  color:#50655d;
+  color:var(--ink-muted);
 }
 .cart-line-price {
   font-size:16px;
@@ -185,7 +181,7 @@
   width:120px;
   min-height:44px;
   border-radius:24px;
-  background:#f3f5f3;
+  background:var(--surface-sunken);
 }
 .cart-stepper button {
   display:grid;
@@ -196,12 +192,12 @@
   border:0;
   border-radius:50%;
   background:transparent;
-  color:#294D30;
+  color:var(--ink);
   font:400 23px/1 var(--font-sans);
   cursor:pointer;
 }
 .cart-stepper button:hover {
-  background:#e5ece7;
+  background:var(--line);
 }
 .cart-stepper output {
   min-width:24px;
@@ -214,7 +210,7 @@
   margin:18px 0 8px;
   padding:18px;
   border-radius:12px;
-  background:#f3f5f3;
+  background:var(--surface-sunken);
 }
 .cart-summary dl {
   margin:0;
@@ -227,7 +223,7 @@
 }
 .cart-summary dt {
   font-size:14px;
-  color:#50655d;
+  color:var(--ink-muted);
 }
 .cart-summary .cart-measure-label {
   display:flex;
@@ -242,7 +238,7 @@
   padding:4px;
   margin-block:-2px;
   border-radius:50%;
-  color:#50655d;
+  color:var(--ink-muted);
 }
 .cart-measure-info::after {
   content:"";
@@ -250,9 +246,9 @@
   inset:-10px;
 }
 .cart-measure-popover {
-  border-color:#d5e0da;
+  border-color:var(--line);
   border-radius:10px;
-  color:#50655d;
+  color:var(--ink-muted);
   font-size:13px;
   line-height:1.5;
 }
@@ -269,26 +265,26 @@
 .cart-summary .cart-cost {
   margin-top:8px;
   padding-top:12px;
-  border-top:1px solid #d5e0da;
+  border-top:1px solid var(--line);
 }
 .cart-summary .cart-cost dt,.cart-summary .cart-cost dd {
-  color:#1e302c;
+  color:var(--ink);
   font-size:16px;
   font-weight:600;
 }
 .cart-summary-note {
   font-size:12px;
   line-height:1.5;
-  color:#50655d;
+  color:var(--ink-muted);
   margin:12px 0 0;
 }
 .cart-empty {
   padding:28px 0 36px;
-  color:#50655d;
+  color:var(--ink-muted);
 }
 .cart-empty h3 {
   font-size:20px;
-  color:#1e302c;
+  color:var(--ink);
   margin:0 0 8px;
 }
 .cart-empty p {
@@ -300,14 +296,14 @@
   border:0;
   border-radius:24px;
   padding:10px 20px;
-  background:#386641;
-  color:white;
+  background:var(--brand-strong);
+  color:var(--on-brand);
   font:600 15px/1.5 var(--font-sans);
   cursor:pointer;
 }
 .checkout-intro {
   font-size:14px;
-  color:#50655d;
+  color:var(--ink-muted);
   margin:8px 0 22px;
 }
 .checkout-form {
@@ -315,7 +311,7 @@
 }
 .checkout-hint {
   margin:8px 0 0;
-  color:#50655d;
+  color:var(--ink-muted);
   font-size:14px;
   line-height:1.5;
 }
@@ -323,13 +319,13 @@
   position:relative;
   padding-left:24px;
   margin:8px 0 0;
-  color:var(--color-destructive);
+  color:var(--danger);
   font-size:14px;
   line-height:1.5;
 }
 .checkout-form>input[aria-invalid="true"],
 .payment-options [aria-invalid="true"] .payment-choice {
-  border-color:var(--color-destructive);
+  border-color:var(--danger);
 }
 .checkout-form>label {
   display:block;
@@ -343,14 +339,14 @@
   width:100%;
   min-height:48px;
   padding:12px;
-  border:1px solid #9baea7;
+  border:1px solid var(--line-strong);
   border-radius:10px;
-  background:white;
-  color:#1e302c;
+  background:var(--surface);
+  color:var(--ink);
   font:400 16px/1.5 var(--font-sans);
 }
 .checkout-form>input:focus-visible,.checkout-form>select:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:2px;
 }
 .checkout-form>.checkout-section-title {
@@ -370,7 +366,7 @@
 }
 .checkout-required {
   margin-inline-start:4px;
-  color:var(--color-destructive);
+  color:var(--danger);
 }
 .checkout-required::after {
   content:"*";
@@ -382,17 +378,17 @@
   gap:12px;
   margin:12px 0 0;
   font-size:14px;
-  color:#50655d;
+  color:var(--ink-muted);
 }
 .address-delivery-price {
   font-weight:600;
-  color:#294D30;
+  color:var(--ink);
   white-space:nowrap;
 }
 .delivery-tariffs {
   font-size:12px;
   line-height:1.5;
-  color:#50655d;
+  color:var(--ink-muted);
   margin:8px 0 0;
 }
 .checkout-form .delivery-date legend,.checkout-form .payment-options legend {
@@ -402,10 +398,10 @@
 .delivery-time-notice {
   margin:16px 0 0;
   padding:14px 16px;
-  border:1px solid #b1c6b8;
+  border:1px solid var(--line);
   border-radius:10px;
-  background:#e8f0eb;
-  color:#294D30;
+  background:var(--brand-soft);
+  color:var(--brand-soft-ink);
   font-size:14px;
   line-height:1.5;
   font-weight:600;
@@ -413,19 +409,19 @@
 .checkout-message {
   font-size:14px;
   line-height:1.5;
-  color:#294D30;
+  color:var(--success-soft-ink);
   margin:18px 0 0;
   padding:14px;
-  border:1px solid #c5d6b7;
+  border:1px solid var(--line);
   border-radius:10px;
-  background:#f3f7ef;
+  background:var(--success-soft);
 }
 .checkout-message[data-error="true"] {
   position:relative;
   padding-left:38px;
-  color:var(--color-destructive);
-  border-color:var(--color-destructive);
-  background:white;
+  color:var(--danger);
+  border-color:var(--danger);
+  background:var(--surface);
 }
 .checkout-error::before,
 .checkout-message[data-error="true"]::before {
@@ -471,19 +467,20 @@
   gap:2px;
   min-height:84px;
   padding:8px 4px;
-  border:1px solid #d5e0da;
+  border:1px solid var(--line);
   border-radius:10px;
-  background:white;
-  color:#50655d;
+  background:var(--surface);
+  color:var(--ink-muted);
   cursor:pointer;
 }
 .delivery-day:has(input:checked) {
-  border-color:#386641;
-  background:#f3f7ef;
-  color:#294D30;
+  border-color:var(--brand-strong);
+  box-shadow:inset 0 0 0 1px var(--brand-strong);
+  background:var(--brand-soft);
+  color:var(--brand-soft-ink);
 }
 .delivery-day:has(input:focus-visible) {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:2px;
 }
 .delivery-day input {
@@ -525,30 +522,31 @@
   gap:16px;
   min-height:56px;
   padding:14px;
-  border:1px solid #d5e0da;
+  border:1px solid var(--line);
   border-radius:10px;
   margin-bottom:10px;
   font-size:15px;
   cursor:pointer;
 }
 .payment-choice:has(input:checked) {
-  border-color:#386641;
-  background:#f3f7ef;
+  border-color:var(--brand-strong);
+  box-shadow:inset 0 0 0 1px var(--brand-strong);
+  background:var(--brand-soft);
 }
 .payment-choice input {
   width:20px;
   height:20px;
   margin:0;
-  accent-color:#386641;
+  accent-color:var(--brand-strong);
   flex:none;
 }
 .payment-revolut-tag {
   font-size:14px;
-  color:#50655d;
+  color:var(--ink-muted);
   white-space:nowrap;
 }
 .payment-choice input:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:3px;
 }
 .checkout-footer {
@@ -568,7 +566,7 @@
   margin-top:24px;
 }
 .checkout-security:focus {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:4px;
   border-radius:8px;
 }
