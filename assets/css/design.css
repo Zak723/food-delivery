@@ -142,15 +142,29 @@ body {
 
 /* Catalog dish card: the whole card opens the dish, the round "+" adds it. */
 .category-section .product-card {
+  --card-bleed: var(--space-4);
   position: relative;
+  isolation: isolate;
+}
+/* Hover plate bleeds past the card edges so the content stays on the grid. */
+.category-section .product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--card-bleed));
+  z-index: -1;
   border-radius: var(--fd-radius-lg);
+  background: transparent;
+  transition: background-color 0.15s;
 }
 .category-section .product-card:hover {
+  background: transparent;
+}
+.category-section .product-card:hover::before {
   background: var(--surface-sunken);
 }
 .product-open {
   position: absolute;
-  inset: 0;
+  inset: 0 calc(-1 * var(--card-bleed, 0px));
   z-index: 1;
   width: 100%;
   padding: 0;
@@ -241,6 +255,7 @@ select,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .category-section .product-card::before,
   .product-add,
   .theme-trigger,
   .sheet-add,
