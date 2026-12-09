@@ -142,14 +142,19 @@
   opacity:.3;
   cursor:default;
 }
-.category-prev {
+.category-prev,.category-next {
   position:absolute;
-  inset-inline-start:0;
   top:50%;
   transform:translateY(-50%);
   z-index:1;
 }
-.category-prev:disabled {
+.category-prev {
+  inset-inline-start:0;
+}
+.category-next {
+  inset-inline-end:0;
+}
+.category-prev:disabled,.category-next:disabled {
   visibility:hidden;
 }
 .category-section {
