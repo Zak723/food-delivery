@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { orderNumber } from "../assets/lib/order-number.ts";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createWorker } from "../server/worker.ts";
@@ -738,7 +739,7 @@ test("new and accepted Telegram cards keep the requested block order and human d
   const initial = f.calls[0].body.text;
   const sections = initial.split("\n\n");
   assert.equal(sections.length, 6);
-  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${receipt.id.slice(0,8)}\\n🆕 Новый\\nДата: 5 декабря · во второй половине дня\\nГород: Ларнака\\nИтого: .+$`));
+  assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${orderNumber(receipt.id)}\\n🆕 Новый\\nДата: 5 декабря · во второй половине дня\\nГород: Ларнака\\nИтого: .+$`));
   assert.match(sections[1], /^Состав заказа\n/);
   assert.match(sections[1], /Пожелания к блюду: Без лука/);
   assert.match(sections[2], /^Стоимость блюд: .+\nСтоимость доставки: .+/);
@@ -791,4 +792,13 @@ test("oversized formatted Telegram order is rejected before storing or sending",
   assert.equal((await response.json()).error,"message_too_long");
   assert.equal(f.calls.length,0);
   assert.equal((await f.database.prepare("SELECT COUNT(*) AS n FROM orders").first()).n,0);
+});
+
+test("display order numbers retain six digits and stay stable for the same ID", () => {
+  assert.equal(orderNumber("00000000-0000-0000-0000-000000000001"), "000001");
+  assert.equal(orderNumber("00000000-0000-0000-0000-0000000f423f"), "999999");
+  assert.equal(orderNumber("00000000-0000-0000-0000-0000000f4240"), "000000");
+  const id = "36a16711-5482-465c-9a05-38d32bd2ae57";
+  assert.match(orderNumber(id), /^\d{6}$/);
+  assert.equal(orderNumber(id.toUpperCase()), orderNumber(id));
 });

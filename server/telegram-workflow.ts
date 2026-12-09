@@ -1,3 +1,4 @@
+import { orderNumber } from "../assets/lib/order-number.ts";
 import type { Database, Env } from "./worker.ts";
 import type { CheckoutRequest } from "../assets/lib/order-receipt.ts";
 import { deliveryTimeNote } from "../assets/lib/delivery.ts";
@@ -26,7 +27,6 @@ type Sender = typeof fetch;
 const button = (text: string, callback_data: string): Button => ({ text, callback_data });
 const keyboard = (...rows: Button[][]): Keyboard => ({ inline_keyboard: rows });
 const money = (value: number) => new Intl.NumberFormat("ru-RU", { style: "currency", currency: "EUR" }).format(value / 100);
-const shortId = (id: string) => id.slice(0, 8);
 const next: Partial<Record<Stage, Stage>> = { new: "accepted", accepted: "cooking", cooking: "ready", ready: "delivering", delivering: "completed" };
 const actionText: Partial<Record<Stage, string>> = { cooking: "Начать готовить", ready: "Готов к отправке", delivering: "Передан курьеру", completed: "Заказ получен клиентом" };
 const select = "SELECT w.*, o.payload_json, o.created_at, o.telegram_message_id FROM order_workflow w JOIN orders o ON o.id = w.order_id WHERE o.status = 'sent'";
@@ -98,7 +98,7 @@ export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = 
   const { sums, incomplete } = basketMeasures(o.items);
   const lines = (values: (string | false)[]) => values.filter(Boolean).join("\n");
   return [
-    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${shortId(id)}`, stageLabel[r.stage], `Дата: ${date} · во второй половине дня`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
+    lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${orderNumber(id)}`, stageLabel[r.stage], `Дата: ${date} · во второй половине дня`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
     lines(["Состав заказа", ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания к блюду: " + i.notes : ""}`)]),
     lines([
       `Стоимость блюд: ${money(o.subtotal_minor)}`, `Стоимость доставки: ${money(o.delivery_fee_minor)}`,
@@ -179,7 +179,7 @@ async function orderList(env: Env, send: Sender, chat: string, date: string, sta
   const list = (await rows(env.ORDERS_DB!)).filter(r => stage === "unpaid" ? unpaid(r, now) : r.stage === stage && (date === "all" || stage === "new" || JSON.parse(r.payload_json).delivery_date === date));
   const offset = Math.max(0, Math.min(page, Math.max(0, Math.ceil(list.length / 8) - 1))) * 8;
   await show(env, send, chat, `${stage === "unpaid" ? "⚠️ Неоплаченные · все даты" : stages[stage as Stage] + (date === "all" || stage === "new" ? " · все даты" : " · " + dateLabel(date))}\n${list.length ? "Выберите заказ:" : "Заказов нет."}`, keyboard(
-    ...list.slice(offset, offset + 8).map(r => { const o = JSON.parse(r.payload_json) as CheckoutRequest; return [button(`${unpaid(r, now) ? "⚠️ " : ""}№${shortId(r.order_id)} · ${o.customer.name.slice(0, 24)} · ${money(o.total_minor)} · ${dateLabel(o.delivery_date)}`, `o:${r.order_id}`)]; }),
+    ...list.slice(offset, offset + 8).map(r => { const o = JSON.parse(r.payload_json) as CheckoutRequest; return [button(`${unpaid(r, now) ? "⚠️ " : ""}№${orderNumber(r.order_id)} · ${o.customer.name.slice(0, 24)} · ${money(o.total_minor)} · ${dateLabel(o.delivery_date)}`, `o:${r.order_id}`)]; }),
     ...(offset > 0 ? [[button("← Предыдущие", `list:${stage}:${offset / 8 - 1}`)]] : []),
     ...(offset + 8 < list.length ? [[button("Следующие →", `list:${stage}:${offset / 8 + 1}`)]] : []),
     [button("← Меню", "menu")],
@@ -187,7 +187,7 @@ async function orderList(env: Env, send: Sender, chat: string, date: string, sta
 }
 async function customerSummary(env: Env, send: Sender, chat: string, r: Row) {
   const o = JSON.parse(r.payload_json) as CheckoutRequest;
-  await show(env, send, chat, `Уведомления подключены ✅\nЗаказ №${shortId(r.order_id)}\n${stageLabel[r.stage]}\nДоставка: ${dateLabel(o.delivery_date)} · во второй половине дня\n${money(o.total_minor)} · ${payment(r)}${r.cancellation_reason ? "\nПричина отмены: " + r.cancellation_reason : ""}`);
+  await show(env, send, chat, `Уведомления подключены ✅\nЗаказ №${orderNumber(r.order_id)}\n${stageLabel[r.stage]}\nДоставка: ${dateLabel(o.delivery_date)} · во второй половине дня\n${money(o.total_minor)} · ${payment(r)}${r.cancellation_reason ? "\nПричина отмены: " + r.cancellation_reason : ""}`);
 }
 
 // Events are written by SQLite triggers in the same transaction as the change.
@@ -207,7 +207,7 @@ export async function flushEvents(env: Env, send: Sender, now: Date) {
     const deliveryDate = order ? dateLabel(JSON.parse(order.payload_json).delivery_date) : "";
     const messages: Record<Stage, string> = { new: "Заказ получен кухней.", accepted: `Заказ подтверждён ✅\nДоставка: ${deliveryDate} · во второй половине дня`, cooking: "Начали готовить ваш заказ 👨‍🍳", ready: "Ваш заказ упакован и готов к отправке 📦", delivering: "Заказ передан курьеру 🚗", completed: "Спасибо за заказ! Приятного аппетита ❤️", cancelled: `Заказ отменён. Причина: ${e.reason}` };
     try {
-      await show(env, send, e.target_chat, `Заказ №${shortId(e.order_id)}\n${e.kind === "paid" ? `Оплата получена (${e.paid_method === "cash" ? "наличные" : "Revolut"}), спасибо!` : messages[e.stage]}`);
+      await show(env, send, e.target_chat, `Заказ №${orderNumber(e.order_id)}\n${e.kind === "paid" ? `Оплата получена (${e.paid_method === "cash" ? "наличные" : "Revolut"}), спасибо!` : messages[e.stage]}`);
       await db.prepare("UPDATE bot_events SET delivered = 1 WHERE id = ?").bind(e.id).run();
       await db.prepare("UPDATE order_workflow SET customer_notice = 'connected' WHERE order_id = ? AND customer_chat = ?").bind(e.order_id, e.target_chat).run();
     } catch (error) {
@@ -234,7 +234,7 @@ export async function processReminders(env: Env, send: Sender, now: Date) {
     const claimed = await db.prepare(`UPDATE order_workflow SET ${field} = 1 WHERE order_id = ? AND ${field} = 0`).bind(r.order_id).run();
     if (!claimed.meta.changes) continue;
     try {
-      await show(env, send, env.TELEGRAM_CHAT_ID, `${debt ? "⚠️ Оплата не подтверждена более 30 минут после получения" : "🆕 Заказ ждёт решения кухни более 15 минут"}\n№${shortId(r.order_id)} · ${money(JSON.parse(r.payload_json).total_minor)}`, keyboard([button("Открыть заказ", `o:${r.order_id}`)]));
+      await show(env, send, env.TELEGRAM_CHAT_ID, `${debt ? "⚠️ Оплата не подтверждена более 30 минут после получения" : "🆕 Заказ ждёт решения кухни более 15 минут"}\n№${orderNumber(r.order_id)} · ${money(JSON.parse(r.payload_json).total_minor)}`, keyboard([button("Открыть заказ", `o:${r.order_id}`)]));
       await refresh(env, send, r.order_id, now);
     } catch { await db.prepare(`UPDATE order_workflow SET ${field} = 0 WHERE order_id = ?`).bind(r.order_id).run(); }
   }

@@ -46,8 +46,6 @@
 }
 .confirmation-title { margin:0; font-size:30px; line-height:1.2; }
 .confirmation-title:focus { outline:none; }
-.confirmation-description { margin:12px 0; color:#50655d; font-size:15px; line-height:1.5; }
-.confirmation-number { margin:12px 0 0; color:#50655d; font-size:13px; overflow-wrap:anywhere; }
 .confirmation-section { margin-top:28px; }
 .confirmation-section h3 { margin:0 0 12px; font-size:20px; line-height:1.4; }
 .confirmation-items { list-style:none; margin:0; padding:0; }

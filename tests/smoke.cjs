@@ -643,7 +643,7 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.checkout-submit').isDisabled(), true);
     const confirmation = page.getByRole('dialog', { name: 'Заказ отправлен', exact: true });
     await confirmation.waitFor({ state: 'visible' });
-    const tracking = confirmation.getByRole('link', { name: 'Следить за заказом в Telegram', exact: true });
+    const tracking = confirmation.getByRole('link', { name: 'ОТСЛЕЖИВАТЬ В TELEGRAM', exact: true });
     assert.equal(await tracking.getAttribute('href'), 'https://t.me/TestZakharFoodBot?start=order_' + 'a'.repeat(32));
     assert.equal(await tracking.getAttribute('target'), '_blank');
     await page.locator('#order-sheet').waitFor({ state: 'hidden' });
@@ -652,9 +652,12 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('.order-button').isHidden(), true);
     assert.equal(await page.locator('.cart-badge:visible').count(), 0);
     assert.equal(await confirmation.locator('.confirmation-item').count(), 2);
-    for (const text of ['Борис', '@guest_customer', 'Ларнака, Main 5', 'Позвонить в Telegram', 'без лука', 'Соус отдельно', '37,00', '3 л', 'Наличные курьеру', '36a16711-5482-465c-9a05-38d32bd2ae57']) {
+    for (const text of ['Борис', '@guest_customer', 'Ларнака, Main 5', 'Позвонить в Telegram', 'без лука', 'Соус отдельно', '37,00', '3 л', 'Наличные курьеру']) {
       assert.equal((await confirmation.innerText()).includes(text), true, text);
     }
+    assert.match(await confirmation.locator('#confirmation-items-title').innerText(), /^Номер заказа № \d{6}$/);
+    assert.equal((await confirmation.innerText()).includes('36a16711-5482-465c-9a05-38d32bd2ae57'), false);
+    assert.equal((await confirmation.innerText()).includes('Тестовый заказ отправлен в Telegram'), false);
     assert.equal((await confirmation.innerText()).includes('Инструкции для курьера'), false);
     await page.waitForFunction(() => document.activeElement?.classList.contains('confirmation-title'));
     await page.keyboard.press('Tab');
@@ -685,6 +688,9 @@ const { chromium } = require('playwright');
     await confirmation.getByRole('button', { name: 'Поделиться', exact: true }).click();
     const shared = await page.evaluate(() => window.sharedReceipt);
     assert.match(shared.text, /ТЕСТОВЫЙ ЗАКАЗ ОТПРАВЛЕН/);
+    const displayedNumber = (await confirmation.locator('#confirmation-items-title').innerText()).match(/\d{6}/)[0];
+    assert.equal(shared.title, 'Заказ № ' + displayedNumber);
+    assert.equal(shared.text.includes('№ ' + displayedNumber), true);
     for (const text of ['Солянка', '× 2', '× 1', '37,00', '3 л', 'Борис', '@guest_customer', 'Ларнака, Main 5', 'Позвонить в Telegram', 'без лука', 'Соус отдельно']) assert.equal(shared.text.includes(text), true, text);
     assert.equal('url' in shared, false);
     await page.evaluate(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }); });

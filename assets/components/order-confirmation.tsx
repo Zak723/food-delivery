@@ -1,3 +1,4 @@
+import { orderNumber } from "@/lib/order-number";
 import { useRef, useState } from "react";
 import { Dialog } from "radix-ui";
 import { Check, Share2 } from "lucide-react";
@@ -26,7 +27,7 @@ export function OrderConfirmation({ receipt, onClose }: { receipt: OrderReceipt;
     try {
       if (navigator.share) {
         try {
-          await navigator.share({ title: `Заказ № ${receipt.id}`, text: sharedText });
+          await navigator.share({ title: `Заказ № ${orderNumber(receipt.id)}`, text: sharedText });
           return;
         } catch (error) {
           if (error instanceof Error && error.name === "AbortError") return;
@@ -65,14 +66,11 @@ export function OrderConfirmation({ receipt, onClose }: { receipt: OrderReceipt;
               {receipt.duplicate && <p className="confirmation-duplicate" role="status">Такой заказ уже был отправлен. Показываем его детали — повторно отправлять не стали.</p>}
               <span className="confirmation-check" aria-hidden="true"><Check size={30} strokeWidth={2} /></span>
               <Dialog.Title ref={heading} tabIndex={-1} className="confirmation-title">Заказ отправлен</Dialog.Title>
-              <Dialog.Description className="confirmation-description">
-                {receipt.test ? "Тестовый заказ отправлен в Telegram @zakharlobanov." : "Спасибо за заказ! Кухня свяжется с вами для подтверждения."}
-              </Dialog.Description>
+              <Dialog.Description className="sr-only">Детали отправленного заказа, доставка и оплата.</Dialog.Description>
               {receipt.test && <Badge variant="secondary">Тестовый заказ</Badge>}
-              <p className="confirmation-number">№ {receipt.id}</p>
             </header>
             <section aria-labelledby="confirmation-items-title" className="confirmation-section">
-              <h3 id="confirmation-items-title">Ваш заказ</h3>
+              <h3 id="confirmation-items-title">Номер заказа № {orderNumber(receipt.id)}</h3>
               <ul className="confirmation-items">
                 {order.items.map((item, index) => (
                   <li className="confirmation-item" key={index}>
@@ -115,7 +113,7 @@ export function OrderConfirmation({ receipt, onClose }: { receipt: OrderReceipt;
           </div>
           <footer className="confirmation-footer">
             {receipt.trackingUrl && <div className="confirmation-tracking">
-              <Button asChild className="confirmation-telegram"><a href={receipt.trackingUrl} target="_blank" rel="noopener noreferrer">Следить за заказом в Telegram</a></Button>
+              <Button asChild className="confirmation-telegram"><a href={receipt.trackingUrl} target="_blank" rel="noopener noreferrer">ОТСЛЕЖИВАТЬ В TELEGRAM</a></Button>
               <p>Откройте бота и нажмите «Запустить», чтобы получать статусы заказа.</p>
             </div>}
             <Button className="confirmation-share" variant="outline" disabled={sharing} onClick={share}><Share2 size={18} aria-hidden="true" />Поделиться</Button>

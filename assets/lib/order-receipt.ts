@@ -1,3 +1,4 @@
+import { orderNumber } from "./order-number";
 import type { BasketItem } from "./types";
 import { amountRange, basketMeasures, moneyLabel } from "./menu";
 
@@ -35,7 +36,7 @@ export function receiptText(receipt: OrderReceipt) {
   const { sums, incomplete } = basketMeasures(order.items);
   return [
     receipt.test ? "ТЕСТОВЫЙ ЗАКАЗ ОТПРАВЛЕН" : "ЗАКАЗ ОТПРАВЛЕН",
-    `№ ${receipt.id}`, "",
+    `№ ${orderNumber(receipt.id)}`, "",
     ...order.items.map(item => [
       `${item.product_name}${item.variant_name === "Порция" ? "" : " · " + item.variant_name} × ${item.quantity} — ${moneyLabel(item.price_minor * item.quantity)}`,
       `Цена за единицу: ${moneyLabel(item.price_minor)}${item.portion ? " / " + amountRange(item.portion.min, item.portion.max, item.portion.unit) : " · фасовка не указана"}`,
