@@ -3,14 +3,14 @@
 }
 body {
   margin:0;
-  background:#f3f5f3;
-  color:#1e302c;
+  background:var(--surface-sunken);
+  color:var(--ink);
   font:16px/1.5 var(--font-sans);
 }
 .catalog-intro {
   padding:24px max(20px,calc((100vw - 1280px)/2));
-  background:white;
-  color:#123e36;
+  background:var(--surface);
+  color:var(--ink);
 }
 h1 {
   font-size:clamp(26px,4vw,42px);
@@ -21,7 +21,7 @@ h1 {
 }
 .catalog-intro p {
   max-width:850px;
-  color:#daebe4;
+  color:var(--on-hero);
 }
 main {
   max-width:1320px;
@@ -37,9 +37,9 @@ main {
 input[type=search],select {
   font:inherit;
   padding:12px;
-  border:1px solid #9baea7;
+  border:1px solid var(--line-strong);
   border-radius:8px;
-  background:white;
+  background:var(--surface);
   max-width:100%;
 }
 input[type=search] {
@@ -66,7 +66,7 @@ h2 {
 }
 .meta,small,code {
   font-size:12px;
-  color:#50655d;
+  color:var(--ink-muted);
 }
 ul {
   padding:0;
@@ -77,7 +77,7 @@ li {
   justify-content:space-between;
   gap:16px;
   padding:8px 0;
-  border-top:1px solid #eef1ee;
+  border-top:1px solid var(--line);
 }
 small {
   display:block;
@@ -87,8 +87,8 @@ b {
 }
 .flag {
   display:block;
-  color:#78450e;
-  background:#fff2db;
+  color:var(--warning-soft-ink);
+  background:var(--warning-soft);
   padding:6px 10px;
   border-radius:5px;
   font-size:13px;
@@ -98,7 +98,7 @@ b {
   margin:14px 0;
 }
 details {
-  background:#e4ece6;
+  background:var(--surface-sunken);
   padding:16px;
   border-radius:8px;
   margin:20px 0;
@@ -108,12 +108,12 @@ summary {
   font-weight:600;
 }
 #count {
-  color:#50655d;
+  color:var(--ink-muted);
   margin:14px 0;
 }
 .pill {
   display:inline-block;
-  border:1px solid #71968b;
+  border:1px solid var(--line-strong);
   border-radius:20px;
   padding:4px 12px;
 }
@@ -126,7 +126,7 @@ a {
   }
   .catalog-intro {
     padding:20px;
-    background:white;
+    background:#fff;
     color:black;
   }
   .category-section>.grid {
@@ -151,11 +151,11 @@ li>span {
   overflow-wrap:anywhere;
 }
 input:focus-visible,select:focus-visible,summary:focus-visible {
-  outline:3px solid var(--color-ring);
+  outline:2px solid var(--focus);
   outline-offset:3px;
 }
 .allergen-panel {
-  border-top:1px solid #d5e0dc;
+  border-top:1px solid var(--line);
   padding-top:14px;
   margin-top:12px;
 }
@@ -163,7 +163,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
   font-size:15px;
   line-height:1.4;
   margin:0 0 10px;
-  color:#744512;
+  color:var(--warning-soft-ink);
 }
 .allergen-label {
   font-size:13px;
@@ -176,9 +176,9 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
 }
 .allergen-chip {
   display:inline-block;
-  background:#e8f0eb;
-  border:1px solid #b1c6b8;
-  color:#234b3a;
+  background:var(--surface-sunken);
+  border:1px solid var(--line);
+  color:var(--ink);
   border-radius:20px;
   padding:4px 9px;
   font-size:12px;
@@ -186,13 +186,13 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
 }
 .allergen-help {
   font-size:12px;
-  color:#50655d;
+  color:var(--ink-muted);
   margin:12px 0;
 }
 .allergen-details {
   padding:10px;
   margin:12px 0 0;
-  background:#f4f6f3;
+  background:var(--surface-sunken);
 }
 .allergen-details summary {
   font-size:13px;
@@ -208,12 +208,12 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
 }
 .variant-allergens {
   margin-top:5px;
-  color:#744512;
+  color:var(--warning-soft-ink);
   line-height:1.45;
 }
 .allergen-notice {
-  background:#fff2db;
-  border:1px solid #cfb17d;
+  background:var(--warning-soft);
+  border:1px solid var(--line);
   padding:18px;
   border-radius:10px;
   margin-bottom:20px;
@@ -227,11 +227,11 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
   font-size:12px;
   line-height:1.5;
   font-weight:400;
-  color:#767676;
+  color:var(--ink-muted);
   margin:6px 0 0;
 }
 .portion-missing {
-  color:#946024;
+  color:var(--warning-soft-ink);
 }
 .flags:empty {
   display:none;
@@ -239,7 +239,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
 .dish-description {
   font-size:14px;
   line-height:1.5;
-  color:#50655d;
+  color:var(--ink-muted);
   margin:8px 0 16px;
 }
 .grid>article .dish-description,.grid>article .allergen-text,.grid>article .meta {

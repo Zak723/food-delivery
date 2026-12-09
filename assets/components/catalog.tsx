@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icon";
 import {
   memo,
   useCallback,
@@ -6,14 +7,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader } from "@/components/ui/card";
 import {
   allergenLabel,
-  iconPath,
   moneyLabel,
   portionLabel,
   reviewLabels,
@@ -32,11 +32,13 @@ const ProductCard = memo(function ProductCard({
   hidden,
   quantities,
   onOpen,
+  onAdd,
 }: {
   product: Product;
   hidden: boolean;
   quantities: Map<string, number>;
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
+  onAdd: (product: Product) => void;
 }) {
   const minimumPrice = Math.min(...product.variants.map(variant => variant.price_minor));
   const firstPrice = product.variants[0].price_minor;
@@ -51,24 +53,21 @@ const ProductCard = memo(function ProductCard({
     : ingredients
       ? ingredients[0].toLocaleUpperCase("ru") + ingredients.slice(1)
       : "Состав уточняется";
+  const single = variantCount === 1;
   return (
     <Card asChild className="product-card gap-4">
       <article
         hidden={hidden}
         data-product-id={product.id}
         data-cats={product.category_ids.join(" ")}
-        tabIndex={0}
-        role="button"
-        aria-haspopup="dialog"
-        aria-label={"Открыть блюдо: " + product.name}
-        onClick={(event) => onOpen(product, event.currentTarget)}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            onOpen(product, event.currentTarget);
-          }
-        }}
       >
+        <button
+          type="button"
+          className="product-open"
+          aria-haspopup="dialog"
+          aria-label={"Открыть блюдо: " + product.name}
+          onClick={(event) => onOpen(product, event.currentTarget)}
+        />
         <DishPhoto product={product} context="catalog" />
         <CardHeader className="catalog-card-heading">
           <h2>{product.name}</h2>
@@ -81,6 +80,19 @@ const ProductCard = memo(function ProductCard({
               hidden={!quantity} aria-label={"В корзине: " + quantity}>
               {quantity || ""}
             </Badge>
+            <button
+              type="button"
+              className="product-add"
+              aria-label={(single ? "Добавить в корзину: " : "Выбрать вариант: ") + product.name}
+              title={single ? "Добавить в корзину" : "Выбрать вариант"}
+              aria-haspopup={single ? undefined : "dialog"}
+              onClick={(event) => {
+                if (single) onAdd(product);
+                else onOpen(product, event.currentTarget);
+              }}
+            >
+              <Plus size={20} strokeWidth={2.25} aria-hidden="true" />
+            </button>
           </div>
         </CardHeader>
       </article>
@@ -116,6 +128,12 @@ export function Catalog({
   } | null>(null);
   const suppressClick = useRef(0);
   const basket = useBasket();
+  const addToBasket = useRef(basket.add);
+  addToBasket.current = basket.add;
+  const addOne = useCallback(
+    (product: Product) => addToBasket.current(product, product.variants[0], 1, ""),
+    [],
+  );
   const search = normalize(query.trim());
   const index = useMemo(
     () =>
@@ -299,13 +317,9 @@ export function Catalog({
       <div className="catalog-controls" ref={controls}>
         <div className="bar">
           <div className="catalog-search">
-            <img
+            <Icon
               className="catalog-search-icon"
-              src={iconPath("icons/search.svg")}
-              alt=""
-              aria-hidden="true"
-              width={20}
-              height={20}
+              src="icons/search.svg"
             />
             <Input
               ref={searchInput}
@@ -320,7 +334,7 @@ export function Catalog({
             <Button type="button" variant="ghost" className="search-clear" aria-label="Очистить поиск" hidden={!query}
               onMouseDown={event => event.preventDefault()}
               onClick={() => { setQuery(""); searchInput.current?.focus(); }}>
-              <img src={iconPath("icons/close.svg")} width={20} height={20} alt="" aria-hidden="true" />
+              <Icon src="icons/close.svg" />
             </Button>
           </div>
         </div>
@@ -451,7 +465,7 @@ export function Catalog({
         {search ? <section id="search-results" className="category-section" data-category="search" aria-labelledby="search-title" hidden={!matches.size}>
           <h2 id="search-title" className="category-heading">Результаты поиска</h2>
           <div className="grid">
-            {rankedProducts.map(product => <ProductCard key={product.id} product={product} hidden={false} quantities={basket.quantities} onOpen={onOpen} />)}
+            {rankedProducts.map(product => <ProductCard key={product.id} product={product} hidden={false} quantities={basket.quantities} onOpen={onOpen} onAdd={addOne} />)}
           </div>
         </section> : menu?.categories.map((category) => (
           <section
@@ -466,13 +480,7 @@ export function Catalog({
               className="category-heading"
               id={"category-title-" + category.id}
             >
-              <img
-                className="category-icon"
-                src={iconPath(category.icon_svg)}
-                width={30}
-                height={30}
-                alt=""
-              />
+              <Icon className="category-icon" src={category.icon_svg} size={30} />
               <span>{category.name}</span>
             </h2>
             <div className="grid">
@@ -485,6 +493,7 @@ export function Catalog({
                     hidden={!matches.has(product.id)}
                     quantities={basket.quantities}
                     onOpen={onOpen}
+                    onAdd={addOne}
                   />
                 ))}
             </div>

@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icon";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +13,6 @@ import {
   amountRange,
   basketMeasures,
   deliveryDays,
-  iconPath,
   moneyLabel,
   resolveZone,
 } from "@/lib/menu";
@@ -75,15 +75,8 @@ export function OrderButton({ onClick }: { onClick: () => void }) {
         )}
       </span>
       <span className="order-button-label">
-        <img
-          className="order-button-icon"
-          src={iconPath("icons/shopping-basket.svg")}
-          width={20}
-          height={20}
-          alt=""
-          aria-hidden="true"
-        />
-        <span>ПОСМОТРЕТЬ ЗАКАЗ</span>
+        <Icon className="order-button-icon" src="icons/shopping-basket.svg" />
+        <span>Посмотреть заказ</span>
       </span>
       <span className="order-button-price">{moneyLabel(subtotal)}</span>
     </Button>
@@ -318,7 +311,7 @@ export function Order({
       headerAction={
         <Button type="button" variant="ghost" className="order-close" aria-label="Закрыть корзину"
           onClick={() => onOpenChange(false)}>
-          <img src={iconPath("icons/close.svg")} width={24} height={24} alt="" aria-hidden="true" />
+          <Icon src="icons/close.svg" size={24} />
         </Button>
       }
       returnFocus={document.querySelector(".order-button")}
@@ -342,7 +335,7 @@ export function Order({
             disabled={sending}
             onClick={() => setStep("cart")}
           >
-            <img src={iconPath("icons/arrow-left.svg")} alt="" aria-hidden="true" width={16} height={16} />
+            <Icon src="icons/arrow-left.svg" size={16} />
             Назад
           </Button>
         ) : undefined
@@ -591,7 +584,7 @@ export function Order({
                 {moneyLabel(zone.fee_minor)}
               </strong>
             ) : (
-              <Badge variant="secondary" className="bg-neutral-100 text-neutral-600">
+              <Badge variant="secondary" className="bg-secondary text-muted-foreground">
                 Укажите адрес
               </Badge>
             )}

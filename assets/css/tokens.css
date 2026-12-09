@@ -1,0 +1,155 @@
+/* Food delivery design system tokens: one block per theme, switched by data-theme on <html>.
+   Source: design system artifact (tokens.json v2). Components use only these semantic variables. */
+
+:root,
+[data-theme="rushnik"] {
+  color-scheme: light;
+  --bg: #fbf9f5;
+  --surface: #ffffff;
+  --surface-sunken: #f1ebe2;
+  --line: #e4dcd1;
+  --line-strong: #998b7e;
+  --ink: #1c1917;
+  --ink-muted: #5c534c;
+  --brand: #b3141b;
+  --on-hero: #ffffff;
+  --brand-strong: #1c1917;
+  --on-brand: #ffffff;
+  --brand-soft: #f3e7c9;
+  --brand-soft-ink: #6e5210;
+  --link: #b3141b;
+  --danger: #b3141b;
+  --danger-soft: #f8dcdc;
+  --danger-soft-ink: #8f1015;
+  --success: #3d6b35;
+  --success-soft: #e3eddb;
+  --success-soft-ink: #3d6b35;
+  --warning-soft: #fbecc8;
+  --warning-soft-ink: #7a4f00;
+  --info-soft: #e0ebf6;
+  --info-soft-ink: #2b5a86;
+  --focus: #1f5fa8;
+  --ornament-1: #b3141b;
+  --ornament-2: #1c1917;
+  --shadow-sm: 0 1px 2px rgba(28,25,23,0.08);
+  --shadow-lg: 0 16px 40px rgba(28,25,23,0.16);
+  --overlay: rgba(28,25,23,0.5);
+}
+
+[data-theme="gzhel"] {
+  color-scheme: light;
+  --bg: #f5f8fc;
+  --surface: #ffffff;
+  --surface-sunken: #e3ebf7;
+  --line: #d3deef;
+  --line-strong: #7d8fb3;
+  --ink: #0f2147;
+  --ink-muted: #44557a;
+  --brand: #1d4e9e;
+  --on-hero: #ffffff;
+  --brand-strong: #1d4e9e;
+  --on-brand: #ffffff;
+  --brand-soft: #fde6d8;
+  --brand-soft-ink: #a6400f;
+  --link: #1d4e9e;
+  --danger: #b3261e;
+  --danger-soft: #f9e1dc;
+  --danger-soft-ink: #a3221b;
+  --success: #2f6b3a;
+  --success-soft: #e0efe2;
+  --success-soft-ink: #2f6b3a;
+  --warning-soft: #fbecc8;
+  --warning-soft-ink: #7a4f00;
+  --info-soft: #e0ebf6;
+  --info-soft-ink: #2b5a86;
+  --focus: #c2410c;
+  --ornament-1: #1d4e9e;
+  --ornament-2: #7ea3d8;
+  --shadow-sm: 0 1px 2px rgba(15,33,71,0.08);
+  --shadow-lg: 0 16px 40px rgba(15,33,71,0.16);
+  --overlay: rgba(15,33,71,0.5);
+}
+
+[data-theme="khokhloma"] {
+  color-scheme: dark;
+  --bg: #1a1210;
+  --surface: #241915;
+  --surface-sunken: #2e221c;
+  --line: #3a2b24;
+  --line-strong: #86725f;
+  --ink: #f6ead3;
+  --ink-muted: #cdbb9d;
+  --brand: #c8321e;
+  --on-hero: #ffffff;
+  --brand-strong: #e0a526;
+  --on-brand: #1a1210;
+  --brand-soft: #3d2a10;
+  --brand-soft-ink: #f0c04e;
+  --link: #e0a526;
+  --danger: #f2867a;
+  --danger-soft: #3d1d19;
+  --danger-soft-ink: #f6a399;
+  --success: #9fd18f;
+  --success-soft: #22321e;
+  --success-soft-ink: #a9d79a;
+  --warning-soft: #3a2d12;
+  --warning-soft-ink: #f1c46a;
+  --info-soft: #1b2a3a;
+  --info-soft-ink: #9cc3ea;
+  --focus: #7fb2ee;
+  --ornament-1: #c8321e;
+  --ornament-2: #e0a526;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.55);
+  --overlay: rgba(0,0,0,0.65);
+}
+
+[data-theme="len"] {
+  color-scheme: light;
+  --bg: #fbf6ee;
+  --surface: #ffffff;
+  --surface-sunken: #f3ebdf;
+  --line: #e6dccd;
+  --line-strong: #9a8672;
+  --ink: #2a1d16;
+  --ink-muted: #6b5848;
+  --brand: #e2581c;
+  --on-hero: #ffffff;
+  --brand-strong: #b8410c;
+  --on-brand: #ffffff;
+  --brand-soft: #fde3d3;
+  --brand-soft-ink: #a63a0a;
+  --link: #b8410c;
+  --danger: #b3261e;
+  --danger-soft: #f9e1dc;
+  --danger-soft-ink: #a3221b;
+  --success: #3d6b35;
+  --success-soft: #e3eddb;
+  --success-soft-ink: #3d6b35;
+  --warning-soft: #fbecc8;
+  --warning-soft-ink: #7a4f00;
+  --info-soft: #e0ebf6;
+  --info-soft-ink: #2b5a86;
+  --focus: #1f5fa8;
+  --ornament-1: #b3261e;
+  --ornament-2: #3d6b35;
+  --shadow-sm: 0 1px 2px rgba(42,29,22,0.08);
+  --shadow-lg: 0 16px 40px rgba(42,29,22,0.16);
+  --overlay: rgba(42,29,22,0.5);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --fd-radius-sm: 6px;
+  --fd-radius-md: 10px;
+  --fd-radius-lg: 16px;
+  --fd-radius-pill: 999px;
+  --font-script: Pacifico, "Marck Script", cursive;
+}

@@ -1,0 +1,273 @@
+/* Design system layer: theme switcher, icons, hero, catalog card actions.
+   Colors come only from tokens.css, so every rule works in all four themes. */
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Icons from output/menu_delivery/icons, tinted with the current text color. */
+.ui-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon-size, 20px);
+  height: var(--icon-size, 20px);
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.catalog-search-icon {
+  color: var(--ink-muted);
+}
+
+/* Header and sticky catalog controls sit on the page background. */
+.site-header,
+.catalog-controls,
+.category-nav {
+  background: var(--bg);
+}
+.site-header {
+  border-bottom-color: var(--line);
+}
+
+/* Theme switcher: top-right corner of the header. */
+.theme-trigger {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.theme-trigger:hover,
+.theme-trigger[data-state="open"] {
+  background: var(--surface-sunken);
+}
+.theme-trigger:focus-visible,
+.theme-option:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.theme-swatch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+  transform: rotate(-45deg);
+}
+.theme-swatch i {
+  display: block;
+}
+.theme-menu.theme-menu {
+  width: 232px;
+  padding: var(--space-2);
+  border-color: var(--line);
+  border-radius: var(--fd-radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.theme-menu-title {
+  margin: var(--space-1) var(--space-2) var(--space-2);
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.theme-options {
+  display: grid;
+  gap: 2px;
+}
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border: 0;
+  border-radius: var(--fd-radius-md);
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/22px var(--font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.theme-option:hover {
+  background: var(--surface-sunken);
+}
+.theme-option[aria-pressed="true"] {
+  font-weight: 600;
+}
+.theme-option > span:not(.theme-swatch) {
+  flex: 1;
+}
+.theme-option-check {
+  color: var(--link);
+}
+
+/* Storefront hero: brand fill under the header, one ornament strip below it. */
+.catalog-intro {
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.catalog-hero {
+  padding: var(--space-6) max(20px, calc((100vw - 1280px) / 2));
+  background: var(--brand);
+  color: var(--on-hero);
+}
+.catalog-hero h1 {
+  max-width: 820px;
+  margin: 0;
+  color: var(--on-hero);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.catalog-hero h1:focus {
+  outline: none;
+}
+.catalog-intro > .fd-ornament {
+  margin-top: var(--space-2);
+}
+
+/* Catalog dish card: the whole card opens the dish, the round "+" adds it. */
+.category-section .product-card {
+  position: relative;
+  border-radius: var(--fd-radius-lg);
+}
+.category-section .product-card:hover {
+  background: var(--surface-sunken);
+}
+.product-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fd-radius-lg);
+  background: transparent;
+  cursor: pointer;
+}
+.product-open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.catalog-card-price {
+  flex-wrap: nowrap;
+}
+.product-add {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+.product-add:hover {
+  background: var(--brand-strong);
+  color: var(--on-brand);
+}
+.product-add:active {
+  transform: scale(0.97);
+}
+.product-add:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Primary pill actions follow the design system button. */
+.sheet-add,
+.order-button,
+#order-sheet .cart-continue,
+#order-sheet .checkout-submit,
+.confirmation-telegram,
+.cart-return {
+  border-radius: var(--fd-radius-pill);
+  transition: filter 0.15s, transform 0.1s;
+}
+.sheet-add:active,
+.order-button:active,
+.cart-return:active {
+  transform: scale(0.97);
+}
+.order-button:active {
+  transform: translateX(-50%) scale(0.97);
+}
+.info-card {
+  border-color: var(--line);
+  border-radius: var(--fd-radius-lg);
+  background: var(--surface);
+}
+.dish-sheet,
+.order-confirmation {
+  background: var(--surface);
+  color: var(--ink);
+}
+.order-confirmation {
+  border: 0;
+}
+
+/* Form controls: visible borders (line-strong, 3:1) on the surface color. */
+input[type="search"],
+select,
+[data-slot="input"],
+[data-slot="textarea"] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+::placeholder {
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-add,
+  .theme-trigger,
+  .sheet-add,
+  .order-button,
+  .cart-return {
+    transition: none;
+  }
+  .product-add:active,
+  .sheet-add:active,
+  .cart-return:active {
+    transform: none;
+  }
+  .order-button:active {
+    transform: translateX(-50%);
+  }
+}
+@media print {
+  .catalog-hero {
+    background: none;
+    color: #000;
+  }
+  .catalog-hero h1 {
+    color: #000;
+  }
+  .theme-trigger,
+  .catalog-intro > .fd-ornament,
+  .product-add {
+    display: none;
+  }
+}

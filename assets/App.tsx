@@ -13,6 +13,7 @@ import { OrderConfirmation } from "@/components/order-confirmation";
 import type { OrderReceipt } from "@/lib/order-receipt";
 import { InformationPages } from "@/components/information-pages";
 import { useHeader } from "@/hooks/use-header";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { BasketProvider } from "@/state/basket";
 import { menuPath } from "@/lib/menu";
 import type { Menu, Product, Route } from "@/lib/types";
@@ -23,7 +24,6 @@ const routeLabels = {
   catalog: "Меню",
   delivery: information.delivery.title,
   faq: information.questions.title,
-  login: "Вход",
 };
 function readRoute(): Route {
   const hash = location.hash.slice(1);
@@ -133,22 +133,7 @@ function Shop() {
               </Button>
             ))}
           </nav>
-          <Button asChild variant="ghost">
-            <a
-              className="account-link"
-              href="#login"
-              aria-label="Войти в личный кабинет"
-              title="Войти в личный кабинет"
-              aria-current={route === "login" ? "page" : undefined}
-            >
-              <img
-                src="/output/menu_delivery/icons/account.svg"
-                width={24}
-                height={24}
-                alt=""
-              />
-            </a>
-          </Button>
+          <ThemeSwitcher />
         </div>
       </header>
       <div
@@ -156,8 +141,10 @@ function Shop() {
         id="catalog-intro"
         hidden={route !== "catalog"}
       >
-        <h1 tabIndex={-1}>{siteTitle}</h1>
-
+        <div className="catalog-hero">
+          <h1 tabIndex={-1}>{siteTitle}</h1>
+        </div>
+        <div className="fd-ornament fd-ornament-sm" role="presentation" />
       </div>
       <main id="main-content">
         <Catalog

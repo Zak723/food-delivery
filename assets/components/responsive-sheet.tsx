@@ -1,5 +1,5 @@
+import { Icon } from "@/components/icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { iconPath } from "@/lib/menu";
 import { useSwipeToDismiss } from "@/hooks/use-swipe-to-dismiss";
 import {
   Sheet,
@@ -71,7 +71,7 @@ export function ResponsiveSheet({
               ? returnFocus
               : [
                   ...document.querySelectorAll<HTMLElement>(
-                    ".grid>article:not([hidden])",
+                    ".grid>article:not([hidden]) .product-open",
                   ),
                 ].find((node) => node.getClientRects().length) ||
                 document.querySelector<HTMLElement>(
@@ -82,7 +82,7 @@ export function ResponsiveSheet({
       >
         {id === "dish-sheet" && (
           <SheetClose className="sheet-close dish-photo-close" aria-label="Закрыть блюдо">
-            <img src={iconPath("icons/close.svg")} alt="" width={20} height={20} />
+            <Icon src="icons/close.svg" />
           </SheetClose>
         )}
         {back && <div className="sheet-top">{back}{headerAction}</div>}

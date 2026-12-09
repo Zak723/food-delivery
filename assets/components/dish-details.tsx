@@ -151,7 +151,7 @@ export function DishDetails({
               onClose();
             }}
           >
-            <span>{inBasket ? "Сохранить" : "Добавить"}</span>
+            <span>{inBasket ? "Сохранить" : "В корзину"}</span>
             <span aria-hidden="true">·</span>
             <span id="sheet-price">
               {moneyLabel(variant.price_minor * quantity)}

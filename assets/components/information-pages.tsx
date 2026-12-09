@@ -5,9 +5,6 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import type { Route } from "@/lib/types";
 import information from "@/content/information.json";
@@ -65,44 +62,6 @@ export function InformationPages({ route }: { route: Route }) {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </section>
-      <section
-        id="login-page"
-        className="site-page login-page"
-        data-page="login"
-        hidden={route !== "login"}
-        aria-labelledby="login-title"
-      >
-        <Card className="login-card">
-          <h1 id="login-title" tabIndex={-1}>
-            Вход в личный кабинет
-          </h1>
-          <p id="login-availability">
-            Вход скоро появится. Пока можно оформить заказ без регистрации!
-          </p>
-{/*          <form
-            className="login-form"
-            aria-label="Форма входа"
-            onSubmit={(event) => event.preventDefault()}
-          >
-            <Label htmlFor="login-phone">Номер телефона</Label>
-            <Input
-              id="login-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="+357"
-              aria-describedby="login-availability"
-            />
-            <Button type="submit" disabled>
-              Получить код
-            </Button>
-          </form>*/}
-          <a className="login-return" href="#catalog">
-            Вернуться в меню
-          </a>
-        </Card>
       </section>
     </>
   );

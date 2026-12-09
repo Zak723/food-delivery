@@ -1,39 +1,36 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./tokens.css";
+@import "./ornament.css";
 
+/* Tailwind dark: variants follow the dark theme, not the OS setting. */
+@custom-variant dark (&:where([data-theme="khokhloma"], [data-theme="khokhloma"] *));
+
+/* shadcn/ui variables mapped onto the design system tokens (tokens.css). */
 @theme inline {
   --font-sans: "Geist Variable", system-ui, sans-serif;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--foreground);
-  --color-popover: var(--card);
-  --color-popover-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: #fff;
-  --color-secondary: #e8f0eb;
-  --color-secondary-foreground: #294d30;
-  --color-muted: #f3f5f3;
-  --color-muted-foreground: #50655d;
-  --color-accent: #e8f0eb;
-  --color-accent-foreground: #294d30;
-  --color-destructive: #a12f22;
-  --color-border: var(--border);
-  --color-input: #9baea7;
-  --color-ring: #749452;
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-}
-
-:root {
-  --background: #f5f7f5;
-  --foreground: #1e302c;
-  --card: #fff;
-  --primary: #386641;
-  --border: oklch(0.922 0 0);
-  --radius: 0.625rem;
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--brand-strong);
+  --color-primary-foreground: var(--on-brand);
+  --color-secondary: var(--surface-sunken);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface-sunken);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--surface-sunken);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--line-strong);
+  --color-ring: var(--focus);
+  --radius-sm: var(--fd-radius-sm);
+  --radius-md: var(--fd-radius-md);
+  --radius-lg: var(--fd-radius-lg);
+  --radius-xl: calc(var(--fd-radius-lg) * 1.25);
 }
 
 @layer base {
