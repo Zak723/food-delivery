@@ -147,6 +147,11 @@ html {
 .variant-choice>span {
   min-width:0;
   overflow-wrap:anywhere;
+  font-size:15px;
+  font-weight:700;
+}
+.variant-choice>span>small {
+  font-weight:400;
 }
 .variant-choice>.variant-price {
   font-size:15px;
