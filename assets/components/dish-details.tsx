@@ -162,8 +162,7 @@ export function DishDetails({
     >
       <p className="dish-description">{product.description}</p>
       {product.variants.length === 1 && <div className="dish-ingredients">
-        <h3>Типовой состав</h3>
-        <p>{product.ingredient_estimate?.items.length ? product.ingredient_estimate.items.join(", ") : "Состав уточняется у кухни."}</p>
+        <p><span className="dish-ingredients-label">Состав:</span> {product.ingredient_estimate?.items.length ? product.ingredient_estimate.items.join(", ") : "уточняется у кухни."}</p>
       </div>}
       {product.variants.length > 1 ? (
         <fieldset className="sheet-options">
