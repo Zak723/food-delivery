@@ -157,7 +157,8 @@ html {
   font-weight:700;
 }
 .variant-choice>span>small,#dish-sheet .variant-row>span>small {
-  font-weight:400;
+  font-size:14px;
+  font-weight:600;
 }
 .variant-choice>.variant-price,#dish-sheet .variant-row>.variant-price {
   font-size:18px;

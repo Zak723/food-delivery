@@ -11316,7 +11316,11 @@
           "id": "prd_edb371cb1ac7_v1",
           "name": "Капуста",
           "price_minor": 120,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11375,7 +11379,11 @@
           "id": "prd_edb371cb1ac7_v2",
           "name": "Шпинат и сыр",
           "price_minor": 150,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11442,7 +11450,11 @@
           "id": "prd_edb371cb1ac7_v3",
           "name": "Банан и шоколад",
           "price_minor": 120,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11526,7 +11538,11 @@
           "id": "prd_edb371cb1ac7_v4",
           "name": "Курага и сыр",
           "price_minor": 120,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11608,7 +11624,11 @@
           "id": "prd_edb371cb1ac7_v5",
           "name": "Творог с изюмом",
           "price_minor": 100,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11690,7 +11710,11 @@
           "id": "prd_edb371cb1ac7_v6",
           "name": "Курица и грибы",
           "price_minor": 150,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11749,7 +11773,11 @@
           "id": "prd_edb371cb1ac7_v7",
           "name": "Грибы",
           "price_minor": 120,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11808,7 +11836,11 @@
           "id": "prd_edb371cb1ac7_v8",
           "name": "Мясо",
           "price_minor": 150,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11867,7 +11899,11 @@
           "id": "prd_edb371cb1ac7_v9",
           "name": "Яблоко",
           "price_minor": 100,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11926,7 +11962,11 @@
           "id": "prd_edb371cb1ac7_v10",
           "name": "Абрикос",
           "price_minor": 100,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -11985,7 +12025,11 @@
           "id": "prd_edb371cb1ac7_v11",
           "name": "Вишня",
           "price_minor": 100,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -12044,7 +12088,11 @@
           "id": "prd_edb371cb1ac7_v12",
           "name": "Курица и сыр",
           "price_minor": 150,
-          "portion": null,
+          "portion": {
+            "min": 1,
+            "max": 1,
+            "unit": "piece"
+          },
           "allergen_estimate": {
             "status": "unconfirmed",
             "reviewed_on": "2026-12-01",
@@ -12118,9 +12166,7 @@
       "image_url": "photos/dish-borsch-1.jpg",
       "availability": null,
       "publication_status": "draft",
-      "review_flags": [
-        "portion_missing"
-      ],
+      "review_flags": [],
       "allergen_estimate": {
         "status": "unconfirmed",
         "scope": "union_of_variants",
@@ -35697,7 +35743,7 @@
     "Для единиц и объёма не применялось наследование от соседних строк или вариантов.",
     "Одинаковая сосиска в тесте со страниц 7 и 17 объединена в одну карточку с двумя категориями.",
     "Две позиции тыквенного кекса сохранены раздельно до подтверждения фасовки.",
-    "Пирожки и блины с начинками не получили штучную единицу автоматически: она не указана в источнике.",
+    "Пирожки с начинками не получили штучную единицу автоматически: она не указана в источнике. Блинам с начинкой единица 1 шт. указана владельцем.",
     "Наличие, рецептуры, аллергены, фото и актуальность цен требуют подтверждения владельца.",
     "Краткие описания написаны для каталога в домашнем тоне; это не полный состав. Исходные описания сохранены в source_description."
   ],
