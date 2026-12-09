@@ -110,6 +110,10 @@ html {
   margin:0;
   padding-right:8px;
 }
+#dish-sheet .sheet-body h2 {
+  font-size:28px;
+  line-height:1.25;
+}
 .sheet-body .meta {
   padding-top:0px;
 }
@@ -149,14 +153,14 @@ html {
   overflow-wrap:anywhere;
 }
 .variant-choice>span,#dish-sheet .variant-row>span {
-  font-size:16px;
+  font-size:18px;
   font-weight:700;
 }
 .variant-choice>span>small,#dish-sheet .variant-row>span>small {
   font-weight:400;
 }
 .variant-choice>.variant-price,#dish-sheet .variant-row>.variant-price {
-  font-size:16px;
+  font-size:18px;
   grid-column:2;
   grid-row:1;
 }
@@ -453,6 +457,9 @@ html.sheet-open .order-button {
   }
   .sheet-body h2 {
     font-size:22px;
+  }
+  #dish-sheet .sheet-body h2 {
+    font-size:26px;
   }
 }
 @keyframes sheet-from-right {
