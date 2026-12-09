@@ -21,9 +21,8 @@ import {
 import { useBasket } from "@/state/basket";
 import type { Menu, Product } from "@/lib/types";
 import { DishPhoto } from "./dish-photo";
+import { normalize, searchEntry, searchRanked } from "@/lib/search";
 
-const normalize = (text: string) =>
-  text.toLocaleLowerCase("ru").replaceAll("ё", "е");
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -140,11 +139,10 @@ export function Catalog({
       new Map(
         menu?.products.map((product) => [
           product.id,
-          {
-            name: normalize(product.name),
-            variants: normalize(product.variants.map(v => v.name).join(" ")),
-            description: normalize(product.description),
-            details: normalize([
+          searchEntry([
+            product.name,
+            product.variants.map((v) => v.name).join(" "),
+            [
               ...product.variants.map(
                 (v) =>
                   `${v.name} ${portionLabel(v.portion)} ${allergenLabel(v, menu)}`,
@@ -154,19 +152,18 @@ export function Catalog({
               ...product.category_ids.map(
                 (id) => menu.categories.find((c) => c.id === id)?.name,
               ),
-            ].join(" ")),
-          },
+            ].join(" "),
+            product.description,
+          ]),
         ]),
       ),
     [menu],
   );
   const rankedProducts = useMemo(
-    () => (menu?.products || []).map(product => {
-      const fields = index.get(product.id)!;
-      const rank = fields.name.includes(search) ? 0 : fields.variants.includes(search) ? 1
-        : fields.details.includes(search) ? 2 : fields.description.includes(search) ? 3 : Infinity;
-      return { product, rank };
-    }).filter(row => Number.isFinite(row.rank)).sort((a, b) => a.rank - b.rank).map(row => row.product),
+    () =>
+      search
+        ? searchRanked(search, menu?.products || [], (product) => index.get(product.id)!)
+        : menu?.products || [],
     [menu, index, search],
   );
   const matches = useMemo(() => new Set(rankedProducts.map(p => p.id)), [rankedProducts]);
@@ -200,10 +197,18 @@ export function Catalog({
       const node = strip.current!;
       const a = tab.getBoundingClientRect(),
         r = node.getBoundingClientRect();
-      if (a.left < r.left + 8)
-        node.scrollBy({ left: a.left - r.left - 8, behavior: "instant" });
-      else if (a.right > r.right - 8)
-        node.scrollBy({ left: a.right - r.right + 8, behavior: "instant" });
+      // The arrows float over the strip's edges: keep the tab clear of them.
+      const nav = node.parentElement!;
+      const arrowWidth = (selector: string) =>
+        nav.querySelector<HTMLElement>(selector)?.offsetWidth || 0;
+      const left = r.left + 8 + (node.scrollLeft > 0 ? arrowWidth(".category-prev") : 0);
+      const right =
+        r.right - 8 -
+        (node.scrollLeft + node.clientWidth < node.scrollWidth - 2 ? arrowWidth(".category-next") : 0);
+      if (a.left < left)
+        node.scrollBy({ left: a.left - left, behavior: "instant" });
+      else if (a.right > right)
+        node.scrollBy({ left: a.right - right, behavior: "instant" });
       updateArrows();
     },
     [updateArrows],
