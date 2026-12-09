@@ -17,7 +17,6 @@ export function DishPhoto({ product, context }: {
         loading={context === "details" ? "eager" : "lazy"}
         decoding="async"
       />
-      {context === "basket" && <figcaption>Пример подачи</figcaption>}
     </figure>
   );
 }

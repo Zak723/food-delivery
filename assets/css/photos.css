@@ -12,17 +12,6 @@
   border-radius:12px;
   background:#f0f4f1;
 }
-.dish-photo figcaption {
-  position:absolute;
-  bottom:8px;
-  right:8px;
-  padding:3px 7px;
-  border-radius:6px;
-  background:#fffef0ed;
-  color:#345349;
-  font-size:11px;
-  line-height:1.4;
-}
 .dish-photo--catalog {
   margin-inline:0;
 }
@@ -63,15 +52,17 @@
   aspect-ratio:1;
   border-radius:8px;
 }
-.dish-photo--basket figcaption {
-  position:static;
-  padding:3px 0 0;
-  background:none;
-  text-align:center;
-  font-size:10px;
-}
 @media(max-width:380px) {
   .cart-item-info { gap:8px; }
   .dish-photo--basket { flex-basis:48px; }
   .dish-photo--basket img { width:48px; height:48px; }
 }
+
+#dish-sheet > .dish-photo-close {
+  top:12px;
+  right:12px;
+  z-index:2;
+  background:#fff;
+  box-shadow:0 2px 8px #123e3626;
+}
+.dish-photo-close img { width:20px; height:20px; }

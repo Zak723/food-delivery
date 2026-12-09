@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { iconPath } from "@/lib/menu";
 import { useSwipeToDismiss } from "@/hooks/use-swipe-to-dismiss";
 import {
   Sheet,
   SheetContent,
+  SheetClose,
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
@@ -78,6 +80,11 @@ export function ResponsiveSheet({
           target?.focus({ preventScroll: true });
         }}
       >
+        {id === "dish-sheet" && (
+          <SheetClose className="sheet-close dish-photo-close" aria-label="Закрыть блюдо">
+            <img src={iconPath("icons/close.svg")} alt="" width={20} height={20} />
+          </SheetClose>
+        )}
         {back && <div className="sheet-top">{back}{headerAction}</div>}
         <div
           className={`sheet-body ${id === "order-sheet" ? "order-content" : ""}`}
