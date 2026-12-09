@@ -9,5 +9,6 @@ import "./css/cart.css";
 import "./css/site.css";
 import "./css/components.css";
 import "./css/confirmation.css";
+import "./css/photos.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

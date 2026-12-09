@@ -222,16 +222,6 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
   margin:6px 0;
   font-size:14px;
 }
-.research-sources {
-  margin-top:28px;
-}
-.research-sources li {
-  display:block;
-  font-size:14px;
-}
-.research-sources a {
-  overflow-wrap:anywhere;
-}
 .allergen-text {
   display:block;
   font-size:12px;
@@ -247,7 +237,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible {
   display:none;
 }
 .dish-description {
-  font-size:13px;
+  font-size:14px;
   line-height:1.5;
   color:#50655d;
   margin:8px 0 16px;

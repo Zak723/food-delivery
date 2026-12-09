@@ -10,7 +10,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
 import {
   allergenLabel,
   iconPath,
@@ -20,6 +20,7 @@ import {
 } from "@/lib/menu";
 import { useBasket } from "@/state/basket";
 import type { Menu, Product } from "@/lib/types";
+import { DishPhoto } from "./dish-photo";
 
 const normalize = (text: string) =>
   text.toLocaleLowerCase("ru").replaceAll("ё", "е");
@@ -37,6 +38,19 @@ const ProductCard = memo(function ProductCard({
   quantities: Map<string, number>;
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
 }) {
+  const minimumPrice = Math.min(...product.variants.map(variant => variant.price_minor));
+  const firstPrice = product.variants[0].price_minor;
+  const pricesDiffer = product.variants.some(variant => variant.price_minor !== firstPrice);
+  const quantity = product.variants.reduce((total, variant) => total + (quantities.get(variant.id) || 0), 0);
+  const selectedVariantId = product.variants.find(variant => (quantities.get(variant.id) || 0) > 0)?.id;
+  const variantCount = product.variants.length;
+  const variantWord = new Intl.PluralRules("ru").select(variantCount);
+  const ingredients = product.ingredient_estimate?.items.join(", ");
+  const summary = variantCount > 1
+    ? `(${variantCount} ${{ zero: "вариантов", one: "вариант", two: "варианта", few: "варианта", many: "вариантов", other: "варианта" }[variantWord]})`
+    : ingredients
+      ? ingredients[0].toLocaleUpperCase("ru") + ingredients.slice(1)
+      : "Состав уточняется";
   return (
     <Card asChild className="product-card gap-4">
       <article
@@ -47,13 +61,7 @@ const ProductCard = memo(function ProductCard({
         role="button"
         aria-haspopup="dialog"
         aria-label={"Открыть блюдо: " + product.name}
-        onClick={(event) => {
-          const row =
-            event.target instanceof Element
-              ? event.target.closest<HTMLElement>(".variant-row[data-variant-id]")
-              : null;
-          onOpen(product, event.currentTarget, row?.dataset.variantId);
-        }}
+        onClick={(event) => onOpen(product, event.currentTarget)}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
@@ -61,56 +69,20 @@ const ProductCard = memo(function ProductCard({
           }
         }}
       >
-        <CardHeader className="gap-0">
+        <DishPhoto product={product} context="catalog" />
+        <CardHeader className="catalog-card-heading">
           <h2>{product.name}</h2>
-        </CardHeader>
-        <CardContent>
-          <ul>
-            {product.variants.map((variant) => {
-              const quantity = quantities.get(variant.id) || 0;
-              return (
-                <li
-                  className="variant-row"
-                  key={variant.id}
-                  data-variant-id={variant.id}
-                >
-                  <span>
-                    {variant.name}
-                    <small
-                      className={
-                        !variant.portion || variant.portion.unit === "serving"
-                          ? "portion-missing"
-                          : ""
-                      }
-                    >
-                      {portionLabel(variant.portion)}
-                    </small>
-                  </span>
-                  <div className="variant-price">
-                    <b>{moneyLabel(variant.price_minor)}</b>
-                    <Badge
-                      className="cart-badge"
-                      data-variant-id={variant.id}
-                      hidden={!quantity}
-                      aria-label={"В корзине: " + quantity}
-                    >
-                      {quantity || ""}
-                    </Badge>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="flags">
-            {product.review_flags
-              .filter((flag) => reviewLabels[flag])
-              .map((flag) => (
-                <span className="flag" key={flag}>
-                  {reviewLabels[flag]}
-                </span>
-              ))}
+          <p className="catalog-card-summary" title={variantCount > 1 ? summary : `Типовой состав: ${summary}`}>
+            {summary}
+          </p>
+          <div className="catalog-card-price">
+            <b>{pricesDiffer ? "от " : ""}{moneyLabel(pricesDiffer ? minimumPrice : firstPrice)}</b>
+            <Badge className="cart-badge" data-variant-id={selectedVariantId}
+              hidden={!quantity} aria-label={"В корзине: " + quantity}>
+              {quantity || ""}
+            </Badge>
           </div>
-        </CardContent>
+        </CardHeader>
       </article>
     </Card>
   );
@@ -160,6 +132,7 @@ export function Catalog({
                   `${v.name} ${portionLabel(v.portion)} ${allergenLabel(v, menu)}`,
               ),
               ...product.review_flags.map((flag) => reviewLabels[flag] || ""),
+              ...(product.ingredient_estimate?.items || []),
               ...product.category_ids.map(
                 (id) => menu.categories.find((c) => c.id === id)?.name,
               ),

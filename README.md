@@ -403,3 +403,19 @@ Webhook: `POST /api/telegram/webhook`, проверяет
 Официальные справочники: [Telegram Bot API](https://core.telegram.org/bots/api),
 [привязка через start-ссылку](https://core.telegram.org/bots/features#deep-linking),
 [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+
+### Фотографии блюд
+
+Собственные фотографии и замены указываются в `source/local_dish_photos.json`; они имеют приоритет при сборке меню. Пути задаются относительно `output/menu_delivery/`, например `photos/dish-borsch-1.jpg`. Для одной фотографии без отдельной миниатюры укажите одинаковый путь в `image_url` и `image_small_url`. `menu.json` — результат генерации, поэтому постоянные замены сохраняйте в исходном реестре.
+
+`default_photo` в этом реестре задаёт одну фотографию для всех блюд и имеет приоритет над индивидуальными заменами. Сейчас это фото борща. `python scripts/prepare_photos.py --local-only` создаёт квадратную WebP-миниатюру по `image_small_width`; она используется в каталоге и корзине, а крупный оригинал — в попапе. Затем выполните `python scripts/build_menu.py`.
+
+Фотографии с Wikimedia Commons используются только с CC0 или статусом Public Domain, без обязательной атрибуции. Реестр источников, оригинальных размеров, контрольных сумм и соответствий блюдам: `source/dish_photos.json`. Это иллюстрации; в корзине они подписаны «Пример подачи». Некоторые близкие рецепты используют один снимок.
+
+Оригиналы скачаны в `.local/dish-photo-originals/` с именами `dish-<ID>.jpg` (либо исходное расширение). Они остаются локально и не входят в Git, ZIP или публикацию. Копии для сайта находятся в `output/menu_delivery/photos/`: `dish-<ID>-480.webp` и `dish-<ID>-1200.webp`. Сайт не обращается к Wikimedia при просмотре.
+
+Для восстановления оригиналов по реестру: `node scripts/download_photos.mjs`. Для повторной подготовки WebP нужен Python с Pillow: `python scripts/prepare_photos.py`, затем `python scripts/build_menu.py`. Обычная сборка `npm run build` использует готовые локальные WebP.
+
+### Типовой состав блюд
+
+`scripts/menu_ingredients.py` содержит редакционные списки по названиям и типам блюд и несколько примеров, проверенных по опубликованным рецептам. Они записываются в `ingredient_estimate` со статусом `unconfirmed` и `complete: false`; подтверждённое поле `ingredients` остаётся `null`. Источники и неоднозначные названия перечислены в `output/menu_delivery/ingredients_research.json`. Эти списки не заменяют рецептуру кухни и не подтверждают отсутствие аллергенов. В каталоге для нескольких вариантов показывается их количество, а для одного — типовой состав либо «Состав уточняется». После изменения списков выполните `python scripts/build_menu.py`.

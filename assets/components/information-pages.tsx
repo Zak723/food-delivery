@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Accordion,
   AccordionItem,
@@ -12,24 +12,8 @@ import { Card } from "@/components/ui/card";
 import type { Route } from "@/lib/types";
 import information from "@/content/information.json";
 
-export function InformationPages({
-  route,
-  hash,
-}: {
-  route: Route;
-  hash: string;
-}) {
+export function InformationPages({ route }: { route: Route }) {
   const [expanded, setExpanded] = useState<string[]>([]);
-  useEffect(() => {
-    if (hash !== "#research-sources") return;
-    setExpanded((values) => [...new Set([...values, "sources"])]);
-    const frame = requestAnimationFrame(() =>
-      document
-        .getElementById("research-sources")
-        ?.scrollIntoView({ block: "start", behavior: "instant" }),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, [hash]);
   return (
     <>
       <section
@@ -75,29 +59,9 @@ export function InformationPages({
               <p>{information.allergens.disclaimer}</p>
               <p>{information.allergens.notice}</p>
               <p>
-                <a href="#research-sources">{information.allergens.sources_link_label}</a> · Обновлено{" "}
+                Обновлено{" "}
                 {new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(new Date(information.allergens.updated_on + "T12:00:00Z"))}
               </p>
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem
-            value="sources"
-            id="research-sources"
-            className="research-sources"
-          >
-            <AccordionTrigger>
-              {information.allergens.sources_heading}
-            </AccordionTrigger>
-            <AccordionContent>
-              <p>{information.allergens.sources_intro}</p>
-              <ul>
-                {information.allergens.sources.map(source => (
-                  <li key={source.id}>
-                    <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
-                    <small>{source.scope}</small>
-                  </li>
-                ))}
-              </ul>
             </AccordionContent>
           </AccordionItem>
         </Accordion>

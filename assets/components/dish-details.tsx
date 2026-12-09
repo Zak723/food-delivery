@@ -5,9 +5,9 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
+import { DishPhoto } from "./dish-photo";
 import {
   allergenLabel,
-  iconPath,
   moneyLabel,
   portionLabel,
   reviewLabels,
@@ -104,6 +104,7 @@ export function DishDetails({
         if (!open) onClose();
       }}
       title={product.name}
+      beforeTitle={<DishPhoto product={product} context="details" />}
       swipeToClose
       returnFocus={openingCard}
       footer={
@@ -159,22 +160,11 @@ export function DishDetails({
         </div>
       }
     >
-      <div className="meta">
-        {product.category_ids.map((id) => {
-          const category = menu.categories.find((c) => c.id === id)!;
-          return (
-            <span className="category-label" key={id}>
-              <img
-                className="category-icon"
-                src={iconPath(category.icon_svg)}
-                alt=""
-              />
-              <span>{category.name}</span>
-            </span>
-          );
-        })}
-      </div>
       <p className="dish-description">{product.description}</p>
+      {product.variants.length === 1 && <div className="dish-ingredients">
+        <h3>Типовой состав</h3>
+        <p>{product.ingredient_estimate?.items.length ? product.ingredient_estimate.items.join(", ") : "Состав уточняется у кухни."}</p>
+      </div>}
       {product.variants.length > 1 ? (
         <fieldset className="sheet-options">
           <legend>Выберите вариант</legend>

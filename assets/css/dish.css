@@ -107,7 +107,7 @@ html {
 .sheet-body h2 {
   font-size:24px;
   line-height:1.3;
-  margin:10px 0 0;
+  margin:0;
   padding-right:8px;
 }
 .sheet-body .meta {
@@ -194,6 +194,9 @@ html {
 .dish-notes input::placeholder {
   color:#767676;
 }
+.dish-ingredients { margin: 0 0 16px; }
+.dish-ingredients h3 { margin: 0 0 6px; font-size: 15px; }
+.dish-ingredients p { margin: 0; font-size: 14px; line-height: 1.5; color: #50655D; }
 .dish-notes-hint {
   margin:8px 0 0;
   color:#50655d;

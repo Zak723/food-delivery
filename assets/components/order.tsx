@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
 import { CartItemNotes } from "./cart-item-notes";
+import { DishPhoto } from "./dish-photo";
 import { useBasket } from "@/state/basket";
 import {
   addressWords,
@@ -404,6 +405,8 @@ export function Order({
               key={basket.itemKey(item)}
             >
               <div className="cart-item-info">
+                <DishPhoto product={products.find(product => product.id === item.product_id)} context="basket" />
+                <div className="cart-item-description">
                 <h3>{item.product_name}</h3>
                 {item.variant_name !== "Порция" && <p>{item.variant_name}</p>}
                 <small>
@@ -416,6 +419,7 @@ export function Order({
                       )
                     : "Фасовка не указана"}
                 </small>
+                </div>
               </div>
               <div className="cart-item-right">
                 <b

@@ -12,6 +12,7 @@ export function ResponsiveSheet({
   onOpenChange,
   id,
   title,
+  beforeTitle,
   children,
   footer,
   back,
@@ -25,6 +26,7 @@ export function ResponsiveSheet({
   onOpenChange: (open: boolean) => void;
   id: string;
   title: string;
+  beforeTitle?: ReactNode;
   children: ReactNode;
   footer: ReactNode;
   back?: ReactNode;
@@ -81,6 +83,7 @@ export function ResponsiveSheet({
           className={`sheet-body ${id === "order-sheet" ? "order-content" : ""}`}
           ref={body}
         >
+          {beforeTitle}
           <SheetTitle
             id={id === "order-sheet" ? "order-title" : "sheet-title"}
             ref={heading}

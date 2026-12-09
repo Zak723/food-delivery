@@ -427,6 +427,34 @@ for category in menu['categories']:category['icon_svg']='icons/'+category['id']+
 enrich(menu)
 from menu_descriptions import add_descriptions
 add_descriptions(menu)
+from menu_ingredients import add_ingredients
+add_ingredients(menu, OUT)
+photo_manifest = ROOT/'source/dish_photos.json'
+if photo_manifest.exists():
+    photos = json.loads(photo_manifest.read_text(encoding='utf-8'))['photos']
+    for product in products:
+        photo = photos.get(product['id'])
+        if photo:
+            assert photo['license'] in ['CC0', 'Public domain'], photo['license']
+            for key in ['image_url', 'image_small_url']:
+                assert (OUT/photo[key]).is_file(), photo[key]
+                product[key] = photo[key]
+            product['image_alt'] = product['name'] + ' — пример подачи'
+            product['image_width'] = photo['image_width']
+            product['image_small_width'] = photo['image_small_width']
+local_photo_manifest = ROOT/'source/local_dish_photos.json'
+if local_photo_manifest.exists():
+    local_photo_data = json.loads(local_photo_manifest.read_text(encoding='utf-8'))
+    local_photos = local_photo_data['photos']
+    for product in products:
+        photo = local_photo_data.get('default_photo') or local_photos.get(product['id'])
+        if photo:
+            for key in ['image_url', 'image_small_url']:
+                assert (OUT/photo[key]).is_file(), photo[key]
+                product[key] = photo[key]
+            product['image_width'] = photo['image_width']
+            product['image_small_width'] = photo['image_small_width']
+            product['image_alt'] = photo.get('image_alt', product['name'] + ' — пример подачи')
 write_research(OUT,menu)
 (OUT/'menu.json').write_text(json.dumps(menu,ensure_ascii=False,indent=2),encoding='utf-8')
 
@@ -502,7 +530,9 @@ description_origin=editorial; исходные описания из PDF сох�
 '''
 report+=f'\nОБНОВЛЕНИЕ {research_date}: АЛЛЕРГЕНЫ\nДобавлены предварительные оценки для каждой позиции и отображение в каталоге.\nПодробности: ALLERGENS.txt и allergen_research.json.\nПоле allergens остаётся null: кухня состав не подтвердила. Оценки в allergen_estimate.\nВсе оценки unconfirmed, complete=false; cross_contact=null.\nПустой список оценок не означает отсутствие аллергенов.\n'
 (OUT/'README.txt').write_text(report,encoding='utf-8-sig')
-(OUT/'review.json').write_text(json.dumps({'summary':stats,'global_missing':['ingredients','allergens','availability','images','merchant_name','confirmed_price_date'],'items':[{'product_id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'flags':p['review_flags']} for p in products if p['review_flags']]},ensure_ascii=False,indent=2),encoding='utf-8')
+global_missing=['ingredients','allergens','availability','merchant_name','confirmed_price_date']
+if any(not product['image_url'] for product in products): global_missing.append('images')
+(OUT/'review.json').write_text(json.dumps({'summary':stats,'global_missing':global_missing,'items':[{'product_id':p['id'],'name':p['name'],'source_pages':p['source_pages'],'flags':p['review_flags']} for p in products if p['review_flags']]},ensure_ascii=False,indent=2),encoding='utf-8')
 
 # Structural validation independent of the viewer.
 saved=json.loads((OUT/'menu.json').read_text(encoding='utf-8'))

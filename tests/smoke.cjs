@@ -116,9 +116,6 @@ const { chromium } = require('playwright');
     await page.locator('#faq-page').waitFor({ state: 'visible' });
     assert.deepEqual(await page.locator('#faq-page .menu-information ol>li').allTextContents(), information.questions.items);
     await page.locator('.allergen-notice').getByRole('button').click();
-    await page.locator('.allergen-notice a[href="#research-sources"]').click();
-    await page.waitForFunction(() => document.querySelector('#research-sources').dataset.state === 'open');
-    assert.deepEqual(await page.locator('#research-sources li a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href'))), information.allergens.sources.map(source => source.url));
     assert.equal(await page.locator('.allergen-notice p').first().innerText(), information.allergens.disclaimer);
     assert.equal(await navigation.locator('[aria-current="page"]').innerText(), information.questions.title);
     await page.getByRole('link', { name: 'Войти в личный кабинет', exact: true }).click();
@@ -228,6 +225,17 @@ const { chromium } = require('playwright');
       return norm(product.name).includes('творог') ? 0 : product.variants.some(v => norm(v.name).includes('творог')) ? 1 : 2;
     });
     assert.deepEqual(ranks, [...ranks].sort((a,b) => a-b));
+    assert.equal(await page.locator('.product-card .variant-row').count(), 0);
+    for (const [name, expected] of [['Борщ', '9,00 €'], ['Солянка', '11,00 €'], ['Блины с начинкой', 'от 1,00 €']]) {
+      await page.locator('#q').fill(name);
+      const card = page.locator('#search-results .product-card').filter({ has: page.getByRole('heading', { name, exact: true }) });
+      assert.equal((await card.locator('.catalog-card-price b').innerText()).replace(/\s/g, ' '), expected.replace(/\s/g, ' '));
+      const summary = await card.locator('.catalog-card-summary').innerText();
+      if (name === 'Солянка') assert.equal(summary, '(2 варианта)');
+      if (name === 'Блины с начинкой') assert.equal(summary, '(12 вариантов)');
+      if (name === 'Борщ') assert.match(summary, /свёкла.*капуста/i);
+      assert.equal(await card.locator('button').count(), 0);
+    }
     const clearSearch = page.getByRole('button', { name: 'Очистить поиск', exact: true });
     const clearBounds = await clearSearch.boundingBox();
     assert.equal(clearBounds.width >= 44 && clearBounds.height >= 44, true);
@@ -261,6 +269,12 @@ const { chromium } = require('playwright');
       const sheet = page.locator('#dish-sheet');
       assert.equal(await page.locator('.order-button').isHidden(), true);
       assert.equal(await sheet.locator('.dish-description').isVisible(), true);
+      const photo = sheet.locator('.dish-photo img');
+      if (await card.locator('.dish-photo img').count()) {
+        await photo.evaluate(image => image.decode());
+        assert.equal(await photo.evaluate(image => image.naturalWidth > 0), true);
+        assert.match(await photo.getAttribute('alt'), /пример подачи/);
+      }
       assert.equal(await sheet.locator('.allergen-text:visible').count() > 0, true);
       if (variant !== null) await sheet.getByRole('radio').nth(variant).check();
       if (quantity > 1) {
@@ -321,6 +335,11 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#q').inputValue(), 'Пюре');
     await page.locator('.order-button').click();
     const order = page.locator('#order-sheet');
+    assert.equal(await order.locator('.cart-item').filter({ has: page.getByRole('heading', { name: 'Солянка', exact: true }) }).locator('.dish-photo img').count(), 1);
+    for (const image of await order.locator('.dish-photo img').all()) {
+      await image.evaluate(node => node.decode());
+      assert.equal(await image.evaluate(node => node.naturalWidth > 0), true);
+    }
     assert.equal(await order.locator('.cart-volume').innerText(), '2 л');
     assert.equal(await order.locator('.cart-weight').innerText(), '1 кг');
     const puree = order.locator('.cart-item').filter({ has: page.getByRole('heading', { name: 'Пюре', exact: true }) });
@@ -863,7 +882,7 @@ const { chromium } = require('playwright');
     await page.locator('#catalog-error').waitFor({ state: 'visible' });
     assert.match(await page.locator('#catalog-error').innerText(), /Не удалось загрузить меню/);
     assert.equal(await page.locator('#catalog').getAttribute('aria-busy'), 'false');
-    console.log('PASS: site navigation, delivery and FAQ, sources link, sign-in preview, browser back, direct links, preserved search/cart, responsive header, catalog and checkout');
+    console.log('PASS: site navigation, delivery and FAQ, sign-in preview, browser back, direct links, preserved search/cart, responsive header, catalog and checkout');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

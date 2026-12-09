@@ -27,15 +27,10 @@ const routeLabels = {
 };
 function readRoute(): Route {
   const hash = location.hash.slice(1);
-  return hash === "research-sources"
-    ? "faq"
-    : Object.hasOwn(routeLabels, hash)
-      ? (hash as Route)
-      : "catalog";
+  return Object.hasOwn(routeLabels, hash) ? (hash as Route) : "catalog";
 }
 function Shop() {
-  const [route, setRoute] = useState(readRoute),
-    [hash, setHash] = useState(location.hash);
+  const [route, setRoute] = useState(readRoute);
   const [menu, setMenu] = useState<Menu | null>(null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(true);
@@ -80,7 +75,6 @@ function Shop() {
       currentRoute.current = next;
       focusHeading.current = true;
       setRoute(next);
-      setHash(location.hash);
     }
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
@@ -163,6 +157,7 @@ function Shop() {
         hidden={route !== "catalog"}
       >
         <h1 tabIndex={-1}>{siteTitle}</h1>
+
       </div>
       <main id="main-content">
         <Catalog
@@ -172,7 +167,7 @@ function Shop() {
           active={route === "catalog"}
           onOpen={openDish}
         />
-        <InformationPages route={route} hash={hash} />
+        <InformationPages route={route} />
       </main>
       <OrderButton onClick={() => setOrderOpen(true)} />
       {menu && dish && (

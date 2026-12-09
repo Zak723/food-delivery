@@ -1,0 +1,91 @@
+{
+  "note": "Неполные типовые списки, не рецептура кухни. Не подтверждают отсутствие аллергенов. Большинство списков — редакционное предположение по названию и типу блюда; ссылки подтверждают только указанные примеры.",
+  "sources": [
+    {
+      "id": "borscht",
+      "title": "Гастроном: классический борщ со свёклой",
+      "url": "https://www.gastronom.ru/recipe/26402/klassicheskij-borsch-so-svekloj",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "carbonara",
+      "title": "Good Food: spaghetti carbonara",
+      "url": "https://www.bbcgoodfood.com/recipes/ultimate-spaghetti-carbonara-recipe",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "caesar",
+      "title": "Good Food: chicken Caesar salad",
+      "url": "https://www.bbcgoodfood.com/recipes/chicken-caesar-salad",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "hummus",
+      "title": "Good Food: hummus",
+      "url": "https://www.bbcgoodfood.com/recipes/hummus",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "pancakes",
+      "title": "Good Food: easy pancakes",
+      "url": "https://www.bbcgoodfood.com/recipes/easy-pancakes",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "russian_salad",
+      "title": "Good Food: easy Russian salad",
+      "url": "https://www.bbcgoodfood.com/recipes/easy-russian-salad",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "baklava",
+      "title": "Good Food: baklava",
+      "url": "https://www.bbcgoodfood.com/recipes/baklava",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    },
+    {
+      "id": "snow_queen",
+      "title": "Гастроном: салат «Снежная королева»",
+      "url": "https://www.gastronom.ru/recipe/61913/salat-snezhnaya-koroleva",
+      "scope": "Один из типовых рецептов, не рецептура продавца."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "prd_3a3c38a0e68e",
+      "name": "Корейский суп"
+    },
+    {
+      "id": "prd_cefdd6e8a06d",
+      "name": "Кулебяка"
+    },
+    {
+      "id": "prd_ae26122f976c",
+      "name": "Салат Маричка"
+    },
+    {
+      "id": "prd_2940d21dfbc5",
+      "name": "Салат Изумруд"
+    },
+    {
+      "id": "prd_09f72372bf7f",
+      "name": "Салат Граф"
+    },
+    {
+      "id": "prd_e19149d2c736",
+      "name": "Салат Министерский"
+    },
+    {
+      "id": "prd_9364b6ce6b74",
+      "name": "Салат День и Ночь"
+    },
+    {
+      "id": "prd_9458a6f20cfd",
+      "name": "Рафаэлло"
+    },
+    {
+      "id": "prd_b311d12ae0a6",
+      "name": "Закуска к шашлыку"
+    }
+  ]
+}

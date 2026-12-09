@@ -14,7 +14,7 @@
     "telegram:setup": "node scripts/telegram_setup.mjs",
     "telegram:poll": "node scripts/telegram_poll.mjs",
     "telegram:webhook": "node scripts/telegram_webhook.mjs",
-    "test": "npm run build && npm run test:server && node tests/smoke.cjs"
+    "test": "npm run build && npm run test:server && node --test tests/photos.test.mjs tests/ingredients.test.mjs && node tests/smoke.cjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

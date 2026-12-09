@@ -17,6 +17,18 @@ export interface Product {
   category_ids: string[];
   review_flags: string[];
   variants: Variant[];
+  image_url?: string | null;
+  image_small_url?: string | null;
+  image_alt?: string;
+  image_width?: number;
+  image_small_width?: number;
+  ingredient_estimate?: {
+    status: "unconfirmed";
+    basis: "typical_recipe" | "name_and_dish_type" | "unknown";
+    items: string[];
+    source_ids: string[];
+    complete: false;
+  };
 }
 export interface Category {
   id: string;
