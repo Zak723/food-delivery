@@ -326,7 +326,7 @@ html {
   gap:12px;
   width:min(640px,calc(100% - 32px));
   min-height:54px;
-  padding:11px 18px;
+  padding:11px 18px 11px 11px;
   border:0;
   border-radius:27px;
   background:var(--brand-strong);
@@ -426,7 +426,7 @@ html.sheet-open .order-button {
   .order-button {
     font-size:14px;
     padding-block:8px;
-    padding-inline:14px;
+    padding-inline:8px 14px;
     gap:8px;
   }
   .order-button-label>span {
