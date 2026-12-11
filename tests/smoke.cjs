@@ -515,6 +515,8 @@ const { chromium } = require('playwright');
       .replace(/<input\b[^>]*id="issues"[^>]*>/g, '')
       .replace(/<p\b[^>]*id="menu-stats"[^>]*>.*?<\/p>/gs, '');
     await page.route('**/index.html', route => route.fulfill({ contentType: 'text/html', body: minimalHTML }));
+    // The basket is saved between visits; this part starts with an empty one.
+    await page.evaluate(() => localStorage.removeItem('fd-basket-v1'));
     await page.goto(`${baseURL}/index.html`);
     await page.waitForFunction(() => !document.querySelector('#q').disabled);
     assert.equal(await page.locator('#issues, #menu-stats').count(), 0);

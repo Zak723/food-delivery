@@ -83,6 +83,36 @@ export function OrderButton({ onClick }: { onClick: () => void }) {
   );
 }
 
+/** "Корзина очищена · Вернуть" at the bottom of the page for a few seconds after clearing. */
+export function ClearedToast({ onUndo }: { onUndo: () => void }) {
+  const { canUndoClear, undoClear } = useBasket();
+  const action = useRef<HTMLButtonElement>(null);
+  const undone = useRef(false);
+  useEffect(() => {
+    if (!canUndoClear) return;
+    undone.current = false;
+    action.current?.focus({ preventScroll: true });
+    const button = action.current;
+    return () => {
+      // Keep keyboard users in place when the toast goes away.
+      // By now the button is already out of the page, so focus has fallen back to the body.
+      if (!undone.current && button && [button, document.body].includes(document.activeElement as HTMLElement))
+        document.querySelector<HTMLElement>(".site-nav a[aria-current]")?.focus({ preventScroll: true });
+    };
+  }, [canUndoClear]);
+  return (
+    <div className="cart-undo-region" role="status" aria-live="polite">
+      {canUndoClear && (
+        <div className="cart-undo">
+          <span>Корзина очищена</span>
+          <button type="button" ref={action} className="cart-undo-action"
+            onClick={() => { undone.current = true; undoClear(); onUndo(); }}>Вернуть</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Order({
   open,
   onOpenChange,
@@ -102,6 +132,15 @@ export function Order({
   const [step, setStep] = useState<"cart" | "checkout">("cart");
   const [editingNotes, setEditingNotes] = useState<string | null>(null);
   const hasNotesEditor = basket.items.some(item => basket.itemKey(item) === editingNotes);
+  const [justCleared, setJustCleared] = useState(false);
+  useEffect(() => { if (open) setJustCleared(false); }, [open]);
+  function clearBasket() {
+    setEditingNotes(null);
+    // The empty basket closes; "Корзина очищена · Вернуть" appears at the bottom of the page.
+    setJustCleared(true);
+    basket.clear();
+    onOpenChange(false);
+  }
   const [customerName, setCustomerName] = useState("");
   const [contact, setContact] = useState("");
   const [address, setAddress] = useState(""),
@@ -308,6 +347,12 @@ export function Order({
       onOpenChange={onOpenChange}
       title={checkout ? "Оформление заказа" : "Корзина"}
       swipeToClose={!checkout}
+      titleAfter={!checkout && basket.items.length > 0
+        ? <Button type="button" variant="secondary" className="cart-clear" onClick={clearBasket}>
+            <Icon src="icons/trash.svg" size={16} />
+            Очистить
+          </Button>
+        : undefined}
       headerAction={
         <Button type="button" variant="ghost" className="order-close" aria-label="Закрыть корзину"
           onClick={() => onOpenChange(false)}>
@@ -315,7 +360,7 @@ export function Order({
         </Button>
       }
       returnFocus={document.querySelector(".order-button")}
-      restoreFocus={!confirmationOpen}
+      restoreFocus={!confirmationOpen && !justCleared}
       onEscapeKeyDown={event => {
         if (!hasNotesEditor) return;
         event.preventDefault();

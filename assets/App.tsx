@@ -8,13 +8,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Catalog } from "@/components/catalog";
 import { DishDetails } from "@/components/dish-details";
-import { Order, OrderButton } from "@/components/order";
+import { ClearedToast, Order, OrderButton } from "@/components/order";
 import { OrderConfirmation } from "@/components/order-confirmation";
 import type { OrderReceipt } from "@/lib/order-receipt";
 import { InformationPages } from "@/components/information-pages";
 import { useHeader } from "@/hooks/use-header";
 import { ThemeSwitcher } from "@/components/theme-switcher";
-import { BasketProvider } from "@/state/basket";
+import { BasketProvider, useBasket } from "@/state/basket";
 import { menuPath } from "@/lib/menu";
 import type { Menu, Product, Route } from "@/lib/types";
 import information from "@/content/information.json";
@@ -45,6 +45,9 @@ function Shop() {
   const currentRoute = useRef(route),
     scrollPositions = useRef(new Map<Route, number>());
   const focusHeading = useRef(false);
+  const { restore: restoreBasket } = useBasket();
+  // Bring back the saved basket once the current menu is known (drops dishes no longer sold).
+  useEffect(() => { if (menu) restoreBasket(menu); }, [menu, restoreBasket]);
   useLayoutEffect(() => {
     document.documentElement.classList.toggle(
       "sheet-open",
@@ -161,6 +164,7 @@ function Shop() {
         <InformationPages route={route} />
       </main>
       <OrderButton onClick={() => setOrderOpen(true)} />
+      <ClearedToast onUndo={() => setOrderOpen(true)} />
       {menu && dish && (
         <DishDetails
           key={dish.product.id}

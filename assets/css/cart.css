@@ -587,3 +587,71 @@
     padding:14px;
   }
 }
+
+/* "Очистить": a small secondary button right after the basket title. */
+#order-sheet .order-content > .sheet-title-row {
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-right: 52px;
+}
+#order-sheet .sheet-title-row > #order-title {
+  margin-bottom: 0;
+  padding-right: 0;
+}
+#order-sheet .cart-clear {
+  flex: none;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--fd-radius-pill);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 600 14px/1 var(--font-sans);
+}
+@media(hover:hover) {
+  #order-sheet .cart-clear:hover { background: color-mix(in srgb, var(--ink) 10%, var(--surface-sunken)); }
+}
+#order-sheet .cart-clear:focus-visible,
+.cart-undo-action:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* After clearing, the basket closes and "Корзина очищена · Вернуть" shows for a few seconds
+   where the order button sits. */
+.cart-undo {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 60;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(640px, calc(100% - 32px));
+  min-height: 54px;
+  padding: 5px 6px 5px 20px;
+  border-radius: 27px;
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: var(--shadow-md, 0 6px 20px rgb(0 0 0 / .18));
+  font: 500 15px/1.4 var(--font-sans);
+  animation: cart-undo-in .18s ease-out;
+}
+.cart-undo-action {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  font: 600 15px/1.4 var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media(hover:hover) {
+  .cart-undo-action:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+@keyframes cart-undo-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media(prefers-reduced-motion:reduce) { .cart-undo { animation: none; } }

@@ -1,16 +1,83 @@
 import {
   createContext,
+  useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
-import type { BasketItem, Product, Variant } from "@/lib/types";
+import type { BasketItem, Menu, Product, Variant } from "@/lib/types";
+
+/** The basket survives a page reload; it is checked against the current menu on load. */
+const STORAGE_KEY = "fd-basket-v1";
+/** How long "Корзина очищена · Вернуть" stays available. */
+export const UNDO_CLEAR_MS = 3000;
+function readStored(): BasketItem[] {
+  try {
+    const rows = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+/** Drops dishes and variants that left the menu; takes names, prices and portions from the menu. */
+export function reconcileBasket(rows: unknown[], menu: Menu): BasketItem[] {
+  const result: BasketItem[] = [];
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue;
+    const stored = row as Partial<BasketItem>;
+    const product = menu.products.find(p => p.id === stored.product_id);
+    const variant = product?.variants.find(v => v.id === stored.variant_id);
+    const quantity = Math.floor(Number(stored.quantity));
+    if (!product || !variant || !(quantity > 0)) continue;
+    result.push({
+      product_id: product.id,
+      product_name: product.name,
+      variant_id: variant.id,
+      variant_name: variant.name,
+      price_minor: variant.price_minor,
+      portion: variant.portion,
+      notes: typeof stored.notes === "string" ? stored.notes.slice(0, 500) : "",
+      quantity: Math.min(quantity, 99),
+    });
+  }
+  return result;
+}
 
 const itemKey = (item: BasketItem) =>
   JSON.stringify([item.variant_id, item.notes]);
+/** Joins rows with the same variant and wishes, keeping the first row's position. */
+function mergeRows(rows: BasketItem[]) {
+  const merged = new Map<string, BasketItem>();
+  for (const row of rows) {
+    const key = itemKey(row);
+    const existing = merged.get(key);
+    merged.set(key, existing ? { ...existing, quantity: existing.quantity + row.quantity } : row);
+  }
+  return [...merged.values()];
+}
 function useBasketState() {
   const [items, setItems] = useState<BasketItem[]>([]);
+  const restored = useRef(false);
+  const [cleared, setCleared] = useState<BasketItem[] | null>(null);
+  const undoTimer = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!restored.current) return;
+    try {
+      if (items.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      else localStorage.removeItem(STORAGE_KEY);
+    } catch { /* storage unavailable: the basket still works for this visit */ }
+  }, [items]);
+  useEffect(() => () => window.clearTimeout(undoTimer.current), []);
+  const restore = useCallback((menu: Menu) => {
+    if (restored.current) return;
+    restored.current = true;
+    const saved = reconcileBasket(readStored(), menu);
+    // Items added before the menu check finished stay; saved rows go first.
+    setItems(rows => mergeRows([...saved, ...rows]));
+  }, []);
   const quantity = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce(
     (sum, item) => sum + item.price_minor * item.quantity,
@@ -91,6 +158,19 @@ function useBasketState() {
     setItems(rows => rows.map(row => ({ ...row, quantity: row.quantity - (sent.get(itemKey(row)) || 0) }))
       .filter(row => row.quantity > 0));
   }
+  function clear() {
+    if (!items.length) return;
+    window.clearTimeout(undoTimer.current);
+    setCleared(items);
+    setItems([]);
+    undoTimer.current = window.setTimeout(() => setCleared(null), UNDO_CLEAR_MS);
+  }
+  function undoClear() {
+    if (!cleared) return;
+    window.clearTimeout(undoTimer.current);
+    setItems(rows => mergeRows([...cleared, ...rows]));
+    setCleared(null);
+  }
   function updateNotes(key: string, notes: string) {
     setItems(rows => {
       if (!rows.some(row => itemKey(row) === key)) return rows;
@@ -106,7 +186,7 @@ function useBasketState() {
       return [...merged.values()];
     });
   }
-  return { items, quantity, subtotal, quantities, add, change, setVariantQuantity, updateNotes, completeOrder, itemKey };
+  return { items, quantity, subtotal, quantities, add, change, setVariantQuantity, updateNotes, completeOrder, itemKey, restore, clear, undoClear, canUndoClear: !!cleared };
 }
 const BasketContext = createContext<ReturnType<typeof useBasketState> | null>(
   null,
