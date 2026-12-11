@@ -99,7 +99,7 @@ export function kitchenOrderText(o: CheckoutRequest, id: string, r: CardState = 
   const lines = (values: (string | false)[]) => values.filter(Boolean).join("\n");
   return [
     lines(["ТЕСТОВЫЙ ЗАКАЗ", `№ ${orderNumber(id)}`, stageLabel[r.stage], `Дата: ${date}`, `Город: ${o.city}`, `Итого: ${money(o.total_minor)}`, r.cancellation_reason ? `Причина отмены: ${r.cancellation_reason}` : ""]),
-    lines(["Состав заказа", ...o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания к блюду: " + i.notes : ""}`)]),
+    lines(o.items.map(i => `${i.product_name}${i.variant_name === "Порция" ? "" : " · " + i.variant_name} × ${i.quantity} — ${money(i.price_minor * i.quantity)}${i.notes ? "\n  Пожелания к блюду: " + i.notes : ""}`)),
     lines([
       `Стоимость блюд: ${money(o.subtotal_minor)}`, `Стоимость доставки: ${money(o.delivery_fee_minor)}`,
       sums.ml.max > 0 && `Объём: ${amountRange(sums.ml.min, sums.ml.max, "ml")}`,

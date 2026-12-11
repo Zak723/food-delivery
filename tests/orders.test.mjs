@@ -784,7 +784,7 @@ test("new and accepted Telegram cards keep the requested block order and human d
   const sections = initial.split("\n\n");
   assert.equal(sections.length, 6);
   assert.match(sections[0], new RegExp(`^ТЕСТОВЫЙ ЗАКАЗ\\n№ ${orderNumber(receipt.id)}\\n🆕 Новый\\nДата: 5 декабря\\nГород: Ларнака\\nИтого: .+$`));
-  assert.match(sections[1], /^Состав заказа\n/);
+  assert.doesNotMatch(initial, /Состав заказа/);
   assert.match(sections[1], /Пожелания к блюду: Без лука/);
   assert.match(sections[2], /^Стоимость блюд: .+\nСтоимость доставки: .+/);
   assert.doesNotMatch(initial, /Количество по меню/);
