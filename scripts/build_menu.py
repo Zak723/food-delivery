@@ -447,7 +447,7 @@ if local_photo_manifest.exists():
     local_photo_data = json.loads(local_photo_manifest.read_text(encoding='utf-8'))
     local_photos = local_photo_data['photos']
     for product in products:
-        photo = local_photo_data.get('default_photo') or local_photos.get(product['id'])
+        photo = local_photos.get(product['id']) or local_photo_data.get('default_photo')
         if photo:
             for key in ['image_url', 'image_small_url']:
                 assert (OUT/photo[key]).is_file(), photo[key]

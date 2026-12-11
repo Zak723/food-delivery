@@ -10,10 +10,678 @@
   "photos": {
     "prd_fa51256cf289": {
       "origin": "user-provided",
-      "image_url": "photos/dish-borsch-1.jpg",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-borsch-1600x1000.webp",
+      "image_small_url": "photos/dish-borsch-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Борщ — иллюстрация"
+    },
+    "prd_41933a3a2369": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-solyanka-1600x1000.webp",
+      "image_small_url": "photos/dish-solyanka-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Солянка — иллюстрация"
+    },
+    "prd_0dcaffa5771a": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-ukha-1600x1000.webp",
+      "image_small_url": "photos/dish-ukha-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Уха — иллюстрация"
+    },
+    "prd_d1e9c6c0f023": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-shurpa-1600x1000.webp",
+      "image_small_url": "photos/dish-shurpa-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Шурпа — иллюстрация"
+    },
+    "prd_d8987f381e61": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-gorokhovyy-krem-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-gorokhovyy-krem-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Гороховый крем-суп — иллюстрация"
+    },
+    "prd_4306ae3a6082": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-chechevichnyy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-chechevichnyy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Чечевичный суп — иллюстрация"
+    },
+    "prd_6e8994bcd396": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-syrnyy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-syrnyy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Сырный суп — иллюстрация"
+    },
+    "prd_a4f5f05cf9d3": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-s-frikadelkami-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-s-frikadelkami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп с фрикадельками — иллюстрация"
+    },
+    "prd_5b8b4a3134ff": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-okroshka-1600x1000.webp",
+      "image_small_url": "photos/dish-okroshka-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Окрошка — иллюстрация"
+    },
+    "prd_f2420ce6e158": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-gaspacho-1600x1000.webp",
+      "image_small_url": "photos/dish-gaspacho-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Гаспачо — иллюстрация"
+    },
+    "prd_675d5a8cfad6": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-fasolevyy-sup-s-bekonom-1600x1000.webp",
+      "image_small_url": "photos/dish-fasolevyy-sup-s-bekonom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Фасолевый суп с беконом — иллюстрация"
+    },
+    "prd_f42cc875c8f5": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-rassolnik-1600x1000.webp",
+      "image_small_url": "photos/dish-rassolnik-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Рассольник — иллюстрация"
+    },
+    "prd_aa10fac5770a": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-grechnevyy-sup-so-svininoy-1600x1000.webp",
+      "image_small_url": "photos/dish-grechnevyy-sup-so-svininoy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Гречневый суп со свининой — иллюстрация"
+    },
+    "prd_8a7f0257119c": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-s-funchozoy-i-gribami-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-s-funchozoy-i-gribami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп с фунчозой и грибами — иллюстрация"
+    },
+    "prd_df001c4883fb": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kurinyy-sup-s-lapshoy-1600x1000.webp",
+      "image_small_url": "photos/dish-kurinyy-sup-s-lapshoy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Куриный суп с лапшой — иллюстрация"
+    },
+    "prd_c9501813559c": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-s-kletskami-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-s-kletskami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп с клёцками — иллюстрация"
+    },
+    "prd_1c7f6856e347": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-kharcho-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-kharcho-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп харчо — иллюстрация"
+    },
+    "prd_b94a2f526c93": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kurinyy-sup-s-risom-1600x1000.webp",
+      "image_small_url": "photos/dish-kurinyy-sup-s-risom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Куриный суп с рисом — иллюстрация"
+    },
+    "prd_c498258eef7b": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kulesh-1600x1000.webp",
+      "image_small_url": "photos/dish-kulesh-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Кулеш — иллюстрация"
+    },
+    "prd_16473eb57d30": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-lagman-1600x1000.webp",
+      "image_small_url": "photos/dish-lagman-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Лагман — иллюстрация"
+    },
+    "prd_4e8f202bfbfa": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-gribnoy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-gribnoy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Грибной суп — иллюстрация"
+    },
+    "prd_5b1d9f513894": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-iz-brokkoli-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-iz-brokkoli-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп из брокколи — иллюстрация"
+    },
+    "prd_d1b1e339ca81": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-tykvennyy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-tykvennyy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Тыквенный суп — иллюстрация"
+    },
+    "prd_68825bce9ba9": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kurinyy-krem-sup-s-tykvoy-gribami-i-brokkoli-1600x1000.webp",
+      "image_small_url": "photos/dish-kurinyy-krem-sup-s-tykvoy-gribami-i-brokkoli-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Куриный крем-суп с тыквой, грибами и брокколи — иллюстрация"
+    },
+    "prd_b42c113109c6": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-tomatnyy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-tomatnyy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Томатный суп — иллюстрация"
+    },
+    "prd_d9e873a1a7db": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-slivochnyy-sup-iz-lososya-1600x1000.webp",
+      "image_small_url": "photos/dish-slivochnyy-sup-iz-lososya-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Сливочный суп из лосося — иллюстрация"
+    },
+    "prd_7f91a2450b76": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sukkotash-1600x1000.webp",
+      "image_small_url": "photos/dish-sukkotash-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суккоташ — иллюстрация"
+    },
+    "prd_5e75f7756791": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-minestrone-s-risom-1600x1000.webp",
+      "image_small_url": "photos/dish-minestrone-s-risom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Минестроне с рисом — иллюстрация"
+    },
+    "prd_b5457d68766f": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-s-bulgurom-i-frikadelkami-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-s-bulgurom-i-frikadelkami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп с булгуром и фрикадельками — иллюстрация"
+    },
+    "prd_87fd108d0268": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-slivochno-syrnyy-sup-s-vetchinoy-1600x1000.webp",
+      "image_small_url": "photos/dish-slivochno-syrnyy-sup-s-vetchinoy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Сливочно-сырный суп с ветчиной — иллюстрация"
+    },
+    "prd_3a3c38a0e68e": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-koreyskiy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-koreyskiy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Корейский суп — иллюстрация"
+    },
+    "prd_b49d6e1d1bef": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-iz-utki-s-lapshoy-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-iz-utki-s-lapshoy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп из утки с лапшой — иллюстрация"
+    },
+    "prd_eb4d442099c8": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-iz-beloy-fasoli-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-iz-beloy-fasoli-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп из белой фасоли — иллюстрация"
+    },
+    "prd_ff434ca53b1a": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-frantsuzskiy-lukovyy-sup-1600x1000.webp",
+      "image_small_url": "photos/dish-frantsuzskiy-lukovyy-sup-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Французский луковый суп — иллюстрация"
+    },
+    "prd_5a4fb9feb3af": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-bulon-s-kuritsey-i-yaytsom-1600x1000.webp",
+      "image_small_url": "photos/dish-bulon-s-kuritsey-i-yaytsom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Бульон с курицей и яйцом — иллюстрация"
+    },
+    "prd_4dadcae400ec": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-pyure-iz-shpinata-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-pyure-iz-shpinata-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп-пюре из шпината — иллюстрация"
+    },
+    "prd_4b47de9de694": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-bograch-1600x1000.webp",
+      "image_small_url": "photos/dish-bograch-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Бограч — иллюстрация"
+    },
+    "prd_1f84a5ba60a2": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-pyure-iz-morkovi-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-pyure-iz-morkovi-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп-пюре из моркови — иллюстрация"
+    },
+    "prd_d26eeb8d6a3c": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-sup-s-okhotnichimi-kolbaskami-i-fasolyu-1600x1000.webp",
+      "image_small_url": "photos/dish-sup-s-okhotnichimi-kolbaskami-i-fasolyu-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Суп с охотничьими колбасками и фасолью — иллюстрация"
+    },
+    "prd_f65bea50e8c7": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kukuruznaya-pokhlebka-s-bekonom-1600x1000.webp",
+      "image_small_url": "photos/dish-kukuruznaya-pokhlebka-s-bekonom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Кукурузная похлёбка с беконом — иллюстрация"
+    },
+    "prd_0f7b12af716a": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-pyure-1600x1000.webp",
+      "image_small_url": "photos/dish-pyure-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Пюре — иллюстрация"
+    },
+    "prd_2654c8b1a98f": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-zharenaya-kartoshka-s-lukom-i-bekonom-1600x1000.webp",
+      "image_small_url": "photos/dish-zharenaya-kartoshka-s-lukom-i-bekonom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Жареная картошка с луком и беконом — иллюстрация"
+    },
+    "prd_aa4c05228f26": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kuskus-s-baklazhanami-i-pomidorami-1600x1000.webp",
+      "image_small_url": "photos/dish-kuskus-s-baklazhanami-i-pomidorami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Кускус с баклажанами и помидорами — иллюстрация"
+    },
+    "prd_40bf07c8fa21": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-ratatuy-1600x1000.webp",
+      "image_small_url": "photos/dish-ratatuy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Рататуй — иллюстрация"
+    },
+    "prd_3dec97925c32": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kinoa-s-cherri-1600x1000.webp",
+      "image_small_url": "photos/dish-kinoa-s-cherri-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Киноа с черри — иллюстрация"
+    },
+    "prd_9c48c73dc36e": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-chechevitsa-s-lukom-i-morkovyu-1600x1000.webp",
+      "image_small_url": "photos/dish-chechevitsa-s-lukom-i-morkovyu-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Чечевица с луком и морковью — иллюстрация"
+    },
+    "prd_850eb49e4cbe": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-struchkovaya-fasol-s-gretskimi-orekhami-1600x1000.webp",
+      "image_small_url": "photos/dish-struchkovaya-fasol-s-gretskimi-orekhami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Стручковая фасоль с грецкими орехами — иллюстрация"
+    },
+    "prd_95ccaa9920a9": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-tushenaya-kapusta-s-fasolyu-1600x1000.webp",
+      "image_small_url": "photos/dish-tushenaya-kapusta-s-fasolyu-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Тушёная капуста с фасолью — иллюстрация"
+    },
+    "prd_884a9e1f020b": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-tushenaya-kapusta-s-kuritsey-1600x1000.webp",
+      "image_small_url": "photos/dish-tushenaya-kapusta-s-kuritsey-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Тушёная капуста с курицей — иллюстрация"
+    },
+    "prd_3443a500ddc5": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-bulgur-s-ovoshchami-1600x1000.webp",
+      "image_small_url": "photos/dish-bulgur-s-ovoshchami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Булгур с овощами — иллюстрация"
+    },
+    "prd_5dbf07a13c01": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-funchoza-s-ovoshchami-1600x1000.webp",
+      "image_small_url": "photos/dish-funchoza-s-ovoshchami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Фунчоза с овощами — иллюстрация"
+    },
+    "prd_b845c658182a": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kapusta-tushennaya-s-chechevitsey-i-sosiskami-1600x1000.webp",
+      "image_small_url": "photos/dish-kapusta-tushennaya-s-chechevitsey-i-sosiskami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Капуста, тушённая с чечевицей и сосисками — иллюстрация"
+    },
+    "prd_29639c144c1f": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-griby-v-smetannom-souse-1600x1000.webp",
+      "image_small_url": "photos/dish-griby-v-smetannom-souse-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Грибы в сметанном соусе — иллюстрация"
+    },
+    "prd_2abbf87bf015": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-nut-v-souse-1600x1000.webp",
+      "image_small_url": "photos/dish-nut-v-souse-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Нут в соусе — иллюстрация"
+    },
+    "prd_502108c78530": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-ris-s-yablokami-1600x1000.webp",
+      "image_small_url": "photos/dish-ris-s-yablokami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Рис с яблоками — иллюстрация"
+    },
+    "prd_4fae3d65a995": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kabachki-s-bolgarskim-pertsem-1600x1000.webp",
+      "image_small_url": "photos/dish-kabachki-s-bolgarskim-pertsem-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Кабачки с болгарским перцем — иллюстрация"
+    },
+    "prd_784746d9b9b0": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-baklazhany-s-yaytsom-i-lukom-1600x1000.webp",
+      "image_small_url": "photos/dish-baklazhany-s-yaytsom-i-lukom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Баклажаны с яйцом и луком — иллюстрация"
+    },
+    "prd_7e4dd21b04cd": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-zhulen-s-kuritsey-i-gribami-1600x1000.webp",
+      "image_small_url": "photos/dish-zhulen-s-kuritsey-i-gribami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Жульен с курицей и грибами — иллюстрация"
+    },
+    "prd_59e9ff3fd910": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kabachkovaya-pasta-s-kurinym-file-1600x1000.webp",
+      "image_small_url": "photos/dish-kabachkovaya-pasta-s-kurinym-file-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Кабачковая паста с куриным филе — иллюстрация"
+    },
+    "prd_eee9d20bb407": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kartofelnyy-graten-1600x1000.webp",
+      "image_small_url": "photos/dish-kartofelnyy-graten-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Картофельный гратен — иллюстрация"
+    },
+    "prd_3fb28641fd8c": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-musaka-1600x1000.webp",
+      "image_small_url": "photos/dish-musaka-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Мусака — иллюстрация"
+    },
+    "prd_96f17a60f4bd": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-chkmeruli-1600x1000.webp",
+      "image_small_url": "photos/dish-chkmeruli-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Чкмерули — иллюстрация"
+    },
+    "prd_87121ca9c3e6": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kartoshka-po-derevenski-1600x1000.webp",
+      "image_small_url": "photos/dish-kartoshka-po-derevenski-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Картошка по-деревенски — иллюстрация"
+    },
+    "prd_d89d90b1b52f": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-pastitsio-1600x1000.webp",
+      "image_small_url": "photos/dish-pastitsio-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Паститсио — иллюстрация"
+    },
+    "prd_3993f94fbe46": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-karbonara-1600x1000.webp",
+      "image_small_url": "photos/dish-karbonara-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Карбонара — иллюстрация"
+    },
+    "prd_c7fde8540428": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-pasta-alfredo-s-kuritsey-1600x1000.webp",
+      "image_small_url": "photos/dish-pasta-alfredo-s-kuritsey-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Паста Альфредо с курицей — иллюстрация"
+    },
+    "prd_c416ac86c531": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-pechen-v-smetannom-souse-1600x1000.webp",
+      "image_small_url": "photos/dish-pechen-v-smetannom-souse-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Печень в сметанном соусе — иллюстрация"
+    },
+    "prd_e5c04e36b845": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-ryba-tsipura-1600x1000.webp",
+      "image_small_url": "photos/dish-ryba-tsipura-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Рыба ципура — иллюстрация"
+    },
+    "prd_06ca01b06ded": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-lobio-1600x1000.webp",
+      "image_small_url": "photos/dish-lobio-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Лобио — иллюстрация"
+    },
+    "prd_1fe436468aff": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-mezhivo-iz-baklazhanov-i-kabachkov-1600x1000.webp",
+      "image_small_url": "photos/dish-mezhivo-iz-baklazhanov-i-kabachkov-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Меживо из баклажанов и кабачков — иллюстрация"
+    },
+    "prd_c4b71750ce35": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-ovoshchnoe-ragu-1600x1000.webp",
+      "image_small_url": "photos/dish-ovoshchnoe-ragu-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Овощное рагу — иллюстрация"
+    },
+    "prd_37035f05acdd": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-kabachkovaya-ikra-1600x1000.webp",
+      "image_small_url": "photos/dish-kabachkovaya-ikra-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Кабачковая икра — иллюстрация"
+    },
+    "prd_80d80db3929e": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-baklazhannaya-ikra-1600x1000.webp",
+      "image_small_url": "photos/dish-baklazhannaya-ikra-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Баклажанная икра — иллюстрация"
+    },
+    "prd_0e66dfc15bcc": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-zapekanka-iz-kabachkov-s-syrom-1600x1000.webp",
+      "image_small_url": "photos/dish-zapekanka-iz-kabachkov-s-syrom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Запеканка из кабачков с сыром — иллюстрация"
+    },
+    "prd_b7c9f71cd1dd": {
+      "origin": "user-provided",
+      "source": "AI illustration made in Figma",
+      "image_url": "photos/dish-pasta-s-bryusselskoy-kapustoy-i-bekonom-1600x1000.webp",
+      "image_small_url": "photos/dish-pasta-s-bryusselskoy-kapustoy-i-bekonom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Паста с брюссельской капустой и беконом — иллюстрация"
     }
   }
 }

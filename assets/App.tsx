@@ -142,10 +142,13 @@ function Shop() {
         hidden={route !== "catalog"}
       >
         <div className="catalog-hero">
-          <h1 tabIndex={-1}>Славянская кухня</h1>
-          <p className="catalog-hero-byline">от Инны Высочин</p>
+          <div className="fd-ornament fd-ornament-sm" role="presentation" />
+          <div className="catalog-hero-text">
+            <h1 tabIndex={-1}>Славянская кухня</h1>
+            <p className="catalog-hero-byline">от Инны Высочин</p>
+          </div>
+          <div className="fd-ornament fd-ornament-sm" role="presentation" />
         </div>
-        <div className="fd-ornament fd-ornament-sm" role="presentation" />
       </div>
       <main id="main-content">
         <Catalog

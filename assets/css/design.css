@@ -114,16 +114,24 @@ body {
   color: var(--link);
 }
 
-/* Storefront hero: brand fill under the header, one ornament strip below it. */
+/* Storefront hero: brand fill under the header, ornament strips on its top and bottom edges. */
 .catalog-intro {
   padding: 0;
   background: transparent;
   color: var(--ink);
 }
 .catalog-hero {
-  padding: var(--space-6) max(20px, calc((100vw - 1280px) / 2));
+  padding: var(--space-3) 0;
   background: var(--brand);
   color: var(--on-hero);
+}
+.catalog-hero-text {
+  padding: var(--space-5) max(20px, calc((100vw - 1280px) / 2));
+}
+/* On the brand fill the strips take hero ornament colors so both layers stay visible. */
+.catalog-hero > .fd-ornament {
+  --ornament-1: var(--hero-ornament-1);
+  --ornament-2: var(--hero-ornament-2);
 }
 .catalog-hero h1 {
   max-width: 820px;
@@ -143,9 +151,6 @@ body {
   line-height: 1.4;
   font-weight: 500;
   opacity: 0.88;
-}
-.catalog-intro > .fd-ornament {
-  margin-top: var(--space-2);
 }
 
 /* Catalog dish card: the whole card opens the dish, the round "+" adds it. */
@@ -308,7 +313,7 @@ select,
     color: #000;
   }
   .theme-trigger,
-  .catalog-intro > .fd-ornament,
+  .catalog-hero > .fd-ornament,
   .product-add {
     display: none;
   }

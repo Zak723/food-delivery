@@ -16,7 +16,7 @@ test('Assigned photographs exist locally; Commons photographs require no attribu
   assert.deepEqual(expectedIds.sort(),illustrated.map(p=>p.id).sort());
   for(const product of illustrated){
     if(localManifest.default_photo || localPhotos[product.id]) {
-      const photo=localManifest.default_photo || localPhotos[product.id];
+      const photo=localPhotos[product.id] || localManifest.default_photo;
       assert.equal(photo.origin,'user-provided');
       for(const key of ['image_url','image_small_url']) {
         assert.equal(product[key],photo[key]);

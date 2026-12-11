@@ -223,7 +223,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-borsch-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -261,9 +261,9 @@
         ],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-borsch-480.webp",
+      "image_alt": "Борщ — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -349,7 +349,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-solyanka-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -370,9 +370,9 @@
       },
       "source_description": null,
       "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-solyanka-480.webp",
+      "image_alt": "Солянка — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -440,7 +440,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-ukha-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -479,9 +479,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-ukha-480.webp",
+      "image_alt": "Уха — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -567,7 +567,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-shurpa-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -588,9 +588,9 @@
       },
       "source_description": null,
       "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-shurpa-480.webp",
+      "image_alt": "Шурпа — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -658,7 +658,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-gorokhovyy-krem-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -697,9 +697,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-gorokhovyy-krem-sup-480.webp",
+      "image_alt": "Гороховый крем-суп — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -753,7 +753,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-chechevichnyy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -786,9 +786,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-chechevichnyy-sup-480.webp",
+      "image_alt": "Чечевичный суп — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -864,7 +864,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-syrnyy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -903,9 +903,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-syrnyy-sup-480.webp",
+      "image_alt": "Сырный суп — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -959,7 +959,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-s-frikadelkami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -992,9 +992,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-s-frikadelkami-480.webp",
+      "image_alt": "Суп с фрикадельками — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1238,7 +1238,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-okroshka-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1284,9 +1284,9 @@
       },
       "source_description": null,
       "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-okroshka-480.webp",
+      "image_alt": "Окрошка — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1340,7 +1340,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-gaspacho-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1374,9 +1374,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-gaspacho-480.webp",
+      "image_alt": "Гаспачо — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1430,7 +1430,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-fasolevyy-sup-s-bekonom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1463,9 +1463,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-fasolevyy-sup-s-bekonom-480.webp",
+      "image_alt": "Фасолевый суп с беконом — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1533,7 +1533,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-rassolnik-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1573,9 +1573,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-rassolnik-480.webp",
+      "image_alt": "Рассольник — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1629,7 +1629,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-grechnevyy-sup-so-svininoy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1662,9 +1662,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-grechnevyy-sup-so-svininoy-480.webp",
+      "image_alt": "Гречневый суп со свининой — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1748,7 +1748,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-s-funchozoy-i-gribami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1793,9 +1793,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-s-funchozoy-i-gribami-480.webp",
+      "image_alt": "Суп с фунчозой и грибами — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -1877,7 +1877,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kurinyy-sup-s-lapshoy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -1922,9 +1922,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kurinyy-sup-s-lapshoy-480.webp",
+      "image_alt": "Куриный суп с лапшой — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2006,7 +2006,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-s-kletskami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2052,9 +2052,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-s-kletskami-480.webp",
+      "image_alt": "Суп с клёцками — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2122,7 +2122,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-kharcho-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2162,9 +2162,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-kharcho-480.webp",
+      "image_alt": "Суп харчо — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2218,7 +2218,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kurinyy-sup-s-risom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2251,9 +2251,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kurinyy-sup-s-risom-480.webp",
+      "image_alt": "Куриный суп с рисом — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2307,7 +2307,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kulesh-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2340,9 +2340,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kulesh-480.webp",
+      "image_alt": "Кулеш — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2484,7 +2484,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-lagman-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2519,9 +2519,9 @@
       },
       "source_description": null,
       "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-lagman-480.webp",
+      "image_alt": "Лагман — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2575,7 +2575,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-gribnoy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2608,9 +2608,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-gribnoy-sup-480.webp",
+      "image_alt": "Грибной суп — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2678,7 +2678,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-iz-brokkoli-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2717,9 +2717,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-iz-brokkoli-480.webp",
+      "image_alt": "Суп из брокколи — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2787,7 +2787,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-tykvennyy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2826,9 +2826,9 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_alt": "Борщ — пример подачи",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-tykvennyy-sup-480.webp",
+      "image_alt": "Тыквенный суп — иллюстрация",
+      "image_width": 1600,
       "image_small_width": 480
     },
     {
@@ -2896,7 +2896,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kurinyy-krem-sup-s-tykvoy-gribami-i-brokkoli-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -2935,10 +2935,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kurinyy-krem-sup-s-tykvoy-gribami-i-brokkoli-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Куриный крем-суп с тыквой, грибами и брокколи — иллюстрация"
     },
     {
       "id": "prd_b42c113109c6",
@@ -2991,7 +2991,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-tomatnyy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3024,10 +3024,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-tomatnyy-sup-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Томатный суп — иллюстрация"
     },
     {
       "id": "prd_d9e873a1a7db",
@@ -3106,7 +3106,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-slivochnyy-sup-iz-lososya-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3151,10 +3151,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-slivochnyy-sup-iz-lososya-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Сливочный суп из лосося — иллюстрация"
     },
     {
       "id": "prd_7f91a2450b76",
@@ -3207,7 +3207,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sukkotash-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3240,10 +3240,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sukkotash-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суккоташ — иллюстрация"
     },
     {
       "id": "prd_5e75f7756791",
@@ -3296,7 +3296,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-minestrone-s-risom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3330,10 +3330,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-minestrone-s-risom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Минестроне с рисом — иллюстрация"
     },
     {
       "id": "prd_b5457d68766f",
@@ -3399,7 +3399,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-s-bulgurom-i-frikadelkami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3438,10 +3438,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-s-bulgurom-i-frikadelkami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суп с булгуром и фрикадельками — иллюстрация"
     },
     {
       "id": "prd_87fd108d0268",
@@ -3507,7 +3507,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-slivochno-syrnyy-sup-s-vetchinoy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3546,10 +3546,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-slivochno-syrnyy-sup-s-vetchinoy-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Сливочно-сырный суп с ветчиной — иллюстрация"
     },
     {
       "id": "prd_3a3c38a0e68e",
@@ -3632,7 +3632,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-koreyskiy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3671,10 +3671,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-koreyskiy-sup-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Корейский суп — иллюстрация"
     },
     {
       "id": "prd_b49d6e1d1bef",
@@ -3755,7 +3755,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-iz-utki-s-lapshoy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3800,10 +3800,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-iz-utki-s-lapshoy-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суп из утки с лапшой — иллюстрация"
     },
     {
       "id": "prd_eb4d442099c8",
@@ -3856,7 +3856,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-iz-beloy-fasoli-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -3889,10 +3889,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-iz-beloy-fasoli-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суп из белой фасоли — иллюстрация"
     },
     {
       "id": "prd_ff434ca53b1a",
@@ -3973,7 +3973,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-frantsuzskiy-lukovyy-sup-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4018,10 +4018,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-frantsuzskiy-lukovyy-sup-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Французский луковый суп — иллюстрация"
     },
     {
       "id": "prd_5a4fb9feb3af",
@@ -4087,7 +4087,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-bulon-s-kuritsey-i-yaytsom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4126,10 +4126,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-bulon-s-kuritsey-i-yaytsom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Бульон с курицей и яйцом — иллюстрация"
     },
     {
       "id": "prd_4dadcae400ec",
@@ -4196,7 +4196,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-pyure-iz-shpinata-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4235,10 +4235,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-pyure-iz-shpinata-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суп-пюре из шпината — иллюстрация"
     },
     {
       "id": "prd_4b47de9de694",
@@ -4355,7 +4355,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-bograch-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4377,10 +4377,10 @@
       },
       "source_description": null,
       "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-bograch-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Бограч — иллюстрация"
     },
     {
       "id": "prd_1f84a5ba60a2",
@@ -4447,7 +4447,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-pyure-iz-morkovi-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4486,10 +4486,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-pyure-iz-morkovi-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суп-пюре из моркови — иллюстрация"
     },
     {
       "id": "prd_d26eeb8d6a3c",
@@ -4542,7 +4542,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-sup-s-okhotnichimi-kolbaskami-i-fasolyu-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4575,10 +4575,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-sup-s-okhotnichimi-kolbaskami-i-fasolyu-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Суп с охотничьими колбасками и фасолью — иллюстрация"
     },
     {
       "id": "prd_f65bea50e8c7",
@@ -4631,7 +4631,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kukuruznaya-pokhlebka-s-bekonom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4664,10 +4664,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kukuruznaya-pokhlebka-s-bekonom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Кукурузная похлёбка с беконом — иллюстрация"
     },
     {
       "id": "prd_0f7b12af716a",
@@ -4720,7 +4720,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-pyure-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4751,10 +4751,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-pyure-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Пюре — иллюстрация"
     },
     {
       "id": "prd_2654c8b1a98f",
@@ -4792,7 +4792,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-zharenaya-kartoshka-s-lukom-i-bekonom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4817,10 +4817,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-zharenaya-kartoshka-s-lukom-i-bekonom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Жареная картошка с луком и беконом — иллюстрация"
     },
     {
       "id": "prd_aa4c05228f26",
@@ -4872,7 +4872,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kuskus-s-baklazhanami-i-pomidorami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -4905,10 +4905,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kuskus-s-baklazhanami-i-pomidorami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Кускус с баклажанами и помидорами — иллюстрация"
     },
     {
       "id": "prd_40bf07c8fa21",
@@ -4942,7 +4942,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-ratatuy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -4971,10 +4971,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-ratatuy-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Рататуй — иллюстрация"
     },
     {
       "id": "prd_3dec97925c32",
@@ -5012,7 +5012,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kinoa-s-cherri-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -5037,10 +5037,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kinoa-s-cherri-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Киноа с черри — иллюстрация"
     },
     {
       "id": "prd_9c48c73dc36e",
@@ -5078,7 +5078,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-chechevitsa-s-lukom-i-morkovyu-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -5103,10 +5103,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-chechevitsa-s-lukom-i-morkovyu-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Чечевица с луком и морковью — иллюстрация"
     },
     {
       "id": "prd_850eb49e4cbe",
@@ -5159,7 +5159,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-struchkovaya-fasol-s-gretskimi-orekhami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -5191,10 +5191,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-struchkovaya-fasol-s-gretskimi-orekhami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Стручковая фасоль с грецкими орехами — иллюстрация"
     },
     {
       "id": "prd_95ccaa9920a9",
@@ -5228,7 +5228,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-tushenaya-kapusta-s-fasolyu-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5256,10 +5256,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-tushenaya-kapusta-s-fasolyu-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Тушёная капуста с фасолью — иллюстрация"
     },
     {
       "id": "prd_884a9e1f020b",
@@ -5293,7 +5293,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-tushenaya-kapusta-s-kuritsey-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5321,10 +5321,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-tushenaya-kapusta-s-kuritsey-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Тушёная капуста с курицей — иллюстрация"
     },
     {
       "id": "prd_3443a500ddc5",
@@ -5376,7 +5376,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-bulgur-s-ovoshchami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -5409,10 +5409,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-bulgur-s-ovoshchami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Булгур с овощами — иллюстрация"
     },
     {
       "id": "prd_5dbf07a13c01",
@@ -5477,7 +5477,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-funchoza-s-ovoshchami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5518,10 +5518,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-funchoza-s-ovoshchami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Фунчоза с овощами — иллюстрация"
     },
     {
       "id": "prd_b845c658182a",
@@ -5555,7 +5555,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kapusta-tushennaya-s-chechevitsey-i-sosiskami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5583,10 +5583,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kapusta-tushennaya-s-chechevitsey-i-sosiskami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Капуста, тушённая с чечевицей и сосисками — иллюстрация"
     },
     {
       "id": "prd_29639c144c1f",
@@ -5652,7 +5652,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-griby-v-smetannom-souse-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -5690,10 +5690,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-griby-v-smetannom-souse-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Грибы в сметанном соусе — иллюстрация"
     },
     {
       "id": "prd_2abbf87bf015",
@@ -5727,7 +5727,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-nut-v-souse-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5755,10 +5755,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-nut-v-souse-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Нут в соусе — иллюстрация"
     },
     {
       "id": "prd_502108c78530",
@@ -5792,7 +5792,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-ris-s-yablokami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5819,10 +5819,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-ris-s-yablokami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Рис с яблоками — иллюстрация"
     },
     {
       "id": "prd_4fae3d65a995",
@@ -5860,7 +5860,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kabachki-s-bolgarskim-pertsem-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -5885,10 +5885,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kabachki-s-bolgarskim-pertsem-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Кабачки с болгарским перцем — иллюстрация"
     },
     {
       "id": "prd_784746d9b9b0",
@@ -5936,7 +5936,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-baklazhany-s-yaytsom-i-lukom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -5970,10 +5970,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-baklazhany-s-yaytsom-i-lukom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Баклажаны с яйцом и луком — иллюстрация"
     },
     {
       "id": "prd_7e4dd21b04cd",
@@ -6026,7 +6026,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-zhulen-s-kuritsey-i-gribami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6059,10 +6059,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-zhulen-s-kuritsey-i-gribami-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Жульен с курицей и грибами — иллюстрация"
     },
     {
       "id": "prd_59e9ff3fd910",
@@ -6100,7 +6100,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kabachkovaya-pasta-s-kurinym-file-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6125,10 +6125,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kabachkovaya-pasta-s-kurinym-file-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Кабачковая паста с куриным филе — иллюстрация"
     },
     {
       "id": "prd_eee9d20bb407",
@@ -6177,7 +6177,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kartofelnyy-graten-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -6212,10 +6212,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kartofelnyy-graten-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Картофельный гратен — иллюстрация"
     },
     {
       "id": "prd_3fb28641fd8c",
@@ -6296,7 +6296,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-musaka-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6342,10 +6342,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-musaka-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Мусака — иллюстрация"
     },
     {
       "id": "prd_96f17a60f4bd",
@@ -6398,7 +6398,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-chkmeruli-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6430,10 +6430,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-chkmeruli-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Чкмерули — иллюстрация"
     },
     {
       "id": "prd_87121ca9c3e6",
@@ -6471,7 +6471,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kartoshka-po-derevenski-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6496,10 +6496,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kartoshka-po-derevenski-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Картошка по-деревенски — иллюстрация"
     },
     {
       "id": "prd_d89d90b1b52f",
@@ -6598,7 +6598,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-pastitsio-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6643,10 +6643,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-pastitsio-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Паститсио — иллюстрация"
     },
     {
       "id": "prd_3993f94fbe46",
@@ -6748,7 +6748,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-karbonara-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6796,10 +6796,10 @@
         ],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-karbonara-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Карбонара — иллюстрация"
     },
     {
       "id": "prd_c7fde8540428",
@@ -6880,7 +6880,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-pasta-alfredo-s-kuritsey-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -6925,10 +6925,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-pasta-alfredo-s-kuritsey-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Паста Альфредо с курицей — иллюстрация"
     },
     {
       "id": "prd_c416ac86c531",
@@ -6994,7 +6994,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-pechen-v-smetannom-souse-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7032,10 +7032,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-pechen-v-smetannom-souse-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Печень в сметанном соусе — иллюстрация"
     },
     {
       "id": "prd_e5c04e36b845",
@@ -7087,7 +7087,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-ryba-tsipura-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7119,10 +7119,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-ryba-tsipura-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Рыба ципура — иллюстрация"
     },
     {
       "id": "prd_06ca01b06ded",
@@ -7175,7 +7175,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-lobio-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7208,10 +7208,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-lobio-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Лобио — иллюстрация"
     },
     {
       "id": "prd_1fe436468aff",
@@ -7249,7 +7249,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-mezhivo-iz-baklazhanov-i-kabachkov-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7275,10 +7275,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-mezhivo-iz-baklazhanov-i-kabachkov-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Меживо из баклажанов и кабачков — иллюстрация"
     },
     {
       "id": "prd_c4b71750ce35",
@@ -7316,7 +7316,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-ovoshchnoe-ragu-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7343,10 +7343,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-ovoshchnoe-ragu-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Овощное рагу — иллюстрация"
     },
     {
       "id": "prd_37035f05acdd",
@@ -7384,7 +7384,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-kabachkovaya-ikra-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7410,10 +7410,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-kabachkovaya-ikra-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Кабачковая икра — иллюстрация"
     },
     {
       "id": "prd_80d80db3929e",
@@ -7451,7 +7451,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-baklazhannaya-ikra-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7477,10 +7477,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-baklazhannaya-ikra-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Баклажанная икра — иллюстрация"
     },
     {
       "id": "prd_0e66dfc15bcc",
@@ -7528,7 +7528,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-zapekanka-iz-kabachkov-s-syrom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -7563,10 +7563,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-zapekanka-iz-kabachkov-s-syrom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Запеканка из кабачков с сыром — иллюстрация"
     },
     {
       "id": "prd_b7c9f71cd1dd",
@@ -7633,7 +7633,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": "photos/dish-pasta-s-bryusselskoy-kapustoy-i-bekonom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7671,10 +7671,10 @@
         "source_ids": [],
         "complete": false
       },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
+      "image_small_url": "photos/dish-pasta-s-bryusselskoy-kapustoy-i-bekonom-480.webp",
+      "image_width": 1600,
       "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "image_alt": "Паста с брюссельской капустой и беконом — иллюстрация"
     },
     {
       "id": "prd_ef53bc560672",

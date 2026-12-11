@@ -6,11 +6,14 @@
   margin-inline:-20px;
   padding-inline:20px;
   padding-top:12px;
-  box-shadow:var(--shadow-sm);
   transition:top .18s ease;
 }
 .catalog-controls>.bar {
   margin-bottom:4px;
+}
+/* No shadows in the sticky controls; the focus ring (a separate box-shadow layer) stays. */
+.catalog-search input {
+  --tw-shadow:0 0 #0000;
 }
 .catalog-search {
   position:relative;
