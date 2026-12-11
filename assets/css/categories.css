@@ -226,3 +226,309 @@
     transition:none;
   }
 }
+
+/* Diet filter: button next to the search, options in a popover, active filters as chips.
+   Colors come only from tokens.css, so it works in all four themes. */
+.catalog-controls > .bar {
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+}
+.diet-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  min-height: 50px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--fd-radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 15px/22px var(--font-sans);
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.diet-trigger:hover,
+.diet-trigger[data-state="open"] {
+  background: var(--surface-sunken);
+}
+.diet-trigger[data-active] {
+  border-color: var(--brand-soft-ink);
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+}
+.diet-trigger:disabled {
+  opacity: .5;
+  cursor: default;
+}
+.diet-trigger:focus-visible,
+.diet-option:focus-visible,
+.diet-reset:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.diet-trigger-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--fd-radius-pill);
+  background: var(--brand-soft-ink);
+  color: var(--brand-soft);
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.diet-menu.diet-menu {
+  width: 340px;
+  padding: var(--space-2);
+  border-color: var(--line);
+  border-radius: var(--fd-radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+.diet-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 0 var(--space-1) var(--space-1) var(--space-2);
+}
+.diet-menu-title {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.diet-reset {
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--fd-radius-sm);
+  background: transparent;
+  color: var(--link);
+  font: 600 14px/20px var(--font-sans);
+  cursor: pointer;
+}
+.diet-reset:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.diet-options {
+  display: grid;
+  gap: 2px;
+}
+.diet-option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 10px var(--space-3) 10px var(--space-2);
+  border: 0;
+  border-radius: var(--fd-radius-md);
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+@media(hover:hover) {
+  .diet-option:hover {
+    background: var(--surface-sunken);
+  }
+}
+.diet-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--fd-radius-sm);
+  background: var(--surface);
+  color: var(--on-hero);
+}
+.diet-option[aria-pressed="true"] .diet-check {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+.diet-option-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.diet-option-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-2);
+  font: 600 15px/22px var(--font-sans);
+}
+.diet-option-hint {
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+.diet-preliminary {
+  padding: 0 6px;
+  border-radius: var(--fd-radius-sm);
+  background: var(--warning-soft);
+  color: var(--warning-soft-ink);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+}
+/* (i) after the title; the note opens in a small popover on tap, click or keyboard. */
+.diet-menu-heading,
+.sheet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.diet-info {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px -6px -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.diet-info:hover,
+.diet-info[data-state="open"] {
+  color: var(--ink);
+}
+.diet-info:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+.diet-info-tip.diet-info-tip {
+  width: 280px;
+  padding: var(--space-3);
+  border-color: var(--line);
+  border-radius: var(--fd-radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Nothing found: say why and offer the way back. */
+.catalog-empty {
+  max-width: 520px;
+  margin: var(--space-7) auto;
+  text-align: center;
+}
+.catalog-empty-title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.catalog-empty-text {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--ink-muted);
+}
+.catalog-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.catalog-empty-actions [data-slot="button"] {
+  --tw-shadow: 0 0 #0000;
+  min-height: 44px;
+}
+.catalog-empty-actions:empty {
+  display: none;
+}
+@media(max-width:600px) {
+  .diet-trigger {
+    width: 50px;
+    padding: 0;
+    justify-content: center;
+  }
+  .diet-trigger .ui-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .diet-trigger-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .diet-trigger-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 2px var(--bg);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .diet-trigger { transition: none; }
+}
+
+/* Phones: the filter opens as a bottom sheet (ResponsiveSheet, same as the dish card). */
+#diet-sheet .sheet-body {
+  padding-top: 20px;
+}
+#diet-sheet .sheet-close {
+  top: 20px;
+}
+#diet-sheet .sheet-title-row {
+  min-height: 44px;
+  padding-right: 52px;
+}
+#diet-sheet .diet-info .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+#diet-sheet .diet-options {
+  margin: var(--space-2) calc(-1 * var(--space-2)) 0;
+}
+#diet-sheet .diet-option {
+  min-height: 56px;
+}
+.diet-sheet-reset {
+  flex: none;
+  min-height: 54px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--fd-radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 16px/22px var(--font-sans);
+  cursor: pointer;
+}
+.diet-sheet-reset:disabled,
+.diet-sheet-show:disabled {
+  opacity: .5;
+  cursor: default;
+}
+.diet-sheet-show:disabled:hover {
+  filter: none;
+}
+.diet-sheet-reset:focus-visible,
+.diet-sheet-show:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.diet-sheet-show {
+  font: 600 16px/22px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}

@@ -23,6 +23,9 @@ export function ResponsiveSheet({
   restoreFocus = true,
   swipeToClose = false,
   onEscapeKeyDown,
+  description,
+  closeLabel,
+  titleAfter,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -37,6 +40,12 @@ export function ResponsiveSheet({
   restoreFocus?: boolean;
   swipeToClose?: boolean;
   onEscapeKeyDown?: (event: KeyboardEvent) => void;
+  /** Screen-reader description; the dish and order sheets have their own defaults. */
+  description?: string;
+  /** Adds a round close button in the top corner, as on the dish sheet. */
+  closeLabel?: string;
+  /** Inline control placed right after the title text, e.g. an info button. */
+  titleAfter?: ReactNode;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -48,6 +57,15 @@ export function ResponsiveSheet({
       if (body.current) body.current.scrollTop = 0;
     }
   }, [open, title]);
+  const titleNode = (
+    <SheetTitle
+      id={id === "order-sheet" ? "order-title" : "sheet-title"}
+      ref={heading}
+      tabIndex={-1}
+    >
+      {title}
+    </SheetTitle>
+  );
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
@@ -85,24 +103,24 @@ export function ResponsiveSheet({
             <Icon src="icons/close.svg" />
           </SheetClose>
         )}
+        {closeLabel && (
+          <SheetClose className="sheet-close" aria-label={closeLabel}>
+            <Icon src="icons/close.svg" />
+          </SheetClose>
+        )}
         {back && <div className="sheet-top">{back}{headerAction}</div>}
         <div
           className={`sheet-body ${id === "order-sheet" ? "order-content" : ""}`}
           ref={body}
         >
           {beforeTitle}
-          <SheetTitle
-            id={id === "order-sheet" ? "order-title" : "sheet-title"}
-            ref={heading}
-            tabIndex={-1}
-          >
-            {title}
-          </SheetTitle>
+          {titleAfter ? <div className="sheet-title-row">{titleNode}{titleAfter}</div> : titleNode}
           {!back && headerAction}
           <SheetDescription className="sr-only">
-            {id === "dish-sheet"
-              ? "Выбор варианта, количества и пожеланий к блюду."
-              : "Состав заказа, адрес и оплата."}{" "}
+            {description ??
+              (id === "dish-sheet"
+                ? "Выбор варианта, количества и пожеланий к блюду."
+                : "Состав заказа, адрес и оплата.")}{" "}
             Закрыть можно клавишей Escape или нажатием вне панели.
           </SheetDescription>
           {children}

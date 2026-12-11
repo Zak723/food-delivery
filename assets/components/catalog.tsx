@@ -22,6 +22,8 @@ import { useBasket } from "@/state/basket";
 import type { Menu, Product } from "@/lib/types";
 import { DishPhoto } from "./dish-photo";
 import { normalize, searchEntry, searchRanked } from "@/lib/search";
+import { dietIndex, fittingVariants, type DietId } from "@/lib/diet";
+import { DietFilter } from "./diet-filter";
 
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,12 +32,15 @@ const ProductCard = memo(function ProductCard({
   product,
   hidden,
   quantities,
+  fitting,
   onOpen,
   onAdd,
 }: {
   product: Product;
   hidden: boolean;
   quantities: Map<string, number>;
+  /** Variants that fit the active diet filters; undefined when no filter is on. */
+  fitting?: string[];
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
   onAdd: (product: Product) => void;
 }) {
@@ -47,9 +52,13 @@ const ProductCard = memo(function ProductCard({
   const variantCount = product.variants.length;
   const ingredients = product.ingredient_estimate?.items.join(", ");
   // Up to three variant names joined by a middle dot; the rest collapse into "ещё N".
-  const variantNames = product.variants.map(variant => variant.name);
+  const shownVariants = fitting && fitting.length < variantCount
+    ? product.variants.filter(variant => fitting.includes(variant.id))
+    : product.variants;
+  const variantNames = shownVariants.map(variant => variant.name);
+  const preferredVariant = shownVariants === product.variants ? undefined : shownVariants[0]?.id;
   const summary = variantCount > 1
-    ? [...variantNames.slice(0, 3), ...(variantCount > 3 ? [`ещё ${variantCount - 3}`] : [])].join(" · ")
+    ? [...variantNames.slice(0, 3), ...(variantNames.length > 3 ? [`ещё ${variantNames.length - 3}`] : [])].join(" · ")
     : ingredients
       ? ingredients[0].toLocaleUpperCase("ru") + ingredients.slice(1)
       : "Состав уточняется";
@@ -66,7 +75,7 @@ const ProductCard = memo(function ProductCard({
           className="product-open"
           aria-haspopup="dialog"
           aria-label={"Открыть блюдо: " + product.name}
-          onClick={(event) => onOpen(product, event.currentTarget)}
+          onClick={(event) => onOpen(product, event.currentTarget, preferredVariant)}
         />
         <DishPhoto product={product} context="catalog" />
         <CardHeader className="catalog-card-heading">
@@ -88,7 +97,7 @@ const ProductCard = memo(function ProductCard({
               aria-haspopup={single ? undefined : "dialog"}
               onClick={(event) => {
                 if (single) onAdd(product);
-                else onOpen(product, event.currentTarget);
+                else onOpen(product, event.currentTarget, preferredVariant);
               }}
             >
               <Plus size={20} strokeWidth={2.25} aria-hidden="true" />
@@ -114,6 +123,7 @@ export function Catalog({
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
 }) {
   const [query, setQuery] = useState("");
+  const [selectedDiets, setSelectedDiets] = useState<ReadonlySet<DietId>>(() => new Set());
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [arrows, setArrows] = useState({ previous: false, next: false });
   const controls = useRef<HTMLDivElement>(null),
@@ -167,7 +177,30 @@ export function Catalog({
         : menu?.products || [],
     [menu, index, search],
   );
-  const matches = useMemo(() => new Set(rankedProducts.map(p => p.id)), [rankedProducts]);
+  const diets = useMemo(() => dietIndex(menu), [menu]);
+  const fitting = useMemo(() => {
+    if (!selectedDiets.size) return null;
+    const result = new Map<string, string[]>();
+    for (const product of menu?.products || []) {
+      const ids = fittingVariants(diets, product, selectedDiets);
+      if (ids.length) result.set(product.id, ids);
+    }
+    return result;
+  }, [menu, diets, selectedDiets]);
+  const filteredProducts = useMemo(
+    () => (fitting ? rankedProducts.filter((p) => fitting.has(p.id)) : rankedProducts),
+    [rankedProducts, fitting],
+  );
+  const matches = useMemo(() => new Set(filteredProducts.map(p => p.id)), [filteredProducts]);
+  const filtering = !!search || !!fitting;
+  const toggleDiet = useCallback((id: DietId) => {
+    setSelectedDiets((old) => {
+      const next = new Set(old);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }, []);
+  const resetDiets = useCallback(() => setSelectedDiets(new Set()), []);
   const visibleCategories = useMemo(
     () =>
       menu?.categories.filter((c) =>
@@ -272,7 +305,7 @@ export function Catalog({
       window.removeEventListener("scroll", queue);
       window.removeEventListener("resize", measure);
     };
-  }, [active, menu, categoryKey, search, updateArrows]);
+  }, [active, menu, categoryKey, search, selectedDiets, updateArrows]);
   useLayoutEffect(() => {
     const tab = strip.current?.querySelector<HTMLElement>(
       `.category-tab[data-category="${activeCategory}"]`,
@@ -343,6 +376,7 @@ export function Catalog({
               <Icon src="icons/close.svg" />
             </Button>
           </div>
+          <DietFilter selected={selectedDiets} disabled={loading || !menu} resultCount={matches.size} onToggle={toggleDiet} onReset={resetDiets} />
         </div>
         <nav
           className="category-nav"
@@ -461,8 +495,8 @@ export function Catalog({
           </Button>
         </nav>
       </div>
-      <div id="count" role="status" aria-live="polite" hidden={!search}>
-        {search && `Найдено: ${matches.size} / ${menu?.products.length || 0}`}
+      <div id="count" role="status" aria-live="polite" hidden={!filtering}>
+        {filtering && `Найдено: ${matches.size} / ${menu?.products.length || 0}`}
       </div>
       <p id="catalog-error" role="alert" hidden={!error}>
         {error}
@@ -471,7 +505,7 @@ export function Catalog({
         {search ? <section id="search-results" className="category-section" data-category="search" aria-labelledby="search-title" hidden={!matches.size}>
           <h2 id="search-title" className="category-heading">Результаты поиска</h2>
           <div className="grid">
-            {rankedProducts.map(product => <ProductCard key={product.id} product={product} hidden={false} quantities={basket.quantities} onOpen={onOpen} onAdd={addOne} />)}
+            {filteredProducts.map(product => <ProductCard key={product.id} product={product} hidden={false} quantities={basket.quantities} fitting={fitting?.get(product.id)} onOpen={onOpen} onAdd={addOne} />)}
           </div>
         </section> : menu?.categories.map((category) => (
           <section
@@ -498,6 +532,7 @@ export function Catalog({
                     product={product}
                     hidden={!matches.has(product.id)}
                     quantities={basket.quantities}
+                    fitting={fitting?.get(product.id)}
                     onOpen={onOpen}
                     onAdd={addOne}
                   />
@@ -506,9 +541,20 @@ export function Catalog({
           </section>
         ))}
       </div>
-      <p id="empty" hidden={!menu || matches.size > 0}>
-        По запросу ничего не найдено.
-      </p>
+      <div id="empty" className="catalog-empty" hidden={!menu || matches.size > 0}>
+        <p className="catalog-empty-title">Ничего не нашлось</p>
+        <p className="catalog-empty-text">
+          {search && fitting
+            ? "Попробуйте другой запрос или уберите часть фильтров."
+            : fitting
+              ? "Таких блюд с этим сочетанием фильтров нет. Уберите один из них."
+              : "Попробуйте другое название или ингредиент."}
+        </p>
+        <div className="catalog-empty-actions">
+          {fitting && <Button type="button" variant="outline" onClick={resetDiets}>Сбросить фильтры</Button>}
+          {search && <Button type="button" variant="outline" onClick={() => { setQuery(""); searchInput.current?.focus(); }}>Очистить поиск</Button>}
+        </div>
+      </div>
     </section>
   );
 }
