@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import { ResponsiveSheet } from "./responsive-sheet";
 import { DishPhoto } from "./dish-photo";
 import {
@@ -41,61 +41,64 @@ export function DishDetails({
   const plus = useRef<HTMLButtonElement>(null);
   useEffect(() => { setQuantity(Math.max(1, inBasket)); }, [variantId, inBasket]);
   const variant = product.variants.find((v) => v.id === variantId)!;
-  const rows = product.variants.map((item) => {
-    const inBasket = basket.quantities.get(item.id) || 0;
-    const price = (
+  const chooseVariant = (value: string) => {
+    setVariantId(value);
+    setNotes("");
+    setQuantity(Math.max(1, basket.quantities.get(value) || 0));
+  };
+  const portionClass = (item: Product["variants"][number]) =>
+    !item.portion || item.portion.unit === "serving" ? "portion-missing" : "";
+  const badge = (item: Product["variants"][number]) => {
+    const count = basket.quantities.get(item.id) || 0;
+    return (
+      <Badge className="cart-badge" data-variant-id={item.id} hidden={!count} aria-label={"В корзине: " + count}>
+        {count || ""}
+      </Badge>
+    );
+  };
+  const cardPicker = (
+    <RadioGroupPrimitive.Root
+      className="variant-cards"
+      name="dish-variant"
+      value={variantId}
+      onValueChange={chooseVariant}
+      aria-label="Выберите вариант"
+    >
+      {product.variants.map((item) => (
+        <RadioGroupPrimitive.Item
+          key={item.id}
+          id={item.id}
+          value={item.id}
+          className="variant-card"
+          data-variant-id={item.id}
+          aria-label={`${item.name} — ${moneyLabel(item.price_minor)}`}
+        >
+          <span className="variant-card-name">
+            {item.name}
+            <small className={portionClass(item)}>{portionLabel(item.portion)}</small>
+          </span>
+          <span className="variant-price">
+            <b>{moneyLabel(item.price_minor)}</b>
+            {badge(item)}
+          </span>
+          <small className="allergen-text">{allergenLabel(item, menu)}</small>
+        </RadioGroupPrimitive.Item>
+      ))}
+    </RadioGroupPrimitive.Root>
+  );
+  const rows = product.variants.map((item) => (
+    <li className="variant-row" key={item.id} data-variant-id={item.id}>
+      <span>
+        {item.name}
+        <small className={portionClass(item)}>{portionLabel(item.portion)}</small>
+      </span>
       <div className="variant-price">
         <b>{moneyLabel(item.price_minor)}</b>
-        <Badge className="cart-badge" data-variant-id={item.id} hidden={!inBasket} aria-label={"В корзине: " + inBasket}>
-          {inBasket || ""}
-        </Badge>
+        {badge(item)}
       </div>
-    );
-    return (
-      <li className="variant-row" key={item.id} data-variant-id={item.id}>
-        {product.variants.length > 1 ? (
-          <label className="variant-choice" htmlFor={item.id}>
-            <span>
-              {item.name}
-              <small
-                className={
-                  !item.portion || item.portion.unit === "serving"
-                    ? "portion-missing"
-                    : ""
-                }
-              >
-                {portionLabel(item.portion)}
-              </small>
-            </span>
-            {price}
-            <RadioGroupItem
-              id={item.id}
-              value={item.id}
-              aria-label={`${item.name} — ${moneyLabel(item.price_minor)}`}
-            />
-            <small className="allergen-text">{allergenLabel(item, menu)}</small>
-          </label>
-        ) : (
-          <>
-            <span>
-              {item.name}
-              <small
-                className={
-                  !item.portion || item.portion.unit === "serving"
-                    ? "portion-missing"
-                    : ""
-                }
-              >
-                {portionLabel(item.portion)}
-              </small>
-            </span>
-            {price}
-            <small className="allergen-text">{allergenLabel(item, menu)}</small>
-          </>
-        )}
-      </li>
-    );
-  });
+      <small className="allergen-text">{allergenLabel(item, menu)}</small>
+    </li>
+  ));
   return (
     <ResponsiveSheet
       id="dish-sheet"
@@ -167,14 +170,7 @@ export function DishDetails({
       {product.variants.length > 1 ? (
         <fieldset className="sheet-options">
           <legend>Выберите вариант</legend>
-          <RadioGroup
-            name="dish-variant"
-            value={variantId}
-            onValueChange={value => { setVariantId(value); setNotes(""); }}
-            aria-label="Выберите вариант"
-          >
-            <ul>{rows}</ul>
-          </RadioGroup>
+          {cardPicker}
         </fieldset>
       ) : (
         <ul>{rows}</ul>
