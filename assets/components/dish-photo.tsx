@@ -1,11 +1,24 @@
 import type { Product } from "@/lib/types";
 import { iconPath } from "@/lib/menu";
+import { Icon } from "./icon";
 
 export function DishPhoto({ product, context }: {
   product?: Product;
   context: "catalog" | "details" | "basket";
 }) {
-  if (!product?.image_url) return null;
+  if (!product) return null;
+  // No own illustration yet: category icon with the theme ornament along the edges
+  // (design-system placeholder), not a stock photo. The small cart thumbnail shows the icon only.
+  if (!product.image_url) {
+    const category = product.category_ids[0];
+    return (
+      <figure className={`dish-photo dish-photo--${context} dish-photo--placeholder`} aria-hidden="true">
+        {context !== "basket" && <span className="fd-ornament fd-ornament-sm dish-placeholder-edge" />}
+        {category && <Icon className="dish-placeholder-icon" src={`icons/${category}.svg`} />}
+        {context !== "basket" && <span className="fd-ornament fd-ornament-sm dish-placeholder-edge" />}
+      </figure>
+    );
+  }
   const small = product.image_small_url || product.image_url;
   return (
     <figure className={`dish-photo dish-photo--${context}`}>

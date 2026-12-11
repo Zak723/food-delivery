@@ -7769,7 +7769,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7818,11 +7818,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b0dfebee93fe",
@@ -7902,7 +7898,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -7945,11 +7941,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_0ab5827f118d",
@@ -7987,7 +7979,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8012,11 +8004,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7553d5bc1ba6",
@@ -8054,7 +8042,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8079,11 +8067,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b71f91b65afa",
@@ -8149,7 +8133,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8187,11 +8171,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_27d04dd55fe2",
@@ -8266,7 +8246,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -8311,11 +8291,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d012d64345f4",
@@ -8364,7 +8340,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -8398,11 +8374,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6f562d8560e2",
@@ -8501,7 +8473,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8546,11 +8518,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ae532f15be27",
@@ -8617,7 +8585,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8655,11 +8623,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_dc6220353de4",
@@ -8711,7 +8675,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8742,11 +8706,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c21f3cb3e1c2",
@@ -8784,7 +8744,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8808,11 +8768,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_285cd5d9067f",
@@ -8850,7 +8806,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8876,11 +8832,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7fc5bd18f6de",
@@ -8914,7 +8866,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -8940,11 +8892,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_9931eb6933a7",
@@ -9005,7 +8953,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -9044,11 +8992,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2e88fcf0dab7",
@@ -9152,7 +9096,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9204,11 +9148,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_83138c4a4f90",
@@ -9275,7 +9215,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9313,11 +9253,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_506bec81226d",
@@ -9399,7 +9335,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9444,11 +9380,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b2f635667ca7",
@@ -9500,7 +9432,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9531,11 +9463,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_89be91ca1256",
@@ -9573,7 +9501,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9598,11 +9526,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_f1f6d0764421",
@@ -9650,7 +9574,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -9684,11 +9608,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8d082cab2c76",
@@ -9755,7 +9675,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9793,11 +9713,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_29cd58a48652",
@@ -9864,7 +9780,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9901,11 +9817,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e39221971231",
@@ -9972,7 +9884,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10009,11 +9921,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_988d3bb9c324",
@@ -10051,7 +9959,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10076,11 +9984,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7a94067138fd",
@@ -10114,7 +10018,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -10140,11 +10044,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c2519a3ecc7a",
@@ -10233,7 +10133,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10278,11 +10178,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b53af2d05739",
@@ -10439,7 +10335,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10473,11 +10369,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_7fae95083912",
@@ -10562,7 +10454,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -10608,11 +10500,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_5b4d4e0309e3",
@@ -10697,7 +10585,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -10742,11 +10630,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7c9e802bc65f",
@@ -10827,7 +10711,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10870,11 +10754,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c20064a42d32",
@@ -11247,7 +11127,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -11295,11 +11175,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_edb371cb1ac7",
@@ -12163,7 +12039,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12240,11 +12116,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_464fbd7404c2",
@@ -12328,7 +12200,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12373,11 +12245,7 @@
           "pancakes"
         ],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_5baeaca1dc74",
@@ -12462,7 +12330,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -12508,11 +12376,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_95227ee78ec1",
@@ -12595,7 +12459,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12637,11 +12501,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_48c82fef622e",
@@ -12722,7 +12582,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12764,11 +12624,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_103758e3b8bd",
@@ -12849,7 +12705,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12893,11 +12749,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c60d710fcb9f",
@@ -12978,7 +12830,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -13021,11 +12873,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_cefdd6e8a06d",
@@ -13102,7 +12950,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -13142,11 +12990,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_86117334bf8c",
@@ -13355,7 +13199,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -13392,11 +13236,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_6f54872c5450",
@@ -13477,7 +13317,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -13520,11 +13360,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_67f113c9fbde",
@@ -13601,7 +13437,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -13647,11 +13483,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7c87bd97dbcc",
@@ -13740,7 +13572,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -13785,11 +13617,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_90aa871f7206",
@@ -13874,7 +13702,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -13919,11 +13747,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_aef750452b5e",
@@ -14004,7 +13828,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -14047,11 +13871,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6adcedf2e9db",
@@ -14136,7 +13956,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -14181,11 +14001,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_17d2bf280701",
@@ -14266,7 +14082,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -14311,11 +14127,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3d50109e3535",
@@ -14392,7 +14204,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -14438,11 +14250,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3c935ef12f60",
@@ -14583,7 +14391,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -14617,11 +14425,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_6e86e1f7e48d",
@@ -14702,7 +14506,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -14746,11 +14550,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_fc9902b4e68b",
@@ -14831,7 +14631,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -14874,11 +14674,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_97c8fddf091f",
@@ -14955,7 +14751,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15001,11 +14797,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6f20e935806d",
@@ -15086,7 +14878,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -15130,11 +14922,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6282772f4501",
@@ -15197,7 +14985,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15236,11 +15024,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_725846471977",
@@ -15303,7 +15087,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15343,11 +15127,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6bf748fe84f9",
@@ -15423,7 +15203,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15469,11 +15249,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d1b6e309b202",
@@ -15536,7 +15312,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15575,11 +15351,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_14ca7bc89eca",
@@ -15642,7 +15414,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15681,11 +15453,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6b650769d611",
@@ -15748,7 +15516,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15788,11 +15556,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ebf1a7129ceb",
@@ -15869,7 +15633,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15915,11 +15679,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_33f22e4329cb",
@@ -15996,7 +15756,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -16042,11 +15802,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_adaa1c0cbb0b",
@@ -16123,7 +15879,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -16168,11 +15924,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_04abb9ca5e63",
@@ -16239,7 +15991,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -16277,11 +16029,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_f1b426e6ee3c",
@@ -16358,7 +16106,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -16404,11 +16152,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_52257162767b",
@@ -16561,7 +16305,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -16592,11 +16336,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_b4afbffed36e",
@@ -16878,7 +16618,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -16917,11 +16657,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_c18bbdfd69ef",
@@ -17054,7 +16790,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -17091,11 +16827,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_a3dd77a3b973",
@@ -17162,7 +16894,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17199,11 +16931,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8753b3fb6aae",
@@ -17272,7 +17000,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17310,11 +17038,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b731c8bc4877",
@@ -17381,7 +17105,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17419,11 +17143,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7738d13741bb",
@@ -17461,7 +17181,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17487,11 +17207,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_f591eea6116e",
@@ -17529,7 +17245,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17554,11 +17270,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_0d047e67585c",
@@ -17596,7 +17308,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17621,11 +17333,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b7d456e5716b",
@@ -17663,7 +17371,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17688,11 +17396,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3ed96021e0cf",
@@ -17759,7 +17463,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -17797,11 +17501,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d11bc598828a",
@@ -17910,7 +17610,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -17939,11 +17639,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_ff83382bef5f",
@@ -18056,7 +17752,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -18085,11 +17781,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_dda2fe8bb37b",
@@ -18140,7 +17832,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -18154,11 +17846,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_a492ee24228f",
@@ -18196,7 +17884,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18220,11 +17908,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b9146ad97998",
@@ -18262,7 +17946,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18287,11 +17971,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_5737bad35fda",
@@ -18360,7 +18040,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18398,11 +18078,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8c164d2844d3",
@@ -18440,7 +18116,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18466,11 +18142,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_cfd6cf07a885",
@@ -18537,7 +18209,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18575,11 +18247,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c86f69396a06",
@@ -18617,7 +18285,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18641,11 +18309,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_cdd923cafdd7",
@@ -18683,7 +18347,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18706,11 +18370,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2859d3988884",
@@ -18748,7 +18408,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18772,11 +18432,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3cac79198e0d",
@@ -18837,7 +18493,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18868,11 +18524,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6c9de6776ee0",
@@ -18939,7 +18591,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -18977,11 +18629,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_770ced9dc3a1",
@@ -19019,7 +18667,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19044,11 +18692,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_96792bca0f6c",
@@ -19117,7 +18761,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19156,11 +18800,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2dd96c170de1",
@@ -19198,7 +18838,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19224,11 +18864,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_41360f4208f2",
@@ -19266,7 +18902,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19290,11 +18926,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e4f3d547cf8c",
@@ -19332,7 +18964,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19356,11 +18988,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b0ee68433e7b",
@@ -19398,7 +19026,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19423,11 +19051,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8b298a5906e3",
@@ -19480,7 +19104,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19512,11 +19136,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_530f8fc17571",
@@ -19554,7 +19174,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19579,11 +19199,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_5b344fc72280",
@@ -19621,7 +19237,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19647,11 +19263,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_324ef9b45fc8",
@@ -19689,7 +19301,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19715,11 +19327,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_f3b74153c5f7",
@@ -19802,7 +19410,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -19844,11 +19452,7 @@
           "russian_salad"
         ],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_4a08d3b213ab",
@@ -19925,7 +19529,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -19972,11 +19576,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2a3cc382472f",
@@ -20104,7 +19704,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20168,11 +19768,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_41df45bb389f",
@@ -20235,7 +19831,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20276,11 +19872,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_f912d5f78f84",
@@ -20343,7 +19935,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20385,11 +19977,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8f26393d9d95",
@@ -20423,7 +20011,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20450,11 +20038,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ae26122f976c",
@@ -20517,7 +20101,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20551,11 +20135,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_9eb31174036c",
@@ -20632,7 +20212,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20679,11 +20259,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3c9ef87d1967",
@@ -20746,7 +20322,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20787,11 +20363,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e9344ac7c162",
@@ -20868,7 +20440,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -20916,11 +20488,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2940d21dfbc5",
@@ -20997,7 +20565,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21037,11 +20605,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d01098aa41ec",
@@ -21118,7 +20682,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21168,11 +20732,7 @@
           "snow_queen"
         ],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6979a1e6e898",
@@ -21235,7 +20795,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21275,11 +20835,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_09f72372bf7f",
@@ -21356,7 +20912,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21396,11 +20952,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_361c60cde6e6",
@@ -21476,7 +21028,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21522,11 +21074,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e19149d2c736",
@@ -21589,7 +21137,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21623,11 +21171,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ef906fb8a336",
@@ -21676,7 +21220,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21711,11 +21255,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c326c5cb241f",
@@ -21764,7 +21304,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21799,11 +21339,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_9364b6ce6b74",
@@ -21866,7 +21402,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -21900,11 +21436,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a435f84d753b",
@@ -22013,7 +21545,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22075,11 +21607,7 @@
           "caesar"
         ],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a8cf9a01a8b7",
@@ -22132,7 +21660,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -22166,11 +21694,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_792164028864",
@@ -22204,7 +21728,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22231,11 +21755,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_dd3f3866dbb7",
@@ -22283,7 +21803,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22317,11 +21837,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_49dba5bc12e1",
@@ -22369,7 +21885,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22403,11 +21919,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a91021121715",
@@ -22441,7 +21953,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22468,11 +21980,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_0be9e2cf4b16",
@@ -22564,7 +22072,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22616,11 +22124,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_1d678eab9cb1",
@@ -22654,7 +22158,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22681,11 +22185,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_60fd36976139",
@@ -22719,7 +22219,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22746,11 +22246,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_058253fdc876",
@@ -22813,7 +22309,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22851,11 +22347,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e0fc9c12869e",
@@ -22889,7 +22381,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -22915,11 +22407,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e7d8be379084",
@@ -22967,7 +22455,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23000,11 +22488,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_78c779634381",
@@ -23038,7 +22522,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23065,11 +22549,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6a9857b00cff",
@@ -23117,7 +22597,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23150,11 +22630,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_02b5c8a89d61",
@@ -23217,7 +22693,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23256,11 +22732,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d8775fb31b98",
@@ -23294,7 +22766,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23321,11 +22793,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_73e11a7b6e06",
@@ -23453,7 +22921,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23518,11 +22986,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a9f30ae63634",
@@ -23570,7 +23034,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23604,11 +23068,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_85b306b70c47",
@@ -23656,7 +23116,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23690,11 +23150,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8d6e8c5f829b",
@@ -23742,7 +23198,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23775,11 +23231,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_abfd6a57dcea",
@@ -23842,7 +23294,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23881,11 +23333,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e06d9f51c10d",
@@ -23948,7 +23396,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -23987,11 +23435,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_f6deacc286b6",
@@ -24068,7 +23512,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -24115,11 +23559,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_25ccc9180e51",
@@ -24168,7 +23608,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -24201,11 +23641,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_20268d34bc0d",
@@ -24243,7 +23679,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24268,11 +23704,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_566a97b81905",
@@ -24353,7 +23785,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24396,11 +23828,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_9d2241371a6e",
@@ -24453,7 +23881,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24484,11 +23912,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_61fc2a39c494",
@@ -24586,7 +24010,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24612,11 +24036,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_1701ffdd3f6b",
@@ -24711,7 +24131,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24759,11 +24179,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_15fbaa610cf2",
@@ -24844,7 +24260,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24888,11 +24304,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_16ce4d74b46c",
@@ -24930,7 +24342,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -24953,11 +24365,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_95b73df70d71",
@@ -25009,7 +24417,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25040,11 +24448,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_72f243100bab",
@@ -25096,7 +24500,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25128,11 +24532,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_9b6d322ed8bf",
@@ -25199,7 +24599,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -25239,11 +24639,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d72fe1aea144",
@@ -25295,7 +24691,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25326,11 +24722,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_9458a6f20cfd",
@@ -25411,7 +24803,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25449,11 +24841,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_670c1eaa41fa",
@@ -25519,7 +24907,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25556,11 +24944,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ab84f6d986ff",
@@ -25654,7 +25038,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25704,11 +25088,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a3268df1d747",
@@ -25789,7 +25169,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25832,11 +25212,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_904d9efa4df0",
@@ -25926,7 +25302,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -25969,11 +25345,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b311d12ae0a6",
@@ -26007,7 +25379,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -26028,11 +25400,7 @@
         "items": [],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c6fc14bc2ee1",
@@ -26112,7 +25480,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -26156,11 +25524,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8d05c46f66e6",
@@ -26226,7 +25590,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -26264,11 +25628,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_e0f28df21f16",
@@ -26318,7 +25678,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -26354,11 +25714,7 @@
           "hummus"
         ],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_39a26824c9e4",
@@ -26435,7 +25791,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -26481,11 +25837,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_413e3a47b3af",
@@ -26533,7 +25885,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -26568,11 +25920,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3c91192599ac",
@@ -26678,7 +26026,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -26728,11 +26076,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_1168b381fee3",
@@ -26828,7 +26172,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -26878,11 +26222,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_efb0e824d42c",
@@ -26963,7 +26303,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -27007,11 +26347,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2127e2bc700b",
@@ -27088,7 +26424,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -27134,11 +26470,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2b640bc125a0",
@@ -27215,7 +26547,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -27261,11 +26593,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_1c5f1fad8fc5",
@@ -27371,7 +26699,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -27431,11 +26759,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ac4d358324c3",
@@ -27680,7 +27004,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -27722,11 +27046,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_21e0c771a1a4",
@@ -27803,7 +27123,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -27850,11 +27170,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_bdeb5be2431f",
@@ -27935,7 +27251,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -27980,11 +27296,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ee03a57d536a",
@@ -28065,7 +27377,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -28109,11 +27421,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2be460f97ee9",
@@ -28194,7 +27502,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -28238,11 +27546,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_198207cdbe99",
@@ -28358,7 +27662,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -28410,11 +27714,7 @@
           "baklava"
         ],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6b1d875519ae",
@@ -28495,7 +27795,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -28539,11 +27839,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_1b48912fb18e",
@@ -28624,7 +27920,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -28669,11 +27965,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8f9bfdea4115",
@@ -28750,7 +28042,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -28795,11 +28087,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d889d21b9738",
@@ -28988,7 +28276,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -29021,11 +28309,7 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial",
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      "description_origin": "editorial"
     },
     {
       "id": "prd_f0670b3266a1",
@@ -29102,7 +28386,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -29148,11 +28432,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_84d55736bfd9",
@@ -29229,7 +28509,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -29276,11 +28556,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_94237e26a9ee",
@@ -29357,7 +28633,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -29403,11 +28679,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d35f3652f6b1",
@@ -29488,7 +28760,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -29532,11 +28804,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_11271c9eb60e",
@@ -29621,7 +28889,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -29667,11 +28935,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_86172af1198b",
@@ -29748,7 +29012,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -29794,11 +29058,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b39071f61d00",
@@ -29879,7 +29139,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -29920,11 +29180,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_70325efa50ad",
@@ -30020,7 +29276,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -30070,11 +29326,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_0554d3c1b253",
@@ -30151,7 +29403,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -30198,11 +29450,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c719d0620a29",
@@ -30308,7 +29556,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -30358,11 +29606,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_42077e3061ac",
@@ -30443,7 +29687,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -30488,11 +29732,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6ffd0aac2f59",
@@ -30569,7 +29809,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -30615,11 +29855,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_97b0867f074e",
@@ -30700,7 +29936,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -30744,11 +29980,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b07f3cf8a019",
@@ -30829,7 +30061,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -30875,11 +30107,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_778f395664e5",
@@ -30968,7 +30196,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -31012,11 +30240,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_be3bdc5fbd59",
@@ -31122,7 +30346,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -31172,11 +30396,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_443dc4e8e031",
@@ -31257,7 +30477,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -31301,11 +30521,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_4d730fb3b37a",
@@ -31382,7 +30598,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -31429,11 +30645,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_eca03218071e",
@@ -31500,7 +30712,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -31537,11 +30749,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_d7fc3948356e",
@@ -31618,7 +30826,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -31665,11 +30873,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a4792a65e7b0",
@@ -31746,7 +30950,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -31793,11 +30997,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_60c8a0562c67",
@@ -31878,7 +31078,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -31923,11 +31123,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ddcc2f421dbd",
@@ -32019,7 +31215,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -32072,11 +31268,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_ef70bb2f2883",
@@ -32153,7 +31345,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -32200,11 +31392,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_84e6bdd5ad0b",
@@ -32294,7 +31482,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -32347,11 +31535,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_bd9e5d94d7ad",
@@ -32453,7 +31637,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -32506,11 +31690,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_36dbf4c14633",
@@ -32587,7 +31767,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -32632,11 +31812,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_302f820ff28c",
@@ -32735,7 +31911,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -32787,11 +31963,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_393040312e8b",
@@ -32872,7 +32044,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -32916,11 +32088,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_1844fde0bbd0",
@@ -33012,7 +32180,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -33064,11 +32232,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7763fc65ec66",
@@ -33149,7 +32313,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -33194,11 +32358,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_937be410c12a",
@@ -33303,7 +32463,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -33363,11 +32523,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_348d4dac0f9e",
@@ -33458,7 +32614,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -33511,11 +32667,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_7f2581190c21",
@@ -33592,7 +32744,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -33638,11 +32790,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_8f1aa4dfb962",
@@ -33734,7 +32882,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -33787,11 +32935,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3098f1c430b8",
@@ -33883,7 +33027,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -33936,11 +33080,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_a2d1065fd2c5",
@@ -34021,7 +33161,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -34066,11 +33206,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_24f1e747ac53",
@@ -34147,7 +33283,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34192,11 +33328,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_010da3b68f22",
@@ -34273,7 +33405,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34319,11 +33451,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_c43662f58966",
@@ -34400,7 +33528,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34446,11 +33574,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_32a9798ff3e4",
@@ -34531,7 +33655,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -34576,11 +33700,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3d7bd982df3c",
@@ -34657,7 +33777,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34703,11 +33823,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_3d390dc31566",
@@ -34784,7 +33900,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34830,11 +33946,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_69e6432787b7",
@@ -34915,7 +34027,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34961,11 +34073,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_6510255712b0",
@@ -35018,7 +34126,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -35049,11 +34157,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_5a4b1a136423",
@@ -35116,7 +34220,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -35154,11 +34258,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_291b3f66fab4",
@@ -35252,7 +34352,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -35301,11 +34401,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_b3a443062395",
@@ -35414,7 +34510,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -35470,11 +34566,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_2cddccd092bf",
@@ -35527,7 +34619,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -35559,11 +34651,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     },
     {
       "id": "prd_4aba25b59391",
@@ -35628,7 +34716,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": "photos/dish-borsch-1.jpg",
+      "image_url": null,
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -35665,11 +34753,7 @@
         ],
         "source_ids": [],
         "complete": false
-      },
-      "image_small_url": "photos/dish-borsch-1-480.webp",
-      "image_width": 1440,
-      "image_small_width": 480,
-      "image_alt": "Борщ — пример подачи"
+      }
     }
   ],
   "service": {

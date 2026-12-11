@@ -429,25 +429,12 @@ from menu_descriptions import add_descriptions
 add_descriptions(menu)
 from menu_ingredients import add_ingredients
 add_ingredients(menu, OUT)
-photo_manifest = ROOT/'source/dish_photos.json'
-if photo_manifest.exists():
-    photos = json.loads(photo_manifest.read_text(encoding='utf-8'))['photos']
-    for product in products:
-        photo = photos.get(product['id'])
-        if photo:
-            assert photo['license'] in ['CC0', 'Public domain'], photo['license']
-            for key in ['image_url', 'image_small_url']:
-                assert (OUT/photo[key]).is_file(), photo[key]
-                product[key] = photo[key]
-            product['image_alt'] = product['name'] + ' — пример подачи'
-            product['image_width'] = photo['image_width']
-            product['image_small_width'] = photo['image_small_width']
 local_photo_manifest = ROOT/'source/local_dish_photos.json'
 if local_photo_manifest.exists():
     local_photo_data = json.loads(local_photo_manifest.read_text(encoding='utf-8'))
     local_photos = local_photo_data['photos']
     for product in products:
-        photo = local_photos.get(product['id']) or local_photo_data.get('default_photo')
+        photo = local_photos.get(product['id'])
         if photo:
             for key in ['image_url', 'image_small_url']:
                 assert (OUT/photo[key]).is_file(), photo[key]
@@ -455,6 +442,11 @@ if local_photo_manifest.exists():
             product['image_width'] = photo['image_width']
             product['image_small_width'] = photo['image_small_width']
             product['image_alt'] = photo.get('image_alt', product['name'] + ' — пример подачи')
+        elif local_photo_data.get('without_own_photo') == 'placeholder':
+            # No own illustration: the site draws the theme ornament placeholder instead of a stock photo.
+            product['image_url'] = None
+            for key in ['image_small_url', 'image_width', 'image_small_width', 'image_alt']:
+                product.pop(key, None)
 write_research(OUT,menu)
 (OUT/'menu.json').write_text(json.dumps(menu,ensure_ascii=False,indent=2),encoding='utf-8')
 

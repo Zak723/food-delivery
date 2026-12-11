@@ -66,3 +66,40 @@
   box-shadow:var(--shadow-sm);
 }
 .dish-photo-close .ui-icon { width:20px; height:20px; }
+
+/* No own illustration yet: category icon in the middle, theme ornament strips along
+   the top and bottom edges, on the sunken surface. Same proportions as the photo in
+   each place, so cards keep their layout. The cart thumbnail shows the icon only. */
+.dish-photo--placeholder {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+}
+.dish-placeholder-edge { align-self: start; }
+.dish-placeholder-edge:last-child { align-self: end; transform: scaleY(-1); }
+.dish-photo--placeholder .dish-placeholder-icon {
+  width: 34%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: 64px;
+  color: var(--brand);
+}
+.dish-photo--catalog.dish-photo--placeholder { aspect-ratio: 1; border-radius: 16px; }
+.dish-photo--details.dish-photo--placeholder { border-radius: 0; }
+.dish-photo--details.dish-photo--placeholder .dish-placeholder-icon { width: 88px; max-width: none; }
+.dish-photo--basket.dish-photo--placeholder {
+  grid-template-rows: 1fr;
+  width: 64px;
+  height: 64px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+.dish-photo--basket.dish-photo--placeholder .dish-placeholder-icon { width: 30px; max-width: none; }
+@media(max-width:380px) {
+  .dish-photo--basket.dish-photo--placeholder { width: 48px; height: 48px; }
+  .dish-photo--basket.dish-photo--placeholder .dish-placeholder-icon { width: 24px; }
+}
