@@ -149,16 +149,6 @@ ul {
   display: flex;
   flex-direction: column;
 }
-.variant-choice > [role="radio"] {
-  grid-column: 3;
-  grid-row: 1;
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-}
-.variant-choice:has([data-state="checked"]) > span {
-  color: var(--ink);
-}
 .payment-choice:has([data-state="checked"]),
 .delivery-day:has([data-state="checked"]) {
   border-color: var(--brand-strong);
