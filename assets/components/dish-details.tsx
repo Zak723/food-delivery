@@ -41,6 +41,7 @@ export function DishDetails({
   const plus = useRef<HTMLButtonElement>(null);
   useEffect(() => { setQuantity(Math.max(1, inBasket)); }, [variantId, inBasket]);
   const variant = product.variants.find((v) => v.id === variantId)!;
+  const total = moneyLabel(variant.price_minor * quantity);
   const chooseVariant = (value: string) => {
     setVariantId(value);
     setNotes("");
@@ -149,6 +150,7 @@ export function DishDetails({
           </div>
           <Button
             className="sheet-add"
+            data-long-price={total.length > 7 || undefined}
             onClick={() => {
               basket.setVariantQuantity(product, variant, quantity, notes);
               onClose();
@@ -157,7 +159,7 @@ export function DishDetails({
             <span>{inBasket ? "Сохранить" : "В корзину"}</span>
             <span aria-hidden="true">·</span>
             <span id="sheet-price">
-              {moneyLabel(variant.price_minor * quantity)}
+              {total}
             </span>
           </Button>
         </div>

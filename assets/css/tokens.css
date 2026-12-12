@@ -17,6 +17,9 @@
   --on-brand: #ffffff;
   --brand-soft: #f3e7c9;
   --brand-soft-ink: #6e5210;
+  --select: var(--ink);
+  --select-soft: var(--brand-soft);
+  --select-soft-ink: var(--brand-soft-ink);
   --link: #b3141b;
   --danger: #b3141b;
   --danger-soft: #f8dcdc;
@@ -53,6 +56,9 @@
   --on-brand: #ffffff;
   --brand-soft: #fde6d8;
   --brand-soft-ink: #a6400f;
+  --select: var(--brand);
+  --select-soft: color-mix(in srgb,var(--brand) 9%,var(--surface));
+  --select-soft-ink: var(--brand);
   --link: #1d4e9e;
   --danger: #b3261e;
   --danger-soft: #f9e1dc;
@@ -89,6 +95,9 @@
   --on-brand: #1a1210;
   --brand-soft: #3d2a10;
   --brand-soft-ink: #f0c04e;
+  --select: var(--brand-strong);
+  --select-soft: var(--brand-soft);
+  --select-soft-ink: var(--brand-soft-ink);
   --link: #e0a526;
   --danger: #f2867a;
   --danger-soft: #3d1d19;
@@ -125,6 +134,9 @@
   --on-brand: #ffffff;
   --brand-soft: #fde3d3;
   --brand-soft-ink: #a63a0a;
+  --select: var(--success);
+  --select-soft: var(--success-soft);
+  --select-soft-ink: var(--success-soft-ink);
   --link: #b8410c;
   --danger: #b3261e;
   --danger-soft: #f9e1dc;

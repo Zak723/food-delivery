@@ -224,7 +224,7 @@ html {
   justify-content:space-between;
   width:128px;
   height:54px;
-  padding:0 2px;
+  padding:0 5px;
 }
 .quantity-expanded button {
   display:grid;
@@ -465,12 +465,12 @@ html.sheet-open .order-button {
     gap:8px;
   }
   .quantity-expanded {
-    width:116px;
+    width:122px;
   }
   .sheet-add {
     font-size:15px;
-    padding-inline:12px;
-    gap:8px;
+    padding-inline:9px;
+    gap:5px;
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -484,6 +484,24 @@ html.sheet-open .order-button {
 @media print {
   .dish-sheet,.order-button {
     display:none!important;
+  }
+}
+/* The label and the price stay on one line; a price from 100 € gets slightly smaller text on phones. */
+#dish-sheet .sheet-add {
+  white-space:nowrap;
+}
+@media(max-width:400px) {
+  #dish-sheet .sheet-add[data-long-price] {
+    padding-inline:9px;
+    font-size:15px;
+  }
+}
+@media(max-width:350px) {
+  #dish-sheet .sheet-add {
+    font-size:13px;
+  }
+  #dish-sheet .sheet-add[data-long-price] {
+    font-size:12px;
   }
 }
 /* Variant picker: each variant is a whole-row selectable card */
@@ -547,8 +565,8 @@ html.sheet-open .order-button {
   }
 }
 .variant-card[data-state="checked"] {
-  --pick-border:var(--brand);
-  --pick-bg:color-mix(in srgb,var(--brand) 9%,var(--surface));
+  --pick-border:var(--select);
+  --pick-bg:var(--select-soft);
   box-shadow:inset 0 0 0 2px var(--pick-border);
 }
 .variant-card:active {

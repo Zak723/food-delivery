@@ -119,7 +119,7 @@
 .cart-notes-trigger {
   min-height:44px;
   padding:8px 0;
-  color:var(--link);
+  color:var(--select);
   gap:8px;
   white-space:normal;
 }
@@ -400,8 +400,8 @@
   padding:14px 16px;
   border:1px solid var(--line);
   border-radius:10px;
-  background:var(--brand-soft);
-  color:var(--brand-soft-ink);
+  background:var(--info-soft);
+  color:var(--info-soft-ink);
   font-size:14px;
   line-height:1.5;
   font-weight:600;
@@ -474,10 +474,10 @@
   cursor:pointer;
 }
 .delivery-day:has(input:checked) {
-  border-color:var(--brand-strong);
-  box-shadow:inset 0 0 0 1px var(--brand-strong);
-  background:var(--brand-soft);
-  color:var(--brand-soft-ink);
+  border-color:var(--select);
+  box-shadow:inset 0 0 0 1px var(--select);
+  background:var(--select-soft);
+  color:var(--select-soft-ink);
 }
 .delivery-day:has(input:focus-visible) {
   outline:2px solid var(--focus);
@@ -529,9 +529,9 @@
   cursor:pointer;
 }
 .payment-choice:has(input:checked) {
-  border-color:var(--brand-strong);
-  box-shadow:inset 0 0 0 1px var(--brand-strong);
-  background:var(--brand-soft);
+  border-color:var(--select);
+  box-shadow:inset 0 0 0 1px var(--select);
+  background:var(--select-soft);
 }
 .payment-choice input {
   width:20px;
@@ -604,12 +604,12 @@
   height: 36px;
   padding: 0 14px 0 12px;
   border-radius: var(--fd-radius-pill);
-  background: var(--surface-sunken);
-  color: var(--ink);
+  background: var(--danger-soft);
+  color: var(--danger-soft-ink);
   font: 600 14px/1 var(--font-sans);
 }
 @media(hover:hover) {
-  #order-sheet .cart-clear:hover { background: color-mix(in srgb, var(--ink) 10%, var(--surface-sunken)); }
+  #order-sheet .cart-clear:hover { background: color-mix(in srgb, var(--danger) 12%, var(--danger-soft)); }
 }
 #order-sheet .cart-clear:focus-visible,
 .cart-undo-action:focus-visible {
