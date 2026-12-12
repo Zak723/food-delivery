@@ -46,7 +46,7 @@ export function CartItemNotes({ item, editing, disabled, onEdit, onCancel, onSav
         placeholder="Например, без лука" aria-describedby={item.quantity > 1 ? id + "-hint" : undefined}
         onChange={event => setDraft(event.target.value)} />
       <div className="cart-notes-actions">
-        <Button type="button" onClick={() => onSave(draft)}>Сохранить</Button>
+        <Button type="button" className="cart-notes-save" onClick={() => onSave(draft)}>Сохранить</Button>
         <Button type="button" variant="ghost" onClick={cancel}>Отмена</Button>
         {item.notes && <Button type="button" variant="ghost" className="cart-notes-delete"
           aria-label="Удалить пожелание" title="Удалить пожелание"

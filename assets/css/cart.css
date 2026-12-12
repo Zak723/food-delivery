@@ -157,6 +157,14 @@
 .cart-notes-actions button {
   min-height:44px;
 }
+.cart-notes-save {
+  background:var(--select);
+}
+@media(hover:hover) {
+  .cart-notes-save:hover {
+    background:color-mix(in srgb,var(--select) 90%,var(--surface));
+  }
+}
 .cart-notes-delete {
   color:var(--danger);
 }
