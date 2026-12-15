@@ -114,6 +114,49 @@ body {
   color: var(--link);
 }
 
+/* Language switcher: two-segment pill next to the theme switcher. */
+.language-switcher {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--fd-radius-pill);
+  background: var(--surface);
+}
+.language-switcher button {
+  display: grid;
+  min-width: 42px;
+  height: 42px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--fd-radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 14px/20px var(--font-sans);
+  cursor: pointer;
+}
+.language-switcher button + button {
+  margin-inline-start: -3px;
+}
+.language-switcher span {
+  display: grid;
+  place-items: center;
+  padding-inline: 6px;
+  border-radius: inherit;
+  transition: background-color 0.15s, color 0.15s;
+}
+.language-switcher button:hover span {
+  color: var(--ink);
+}
+.language-switcher button[aria-pressed="true"] span {
+  background: var(--select-soft);
+  color: var(--select-soft-ink);
+}
+.language-switcher button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* Storefront hero: brand fill under the header, ornament strips on its top and bottom edges. */
 .catalog-intro {
   padding: 0;
@@ -289,6 +332,7 @@ select,
   .category-section .product-card::before,
   .product-add,
   .theme-trigger,
+  .language-switcher span,
   .sheet-add,
   .order-button,
   .cart-return {
@@ -313,6 +357,7 @@ select,
     color: #000;
   }
   .theme-trigger,
+  .language-switcher,
   .catalog-hero > .fd-ornament,
   .product-add {
     display: none;

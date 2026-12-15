@@ -7,6 +7,9 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ResponsiveSheet } from "./responsive-sheet";
 import { CartItemNotes } from "./cart-item-notes";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/language";
+import { dishName, orderErrorLabel, timeNoteLabel, word } from "@/lib/i18n";
 import { DishPhoto } from "./dish-photo";
 import { useBasket } from "@/state/basket";
 import {
@@ -29,19 +32,20 @@ const timeNote = deliveryTimeNote;
 function MeasureInfo({ incomplete }: { incomplete: boolean }) {
   return <Popover>
     <PopoverTrigger asChild>
-      <Button type="button" variant="ghost" size="icon" className="cart-measure-info" aria-label="Как рассчитаны вес и объём">
+      <Button type="button" variant="ghost" size="icon" className="cart-measure-info" aria-label={t("Как рассчитаны вес и объём", "How weight and volume are calculated")}>
         <Info size={16} aria-hidden="true" />
       </Button>
     </PopoverTrigger>
-    <PopoverContent className="cart-measure-popover" side="top" align="start" collisionPadding={16} aria-label="Расчёт веса и объёма">
+    <PopoverContent className="cart-measure-popover" side="top" align="start" collisionPadding={16} aria-label={t("Расчёт веса и объёма", "Weight and volume calculation")}>
       <p>{incomplete
-        ? "Суммы рассчитаны по известной фасовке. У части блюд вес или объём не указан."
-        : "Вес и объём рассчитаны по указанной в меню фасовке."}</p>
+        ? t("Суммы рассчитаны по известной фасовке. У части блюд вес или объём не указан.", "Totals are based on the known pack sizes. Some dishes have no weight or volume specified.")
+        : t("Вес и объём рассчитаны по указанной в меню фасовке.", "Weight and volume are based on the pack sizes given in the menu.")}</p>
     </PopoverContent>
   </Popover>;
 }
 
 export function OrderButton({ onClick }: { onClick: () => void }) {
+  useLanguage();
   const { quantity, subtotal } = useBasket();
   const [counter, setCounter] = useState({
     value: quantity,
@@ -59,7 +63,7 @@ export function OrderButton({ onClick }: { onClick: () => void }) {
       hidden={!quantity}
       aria-haspopup="dialog"
       onClick={onClick}
-      aria-label={`Посмотреть заказ. Количество: ${quantity}. Стоимость блюд: ${moneyLabel(subtotal)}`}
+      aria-label={t(`Посмотреть заказ. Количество: ${quantity}. Стоимость блюд: ${moneyLabel(subtotal)}`, `View order. Quantity: ${quantity}. Dishes total: ${moneyLabel(subtotal)}`)}
     >
       <span className="order-button-count" key={counter.value}>
         <span
@@ -76,7 +80,7 @@ export function OrderButton({ onClick }: { onClick: () => void }) {
       </span>
       <span className="order-button-label">
         <Icon className="order-button-icon" src="icons/shopping-basket.svg" />
-        <span>Посмотреть заказ</span>
+        <span>{t("Посмотреть заказ", "View order")}</span>
       </span>
       <span className="order-button-price">{moneyLabel(subtotal)}</span>
     </Button>
@@ -85,6 +89,7 @@ export function OrderButton({ onClick }: { onClick: () => void }) {
 
 /** "Корзина очищена · Вернуть" at the bottom of the page for a few seconds after clearing. */
 export function ClearedToast({ onUndo }: { onUndo: () => void }) {
+  useLanguage();
   const { canUndoClear, undoClear } = useBasket();
   const action = useRef<HTMLButtonElement>(null);
   const undone = useRef(false);
@@ -104,9 +109,9 @@ export function ClearedToast({ onUndo }: { onUndo: () => void }) {
     <div className="cart-undo-region" role="status" aria-live="polite">
       {canUndoClear && (
         <div className="cart-undo">
-          <span>Корзина очищена</span>
+          <span>{t("Корзина очищена", "Basket cleared")}</span>
           <button type="button" ref={action} className="cart-undo-action"
-            onClick={() => { undone.current = true; undoClear(); onUndo(); }}>Вернуть</button>
+            onClick={() => { undone.current = true; undoClear(); onUndo(); }}>{t("Вернуть", "Undo")}</button>
         </div>
       )}
     </div>
@@ -128,6 +133,7 @@ export function Order({
   onSubmitted: (receipt: OrderReceipt) => void;
   confirmationOpen: boolean;
 }) {
+  useLanguage();
   const basket = useBasket();
   const [step, setStep] = useState<"cart" | "checkout">("cart");
   const [editingNotes, setEditingNotes] = useState<string | null>(null);
@@ -177,23 +183,23 @@ export function Order({
   const checkout = step === "checkout";
   const customerContact = parseCustomerContact(contact);
   const contactError = !contact.trim()
-    ? "Укажите телефон или Telegram для связи."
+    ? t("Укажите телефон или Telegram для связи.", "Enter a phone number or Telegram so we can contact you.")
     : !customerContact
-      ? "Введите номер телефона с кодом страны или имя Telegram, например username."
+      ? t("Введите номер телефона с кодом страны или имя Telegram, например username.", "Enter a phone number with the country code or a Telegram name, for example username.")
       : "";
   const addressError = !address.trim()
-    ? "Укажите адрес доставки."
+    ? t("Укажите адрес доставки.", "Enter the delivery address.")
     : !zone
-      ? "Укажите населённый пункт или ближайший город: Никосия, Ларнака, Лимассол или Пафос."
+      ? t("Укажите населённый пункт или ближайший город: Никосия, Ларнака, Лимассол или Пафос.", "Enter your town or village, or the nearest city: Nicosia, Larnaca, Limassol or Paphos.")
       : !hasAddressDetails(address)
-        ? "Добавьте улицу, дом и при необходимости квартиру."
+        ? t("Добавьте улицу, дом и при необходимости квартиру.", "Add the street, building and, if needed, the flat.")
         : "";
   const paymentError = ["revolut", "cash"].includes(payment)
     ? ""
-    : "Выберите способ оплаты.";
+    : t("Выберите способ оплаты.", "Choose a payment method.");
   const dateError = days.some((day) => day.value === date)
     ? ""
-    : "Выберите день доставки.";
+    : t("Выберите день доставки.", "Choose a delivery day.");
   const { sums, incomplete } = basketMeasures(basket.items);
   const tariffs = new Map<number, string[]>();
   for (const zone of zones)
@@ -233,7 +239,7 @@ export function Order({
     const token = security.current?.token();
     if (!token) {
       setSendError(true);
-      setMessage("Пройдите проверку безопасности перед оформлением заказа.");
+      setMessage(t("Пройдите проверку безопасности перед оформлением заказа.", "Complete the security check before placing the order."));
       security.current?.focus();
       return;
     }
@@ -261,7 +267,7 @@ export function Order({
       attempt.current = { signature, key: crypto.randomUUID() };
     sendingRef.current = true;
     setSending(true);
-    setMessage("Отправляем тестовый заказ…");
+    setMessage(t("Отправляем тестовый заказ…", "Sending the test order…"));
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
@@ -270,10 +276,10 @@ export function Order({
         signal: AbortSignal.timeout(25_000),
       });
       if (!response.headers.get("Content-Type")?.includes("application/json"))
-        throw new Error("Тестовая отправка пока не настроена.");
+        throw new Error(t("Тестовая отправка пока не настроена.", "Test ordering is not set up yet."));
       const result = await response.json();
       if (!response.ok || result.status !== "sent" || result.test !== true || typeof result.id !== "string")
-        throw new Error(typeof result.message === "string" ? result.message : "Не удалось отправить тестовый заказ. Попробуйте позже.");
+        throw new Error(orderErrorLabel(result));
       const receipt: OrderReceipt = {
         id: result.id, test: result.test,
         sentAt: typeof result.created_at === "number" ? new Date(result.created_at).toISOString() : new Date().toISOString(),
@@ -299,7 +305,7 @@ export function Order({
       setSendError(true);
       setMessage(error instanceof Error && !["TimeoutError", "AbortError", "TypeError"].includes(error.name)
         ? error.message
-        : "Не удалось подтвердить отправку. Проверьте чат с ботом и повторите попытку с теми же данными.");
+        : t("Не удалось подтвердить отправку. Проверьте чат с ботом и повторите попытку с теми же данными.", "We could not confirm that the order was sent. Check the chat with the bot and try again with the same details."));
     } finally {
       security.current?.reset();
       sendingRef.current = false;
@@ -345,16 +351,16 @@ export function Order({
       id="order-sheet"
       open={open}
       onOpenChange={onOpenChange}
-      title={checkout ? "Оформление заказа" : "Корзина"}
+      title={checkout ? t("Оформление заказа", "Checkout") : t("Корзина", "Basket")}
       swipeToClose={!checkout}
       titleAfter={!checkout && basket.items.length > 0
         ? <Button type="button" variant="secondary" className="cart-clear" onClick={clearBasket}>
             <Icon src="icons/trash.svg" size={16} />
-            Очистить
+            {t("Очистить", "Clear")}
           </Button>
         : undefined}
       headerAction={
-        <Button type="button" variant="ghost" className="order-close" aria-label="Закрыть корзину"
+        <Button type="button" variant="ghost" className="order-close" aria-label={t("Закрыть корзину", "Close basket")}
           onClick={() => onOpenChange(false)}>
           <Icon src="icons/close.svg" size={24} />
         </Button>
@@ -381,7 +387,7 @@ export function Order({
             onClick={() => setStep("cart")}
           >
             <Icon src="icons/arrow-left.svg" size={16} />
-            Назад
+            {t("Назад", "Back")}
           </Button>
         ) : undefined
       }
@@ -394,7 +400,7 @@ export function Order({
               className="sheet-add checkout-submit"
               disabled={sending}
             >
-              <span>{sending ? "Отправляем…" : "Оформить заказ"}</span>
+              <span>{sending ? t("Отправляем…", "Sending…") : t("Оформить заказ", "Place order")}</span>
               <span aria-hidden="true">·</span>
               <span className="checkout-total">
                 {moneyLabel(total ?? basket.subtotal)}
@@ -404,7 +410,7 @@ export function Order({
         ) : (
           basket.items.length > 0 && (
             <div className="sheet-footer cart-footer" key="cart-footer">
-              {hasNotesEditor && <p className="cart-notes-pending" role="status">Сохраните или отмените изменения пожелания.</p>}
+              {hasNotesEditor && <p className="cart-notes-pending" role="status">{t("Сохраните или отмените изменения пожелания.", "Save or cancel the changes to your request.")}</p>}
               <Button
                 type="button"
                 className="sheet-add cart-continue"
@@ -416,7 +422,7 @@ export function Order({
                   setAttempted(false);
                 }}
               >
-                <span>Продолжить</span>
+                <span>{t("Продолжить", "Continue")}</span>
                 <span aria-hidden="true">·</span>
                 <span className="cart-continue-price">
                   {moneyLabel(basket.subtotal)}
@@ -439,8 +445,8 @@ export function Order({
               <div className="cart-item-info">
                 <DishPhoto product={products.find(product => product.id === item.product_id)} context="basket" />
                 <div className="cart-item-description">
-                <h3>{item.product_name}</h3>
-                {item.variant_name !== "Порция" && <p>{item.variant_name}</p>}
+                <h3>{dishName(item.product_id, item.product_name)}</h3>
+                {item.variant_name !== "Порция" && <p>{word(item.variant_name)}</p>}
                 <small>
                   {moneyLabel(item.price_minor)} /{" "}
                   {item.portion
@@ -449,7 +455,7 @@ export function Order({
                         item.portion.max,
                         item.portion.unit,
                       )
-                    : "Фасовка не указана"}
+                    : t("Фасовка не указана", "Pack size not specified")}
                 </small>
                 </div>
               </div>
@@ -457,7 +463,7 @@ export function Order({
                 <b
                   className="cart-line-price"
                   aria-label={
-                    "Стоимость позиции: " +
+                    t("Стоимость позиции: ", "Row total: ") +
                     moneyLabel(item.price_minor * item.quantity)
                   }
                 >
@@ -467,26 +473,26 @@ export function Order({
                   className="cart-stepper"
                   role="group"
                   aria-label={
-                    "Количество: " +
-                    item.product_name +
+                    t("Количество: ", "Quantity: ") +
+                    dishName(item.product_id, item.product_name) +
                     (item.variant_name === "Порция"
                       ? ""
-                      : " · " + item.variant_name)
+                      : " · " + word(item.variant_name))
                   }
                 >
                   <Button
                     variant="ghost"
                     data-delta="-1"
-                    aria-label={"Уменьшить количество: " + item.product_name}
+                    aria-label={t("Уменьшить количество: ", "Decrease quantity: ") + dishName(item.product_id, item.product_name)}
                     onClick={() => changeQuantity(basket.itemKey(item), -1)}
                   >
                     −
                   </Button>
-                  <output aria-label="Количество">{item.quantity}</output>
+                  <output aria-label={t("Количество", "Quantity")}>{item.quantity}</output>
                   <Button
                     variant="ghost"
                     data-delta="1"
-                    aria-label={"Увеличить количество: " + item.product_name}
+                    aria-label={t("Увеличить количество: ", "Increase quantity: ") + dishName(item.product_id, item.product_name)}
                     onClick={() => changeQuantity(basket.itemKey(item), 1)}
                   >
                     +
@@ -500,34 +506,34 @@ export function Order({
           ))}
         </div>
         <div className="cart-empty" hidden={!!basket.items.length}>
-          <h3>Корзина пуста</h3>
-          <p>Выберите что-нибудь вкусное из меню.</p>
+          <h3>{t("Корзина пуста", "Your basket is empty")}</h3>
+          <p>{t("Выберите что-нибудь вкусное из меню.", "Choose something tasty from the menu.")}</p>
           <Button className="cart-return" onClick={() => onOpenChange(false)}>
-            К меню
+            {t("К меню", "To the menu")}
           </Button>
         </div>
         <div className="cart-summary" hidden={!basket.items.length}>
           <dl>
             {!!sums.g.max && <div>
-              <dt className="cart-measure-label">Суммарный вес<MeasureInfo incomplete={incomplete} /></dt>
+              <dt className="cart-measure-label">{t("Суммарный вес", "Total weight")}<MeasureInfo incomplete={incomplete} /></dt>
               <dd className="cart-weight">
                 {amountRange(sums.g.min, sums.g.max, "g")}
               </dd>
             </div>}
             {!!sums.ml.max && <div>
-              <dt className="cart-measure-label">Суммарный объём{!sums.g.max && <MeasureInfo incomplete={incomplete} />}</dt>
+              <dt className="cart-measure-label">{t("Суммарный объём", "Total volume")}{!sums.g.max && <MeasureInfo incomplete={incomplete} />}</dt>
               <dd className="cart-volume">
                 {amountRange(sums.ml.min, sums.ml.max, "ml")}
               </dd>
             </div>}
             <div className="cart-pieces-row" hidden={!sums.piece.max}>
-              <dt>Штучные блюда</dt>
+              <dt>{t("Штучные блюда", "Items sold by the piece")}</dt>
               <dd className="cart-pieces">
                 {amountRange(sums.piece.min, sums.piece.max, "piece")}
               </dd>
             </div>
             <div className="cart-cost">
-              <dt>Стоимость блюд</dt>
+              <dt>{t("Стоимость блюд", "Dishes total")}</dt>
               <dd className="cart-subtotal">{moneyLabel(basket.subtotal)}</dd>
             </div>
           </dl>
@@ -545,19 +551,19 @@ export function Order({
         >
           {/*<h3 className="checkout-section-title">Ваши контакты</h3>*/}
           <Label htmlFor="customer-name">
-            Как к вам обращаться
+            {t("Как к вам обращаться", "Your name")}
           </Label>
           <Input
             id="customer-name"
             name="customer-name"
             autoComplete="name"
             maxLength={80}
-            placeholder="Ваше имя (необязательно)"
+            placeholder={t("Ваше имя (необязательно)", "Name (optional)")}
             value={customerName}
             onChange={(event) => setCustomerName(event.target.value)}
           />
           <Label htmlFor="customer-contact">
-            Телефон или Telegram<span className="checkout-required" aria-hidden="true" />
+            {t("Телефон или Telegram", "Phone or Telegram")}<span className="checkout-required" aria-hidden="true" />
           </Label>
           <Input
             ref={contactInput}
@@ -567,7 +573,7 @@ export function Order({
             autoCapitalize="none"
             spellCheck={false}
             maxLength={100}
-            placeholder="+357 … или username"
+            placeholder={t("+357 … или username", "+357 … or username")}
             required
             aria-invalid={(attempted && !!contactError) || undefined}
             aria-describedby={
@@ -589,14 +595,14 @@ export function Order({
             </p>
           )}
           <Label className="checkout-section-title" htmlFor="delivery-address">
-            Куда доставить<span className="checkout-required" aria-hidden="true" />
+            {t("Куда доставить", "Delivery address")}<span className="checkout-required" aria-hidden="true" />
           </Label>
           <Input
             ref={addressInput}
             id="delivery-address"
             name="address"
             autoComplete="street-address"
-            placeholder="Город или деревня, улица, дом, квартира"
+            placeholder={t("Город или деревня, улица, дом, квартира", "City or village, street, building, flat")}
             list="delivery-address-suggestions"
             aria-describedby={
               attempted && addressError
@@ -617,12 +623,12 @@ export function Order({
           )}
           <datalist id="delivery-address-suggestions">
             {zones.map((zone) => (
-              <option key={zone.city} value={zone.city + ", "} />
+              <option key={zone.city} value={word(zone.city) + ", "} />
             ))}
           </datalist>
           <div className="address-delivery">
             <span className="address-delivery-label">
-              {zone ? "Доставка · " + zone.city : "Стоимость доставки"}
+              {zone ? t("Доставка · ", "Delivery · ") + word(zone.city) : t("Стоимость доставки", "Delivery cost")}
             </span>
             {zone ? (
               <strong className="address-delivery-price">
@@ -630,26 +636,26 @@ export function Order({
               </strong>
             ) : (
               <Badge variant="secondary" className="bg-secondary text-muted-foreground">
-                Укажите адрес
+                {t("Укажите адрес", "Enter address")}
               </Badge>
             )}
           </div>
           <p className="delivery-tariffs" id="delivery-tariffs">
             {[...tariffs]
               .map(
-                ([fee, cities]) => cities.join(", ") + " — " + moneyLabel(fee),
+                ([fee, cities]) => cities.map(word).join(", ") + " — " + moneyLabel(fee),
               )
               .join(" · ")}
           </p>
           <fieldset className="delivery-date" ref={dateSection}>
-            <legend>Когда доставить<span className="checkout-required" aria-hidden="true" /></legend>
+            <legend>{t("Когда доставить", "Delivery day")}<span className="checkout-required" aria-hidden="true" /></legend>
             <RadioGroup
               className="delivery-days"
               name="delivery-date"
               value={date}
               onValueChange={setDate}
               required
-              aria-label="Когда доставить"
+              aria-label={t("Когда доставить", "Delivery day")}
               aria-invalid={(attempted && !!dateError) || undefined}
               aria-describedby={
                 attempted && dateError ? "date-error" : undefined
@@ -678,23 +684,23 @@ export function Order({
               </p>
             )}
           </fieldset>
-          <p className="delivery-time-notice">{timeNote}</p>
+          <p className="delivery-time-notice">{timeNoteLabel(timeNote)}</p>
           <fieldset className="payment-options" ref={paymentSection}>
-            <legend>Способ оплаты<span className="checkout-required" aria-hidden="true" /></legend>
+            <legend>{t("Способ оплаты", "Payment method")}<span className="checkout-required" aria-hidden="true" /></legend>
             <RadioGroup
               name="payment"
               value={payment}
               onValueChange={setPayment}
               required
-              aria-label="Способ оплаты"
+              aria-label={t("Способ оплаты", "Payment method")}
               aria-invalid={(attempted && !!paymentError) || undefined}
               aria-describedby={
                 attempted && paymentError ? "payment-error" : undefined
               }
             >
               {[
-                ["revolut", "Револют"],
-                ["cash", "Наличные курьеру"],
+                ["revolut", t("Револют", "Revolut")],
+                ["cash", t("Наличные курьеру", "Cash to the courier")],
               ].map(([value, name]) => (
                 <label
                   className="payment-choice"
@@ -717,14 +723,14 @@ export function Order({
             )}
           </fieldset>
           <Label className="checkout-field-title" htmlFor="checkout-wishes">
-            Пожелания
+            {t("Пожелания", "Requests")}
           </Label>
           <Input
             type="text"
             className="checkout-wishes"
             id="checkout-wishes"
             name="wishes"
-            placeholder="Например, позвоните перед доставкой"
+            placeholder={t("Например, позвоните перед доставкой", "For example, call before delivery")}
             value={wishes}
             onChange={(event) => setWishes(event.target.value)}
           />
@@ -736,19 +742,19 @@ export function Order({
         <div className="cart-summary">
           <dl>
             <div>
-              <dt>Блюда</dt>
+              <dt>{t("Блюда", "Dishes")}</dt>
               <dd className="checkout-subtotal">
                 {moneyLabel(basket.subtotal)}
               </dd>
             </div>
             <div>
-              <dt>Доставка</dt>
+              <dt>{t("Доставка", "Delivery")}</dt>
               <dd className="checkout-delivery">
-                {zone ? moneyLabel(zone.fee_minor) : "Укажите населённый пункт"}
+                {zone ? moneyLabel(zone.fee_minor) : t("Укажите населённый пункт", "Enter your town or village")}
               </dd>
             </div>
             <div className="cart-cost">
-              <dt>Итого с доставкой</dt>
+              <dt>{t("Итого с доставкой", "Total with delivery")}</dt>
               <dd className="checkout-total">
                 {total === null ? "—" : moneyLabel(total)}
               </dd>

@@ -7,9 +7,14 @@ import {
 } from "@/components/ui/accordion";
 import { Card } from "@/components/ui/card";
 import type { Route } from "@/lib/types";
-import information from "@/content/information.json";
+import russian from "@/content/information.json";
+import english from "@/content/information.en.json";
+import { useLanguage } from "@/hooks/use-language";
+import { locale, t } from "@/lib/language";
 
 export function InformationPages({ route }: { route: Route }) {
+  useLanguage();
+  const information = { ...russian, ...t(russian, english as unknown as typeof russian) };
   const [expanded, setExpanded] = useState<string[]>([]);
   return (
     <>
@@ -27,11 +32,27 @@ export function InformationPages({ route }: { route: Route }) {
           <h2>{information.delivery.heading}</h2>
           {information.delivery.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </Card>
+        <Accordion type="multiple" value={expanded} onValueChange={setExpanded}>
+          <AccordionItem value="notice" className="allergen-notice">
+            <AccordionTrigger>
+              {information.allergens.title}
+            </AccordionTrigger>
+            <AccordionContent>
+              <p>{information.allergens.disclaimer}</p>
+              <p>{information.allergens.notice}</p>
+              <p>
+                {t("Обновлено", "Updated")}{" "}
+                {new Intl.DateTimeFormat(locale(), { timeZone: "UTC" }).format(new Date(information.allergens.updated_on + "T12:00:00Z"))}
+              </p>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </section>
       <section
         id="faq-page"
         className="site-page information-page"
         data-page="faq"
+        lang="ru"
         hidden={route !== "faq"}
         aria-labelledby="faq-title"
       >
@@ -47,21 +68,6 @@ export function InformationPages({ route }: { route: Route }) {
             </ol>
           </div>
         </Card>
-        <Accordion type="multiple" value={expanded} onValueChange={setExpanded}>
-          <AccordionItem value="notice" className="allergen-notice">
-            <AccordionTrigger>
-              {information.allergens.title}
-            </AccordionTrigger>
-            <AccordionContent>
-              <p>{information.allergens.disclaimer}</p>
-              <p>{information.allergens.notice}</p>
-              <p>
-                Обновлено{" "}
-                {new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC" }).format(new Date(information.allergens.updated_on + "T12:00:00Z"))}
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
       </section>
     </>
   );

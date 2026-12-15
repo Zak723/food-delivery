@@ -1,5 +1,7 @@
 import type { Product } from "@/lib/types";
 import { iconPath } from "@/lib/menu";
+import { t } from "@/lib/language";
+import { dishName } from "@/lib/i18n";
 import { Icon } from "./icon";
 
 export function DishPhoto({ product, context }: {
@@ -24,7 +26,7 @@ export function DishPhoto({ product, context }: {
     <figure className={`dish-photo dish-photo--${context}`}>
       <img
         src={iconPath(context === "details" ? product.image_url : small)}
-        alt={product.image_alt || `${product.name} — пример подачи`}
+        alt={t(product.image_alt || `${product.name} — пример подачи`, `${dishName(product.id, product.name)} — illustration`)}
         width={context === "basket" ? 64 : 1200}
         height={context === "basket" ? 64 : 750}
         loading={context === "details" ? "eager" : "lazy"}

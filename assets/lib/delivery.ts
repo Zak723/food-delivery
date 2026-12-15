@@ -1,4 +1,5 @@
 import type { DeliveryZone } from "./types.ts";
+import { locale } from "./language.ts";
 import geography from "../content/cyprus-places.json" with { type: "json" };
 
 export const deliveryTimeNote = "Доставка во второй половине дня. Точное время согласуем с вами";
@@ -89,7 +90,7 @@ export function deliveryDays(now = new Date()) {
     }).formatToParts(now).map((p) => [p.type, p.value]),
   );
   const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat("ru-RU", { timeZone: "UTC", ...options })
+    new Intl.DateTimeFormat(locale(), { timeZone: "UTC", ...options })
       .format(date).replace(/\./g, "");
   return Array.from({ length: 5 }, (_, i) => {
     const date = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + i + 1));

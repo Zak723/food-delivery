@@ -10,8 +10,11 @@ import {
   allergenLabel,
   moneyLabel,
   portionLabel,
-  reviewLabels,
+  reviewLabel,
 } from "@/lib/menu";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/language";
+import { dishDescription, dishName, word } from "@/lib/i18n";
 import type { Menu, Product } from "@/lib/types";
 import { useBasket } from "@/state/basket";
 
@@ -28,6 +31,7 @@ export function DishDetails({
   onClose: () => void;
   openingCard: HTMLElement | null;
 }) {
+  useLanguage();
   const basket = useBasket();
   const [variantId, setVariantId] = useState(
     () =>
@@ -52,7 +56,7 @@ export function DishDetails({
   const badge = (item: Product["variants"][number]) => {
     const count = basket.quantities.get(item.id) || 0;
     return (
-      <Badge className="cart-badge" data-variant-id={item.id} hidden={!count} aria-label={"В корзине: " + count}>
+      <Badge className="cart-badge" data-variant-id={item.id} hidden={!count} aria-label={t("В корзине: ", "In basket: ") + count}>
         {count || ""}
       </Badge>
     );
@@ -63,7 +67,7 @@ export function DishDetails({
       name="dish-variant"
       value={variantId}
       onValueChange={chooseVariant}
-      aria-label="Выберите вариант"
+      aria-label={t("Выберите вариант", "Choose an option")}
     >
       {product.variants.map((item) => (
         <RadioGroupPrimitive.Item
@@ -72,10 +76,10 @@ export function DishDetails({
           value={item.id}
           className="variant-card"
           data-variant-id={item.id}
-          aria-label={`${item.name} — ${moneyLabel(item.price_minor)}`}
+          aria-label={`${word(item.name)} — ${moneyLabel(item.price_minor)}`}
         >
           <span className="variant-card-name">
-            {item.name}
+            {word(item.name)}
             <small className={portionClass(item)}>{portionLabel(item.portion)}</small>
           </span>
           <span className="variant-price">
@@ -90,7 +94,7 @@ export function DishDetails({
   const rows = product.variants.map((item) => (
     <li className="variant-row" key={item.id} data-variant-id={item.id}>
       <span>
-        {item.name}
+        {word(item.name)}
         <small className={portionClass(item)}>{portionLabel(item.portion)}</small>
       </span>
       <div className="variant-price">
@@ -107,7 +111,7 @@ export function DishDetails({
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
-      title={product.name}
+      title={dishName(product.id, product.name)}
       beforeTitle={<DishPhoto product={product} context="details" />}
       swipeToClose
       returnFocus={openingCard}
@@ -116,13 +120,13 @@ export function DishDetails({
           <div
             className="sheet-quantity"
             role="group"
-            aria-label="Количество блюда"
+            aria-label={t("Количество блюда", "Dish quantity")}
           >
             <div className="quantity-expanded" id="quantity-expanded">
               <Button
                 variant="ghost"
                 className="quantity-minus"
-                aria-label="Уменьшить количество"
+                aria-label={t("Уменьшить количество", "Decrease quantity")}
                 disabled={quantity === 1}
                 onClick={() => {
                   setQuantity((q) => q - 1);
@@ -131,21 +135,21 @@ export function DishDetails({
               >
                 −
               </Button>
-              <output id="dish-quantity" aria-label="Количество">
+              <output id="dish-quantity" aria-label={t("Количество", "Quantity")}>
                 {quantity}
               </output>
               <Button
                 variant="ghost"
                 ref={plus}
                 className="quantity-plus"
-                aria-label="Увеличить количество"
+                aria-label={t("Увеличить количество", "Increase quantity")}
                 onClick={() => setQuantity((q) => q + 1)}
               >
                 +
               </Button>
             </div>
             <span className="quantity-status" role="status" aria-live="polite">
-              Количество: {quantity}
+              {t("Количество", "Quantity")}: {quantity}
             </span>
           </div>
           <Button
@@ -156,7 +160,7 @@ export function DishDetails({
               onClose();
             }}
           >
-            <span>{inBasket ? "Сохранить" : "В корзину"}</span>
+            <span>{inBasket ? t("Сохранить", "Save") : t("В корзину", "Add to basket")}</span>
             <span aria-hidden="true">·</span>
             <span id="sheet-price">
               {total}
@@ -165,13 +169,13 @@ export function DishDetails({
         </div>
       }
     >
-      <p className="dish-description">{product.description}</p>
+      <p className="dish-description">{dishDescription(product)}</p>
       {product.variants.length === 1 && <div className="dish-ingredients">
-        <p><span className="dish-ingredients-label">Состав:</span> {product.ingredient_estimate?.items.length ? product.ingredient_estimate.items.join(", ") : "уточняется у кухни."}</p>
+        <p><span className="dish-ingredients-label">{t("Состав:", "Ingredients:")}</span> {product.ingredient_estimate?.items.length ? product.ingredient_estimate.items.map(word).join(", ") : t("уточняется у кухни.", "to be confirmed with the kitchen.")}</p>
       </div>}
       {product.variants.length > 1 ? (
         <fieldset className="sheet-options">
-          <legend>Выберите вариант</legend>
+          <legend>{t("Выберите вариант", "Choose an option")}</legend>
           {cardPicker}
         </fieldset>
       ) : (
@@ -179,22 +183,22 @@ export function DishDetails({
       )}
       <div className="flags">
         {product.review_flags
-          .filter((flag) => reviewLabels[flag])
+          .filter(reviewLabel)
           .map((flag) => (
             <span className="flag" key={flag}>
-              {reviewLabels[flag]}
+              {reviewLabel(flag)}
             </span>
           ))}
       </div>
       <div className="dish-notes">
-        <Label htmlFor="dish-notes">Пожелания к блюду</Label>
+        <Label htmlFor="dish-notes">{t("Пожелания к блюду", "Dish requests")}</Label>
         <Input
           type="text"
           id="dish-notes"
           name="dish-notes"
           enterKeyHint="next"
           maxLength={300}
-          placeholder="Например, соус отдельно"
+          placeholder={t("Например, соус отдельно", "For example, sauce on the side")}
           value={notes}
           disabled={inBasket > 0 && quantity <= inBasket}
           aria-describedby={inBasket ? "dish-notes-hint" : undefined}
@@ -206,7 +210,7 @@ export function DishDetails({
           }}
         />
         {inBasket > 0 && <p id="dish-notes-hint" className="dish-notes-hint">
-          {quantity > inBasket ? "Пожелания относятся только к добавляемым порциям." : "Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе."}
+          {quantity > inBasket ? t("Пожелания относятся только к добавляемым порциям.", "Requests apply only to the portions you are adding.") : t("Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе.", "To add portions with requests, increase the quantity. Requests for portions already added can be changed in the order.")}
         </p>}
       </div>
     </ResponsiveSheet>

@@ -12,13 +12,14 @@ export const diets: readonly {
   id: DietId;
   name: string;
   hint: string;
+  en: { name: string; hint: string };
   preliminary?: boolean;
 }[] = [
-  { id: "protein", name: "Протеин+", hint: "Мясо, птица, рыба, бобовые или творог в основе" },
-  { id: "vegetarian", name: "Вегетарианское", hint: "Без мяса и рыбы" },
-  { id: "lenten", name: "Постное", hint: "Без продуктов животного происхождения" },
-  { id: "lactose-free", name: "Без лактозы", hint: "Без молока и молочных продуктов", preliminary: true },
-  { id: "gluten-free", name: "Без глютена", hint: "Без пшеницы, ржи и ячменя", preliminary: true },
+  { id: "protein", name: "Протеин+", hint: "Мясо, птица, рыба, бобовые или творог в основе", en: { name: "Protein+", hint: "Based on meat, poultry, fish, pulses or curd cheese" } },
+  { id: "vegetarian", name: "Вегетарианское", hint: "Без мяса и рыбы", en: { name: "Vegetarian", hint: "No meat or fish" } },
+  { id: "lenten", name: "Постное", hint: "Без продуктов животного происхождения", en: { name: "Lenten (plant-based)", hint: "No animal products" } },
+  { id: "lactose-free", name: "Без лактозы", hint: "Без молока и молочных продуктов", en: { name: "Lactose-free", hint: "No milk or dairy products" }, preliminary: true },
+  { id: "gluten-free", name: "Без глютена", hint: "Без пшеницы, ржи и ячменя", en: { name: "Gluten-free", hint: "No wheat, rye or barley" }, preliminary: true },
 ];
 
 // Stems match at a word start; "\b" in a stem marks a word end (JS \b does not work for Cyrillic).

@@ -1,0 +1,1505 @@
+{
+ "words": {
+  "Супы": "Soups",
+  "Гарниры и овощи": "Sides and vegetables",
+  "Горячие блюда": "Hot dishes",
+  "Паста и лазанья": "Pasta and lasagne",
+  "Рыба": "Fish",
+  "Выпечка": "Baked goods",
+  "Блины": "Pancakes",
+  "Пицца": "Pizza",
+  "Пельмени, вареники и хинкали": "Pelmeni, vareniki and khinkali",
+  "Мясо и птица": "Meat and poultry",
+  "Салаты": "Salads",
+  "Закуски": "Starters",
+  "Десерты и торты": "Desserts and cakes",
+  "Детское меню": "Children's menu",
+  "Арахис": "Peanuts",
+  "Глютен": "Gluten",
+  "Горчица": "Mustard",
+  "Кунжут": "Sesame",
+  "Люпин": "Lupin",
+  "Моллюски": "Molluscs",
+  "Молоко": "Milk",
+  "Орехи": "Tree nuts",
+  "Ракообразные": "Crustaceans",
+  "Сельдерей": "Celery",
+  "Соя": "Soy",
+  "Сульфиты": "Sulphites",
+  "Яйца": "Eggs",
+  "Уточнить «свинина/свинина»": "To confirm: “pork/pork”",
+  "В источнике указан 1 литр: подтвердить": "The source menu says 1 litre: to be confirmed",
+  "Уточнить фасовку двух тыквенных кексов": "To confirm: pack size of the two pumpkin cakes",
+  "Проверить сезонную доступность": "Check seasonal availability",
+  "Никосия": "Nicosia",
+  "Ларнака": "Larnaca",
+  "Лимассол": "Limassol",
+  "Пафос": "Paphos",
+  "Порция": "Portion",
+  "Говядина": "Beef",
+  "Свинина": "Pork",
+  "Баранина": "Lamb",
+  "На квасе": "With kvass",
+  "На рассоле": "With pickle brine",
+  "На кефире": "With kefir",
+  "Сыр и картофель": "Cheese and potato",
+  "Сыр и зелень": "Cheese and herbs",
+  "Картошка": "Potato",
+  "Капуста": "Cabbage",
+  "Печень и картофель": "Liver and potato",
+  "Творог": "Curd cheese",
+  "Рис и зелень": "Rice and herbs",
+  "Рис и яйцо": "Rice and egg",
+  "Шпинат и сыр": "Spinach and cheese",
+  "Банан и шоколад": "Banana and chocolate",
+  "Курага и сыр": "Dried apricots and cheese",
+  "Творог с изюмом": "Curd cheese with raisins",
+  "Курица и грибы": "Chicken and mushrooms",
+  "Грибы": "Mushrooms",
+  "Мясо": "Meat",
+  "Яблоко": "Apple",
+  "Абрикос": "Apricot",
+  "Вишня": "Cherry",
+  "Курица и сыр": "Chicken and cheese",
+  "Свинина, сыр и томат": "Pork, cheese and tomato",
+  "С травами": "With herbs",
+  "С помидорами": "With tomatoes",
+  "Свинина и говядина": "Pork and beef",
+  "Картофель с грибами": "Potato with mushrooms",
+  "Картофель с луком": "Potato with onion",
+  "Печень и грибы": "Liver and mushrooms",
+  "Курица": "Chicken",
+  "Свинина/свинина (как в источнике)": "Pork/pork (as in the source menu)",
+  "Колбаса и помидор": "Sausage and tomato",
+  "Шпроты и огурец": "Sprats and cucumber",
+  "Лимонный": "Lemon",
+  "Апельсиновый": "Orange",
+  "Мандариновый": "Mandarin",
+  "Грейпфрутовый": "Grapefruit",
+  "Клубника": "Strawberry",
+  "Черника": "Blueberry",
+  "Ежевика": "Blackberry",
+  "Малина": "Raspberry",
+  "свёкла": "beetroot",
+  "капуста": "cabbage",
+  "картофель": "potatoes",
+  "морковь": "carrot",
+  "лук": "onion",
+  "томаты": "tomatoes",
+  "мясной бульон": "meat broth",
+  "чеснок": "garlic",
+  "рыба": "fish",
+  "зелень": "herbs",
+  "горох": "peas",
+  "сливки": "cream",
+  "бульон": "broth",
+  "чечевица": "lentils",
+  "сыр": "cheese",
+  "мясной фарш": "minced meat",
+  "огурец": "cucumber",
+  "сладкий перец": "sweet pepper",
+  "хлеб": "bread",
+  "оливковое масло": "olive oil",
+  "фасоль": "beans",
+  "бекон": "bacon",
+  "солёные огурцы": "pickled cucumbers",
+  "перловка": "pearl barley",
+  "свинина": "pork",
+  "гречка": "buckwheat",
+  "фунчоза": "glass noodles",
+  "грибы": "mushrooms",
+  "курица": "chicken",
+  "лапша": "noodles",
+  "мука": "flour",
+  "яйца": "eggs",
+  "говядина": "beef",
+  "рис": "rice",
+  "пряности": "spices",
+  "пшено": "millet",
+  "сало": "salo (cured pork fat)",
+  "брокколи": "broccoli",
+  "тыква": "pumpkin",
+  "лосось": "salmon",
+  "кукуруза": "corn",
+  "кабачок": "courgette",
+  "булгур": "bulgur",
+  "ветчина": "ham",
+  "утка": "duck",
+  "белая фасоль": "white beans",
+  "сливочное масло": "butter",
+  "яйцо": "egg",
+  "шпинат": "spinach",
+  "охотничьи колбаски": "hunter's sausages",
+  "молоко": "milk",
+  "растительное масло": "vegetable oil",
+  "кускус": "couscous",
+  "баклажаны": "aubergine",
+  "кабачки": "courgettes",
+  "киноа": "quinoa",
+  "томаты черри": "cherry tomatoes",
+  "стручковая фасоль": "green beans",
+  "грецкие орехи": "walnuts",
+  "сосиски": "sausages",
+  "сметана": "sour cream",
+  "нут": "chickpeas",
+  "яблоки": "apples",
+  "сахар": "sugar",
+  "куриное филе": "chicken fillet",
+  "молочный соус": "milk-based sauce",
+  "макароны": "pasta",
+  "спагетти": "spaghetti",
+  "панчетта": "pancetta",
+  "пармезан": "parmesan",
+  "пекорино": "pecorino",
+  "паста": "pasta",
+  "печень": "liver",
+  "ципура": "sea bream",
+  "лимон": "lemon",
+  "красная фасоль": "red beans",
+  "кинза": "coriander",
+  "брюссельская капуста": "Brussels sprouts",
+  "креветки": "prawns",
+  "ризони": "orzo",
+  "мясо": "meat",
+  "сушёный лайм": "dried lime",
+  "хек": "hake",
+  "тунец": "tuna",
+  "тахини": "tahini",
+  "листы лазаньи": "lasagne sheets",
+  "цветная капуста": "cauliflower",
+  "батат": "sweet potato",
+  "майонез": "mayonnaise",
+  "зелёный лук": "spring onion",
+  "овощи": "vegetables",
+  "оливки": "olives",
+  "каперсы": "capers",
+  "анчоусы": "anchovies",
+  "панировочные сухари": "breadcrumbs",
+  "артишоки": "artichokes",
+  "спаржа": "asparagus",
+  "дрожжи": "yeast",
+  "халлуми": "halloumi",
+  "томатный соус": "tomato sauce",
+  "сосиска": "sausage",
+  "пшеничное тесто": "wheat dough",
+  "мясная котлета": "meat patty",
+  "слоёное тесто": "puff pastry",
+  "дрожжевое тесто": "yeast dough",
+  "тесто": "dough",
+  "творог": "curd cheese",
+  "тонкое тесто": "thin dough",
+  "песочное тесто": "shortcrust pastry",
+  "тесто для пиццы": "pizza dough",
+  "шампиньоны": "champignon mushrooms",
+  "моцарелла": "mozzarella",
+  "ананасы": "pineapple",
+  "пепперони": "pepperoni",
+  "базилик": "basil",
+  "виноградные листья": "vine leaves",
+  "соевый соус": "soy sauce",
+  "зира": "cumin",
+  "кролик": "rabbit",
+  "гусь": "goose",
+  "цыплёнок": "young chicken",
+  "куриные ножки": "chicken drumsticks",
+  "уксус": "vinegar",
+  "крахмал": "starch",
+  "паприка": "paprika",
+  "баранина": "lamb",
+  "зелёный горошек": "green peas",
+  "сельдь": "herring",
+  "крабовые палочки": "crab sticks",
+  "маринованные грибы": "marinated mushrooms",
+  "маслины": "black olives",
+  "чипсы": "crisps",
+  "рыбные консервы": "canned fish",
+  "гранат": "pomegranate",
+  "плавленый сыр": "processed cheese",
+  "яблоко": "apple",
+  "арахис": "peanuts",
+  "кальмары": "squid",
+  "петрушка": "parsley",
+  "мята": "mint",
+  "салат ромэн": "romaine lettuce",
+  "сухарики": "croutons",
+  "огурцы": "cucumbers",
+  "фета": "feta",
+  "груша": "pear",
+  "хамон": "jamon",
+  "листья салата": "lettuce leaves",
+  "авокадо": "avocado",
+  "чернослив": "prunes",
+  "копчёная колбаса": "smoked sausage",
+  "куриные сердечки": "chicken hearts",
+  "пекинская капуста": "Chinese cabbage",
+  "апельсин": "orange",
+  "йогуртовая заправка": "yoghurt dressing",
+  "мандарин": "mandarin",
+  "руккола": "rocket",
+  "козий сыр": "goat's cheese",
+  "морковь по-корейски": "Korean-style carrot",
+  "виноград": "grapes",
+  "орехи": "nuts",
+  "хурма": "persimmon",
+  "сливочный сыр": "cream cheese",
+  "колбаса": "sliced sausage",
+  "лаваш": "lavash",
+  "бублики": "bubliki (ring-shaped bread rolls)",
+  "шоколад": "chocolate",
+  "курага": "dried apricots",
+  "манка": "semolina",
+  "банан": "banana",
+  "изюм": "raisins",
+  "цукаты": "candied fruit",
+  "сахарная пудра": "icing sugar",
+  "корица": "cinnamon",
+  "мёд": "honey",
+  "сметанный крем": "sour cream frosting",
+  "тесто фило": "filo pastry",
+  "сахарный сироп": "sugar syrup",
+  "кефир": "kefir",
+  "вишня": "cherries",
+  "маскарпоне": "mascarpone",
+  "савоярди": "ladyfingers",
+  "кофе": "coffee",
+  "какао": "cocoa",
+  "манная крупа": "semolina",
+  "финики": "dates",
+  "клубника": "strawberries",
+  "кокосовая стружка": "desiccated coconut",
+  "джем": "jam",
+  "мак": "poppy seeds",
+  "йогурт": "yoghurt",
+  "сгущённое молоко": "condensed milk",
+  "печенье": "biscuits",
+  "ягоды": "berries",
+  "малина": "raspberries",
+  "груши": "pears",
+  "инжир": "figs",
+  "мандарины": "mandarins",
+  "сливы": "plums",
+  "рыбное филе": "fish fillet",
+  "булочка": "bun",
+  "томат": "tomato",
+  "соус": "sauce",
+  "вермишель": "vermicelli"
+ },
+ "dishes": {
+  "prd_fa51256cf289": {
+   "name": "Borscht",
+   "description": "Hearty beetroot soup with the familiar taste of a home-cooked lunch."
+  },
+  "prd_41933a3a2369": {
+   "name": "Solyanka",
+   "description": "A filling soup with a bold flavour for when you want a proper lunch."
+  },
+  "prd_0dcaffa5771a": {
+   "name": "Ukha (fish soup)",
+   "description": "Fish soup for a simple, unhurried lunch at home."
+  },
+  "prd_d1e9c6c0f023": {
+   "name": "Shurpa",
+   "description": "A filling soup with your choice of meat: it warms you up and brings everyone to the table."
+  },
+  "prd_d8987f381e61": {
+   "name": "Cream of pea soup",
+   "description": "Thick pea soup with a smooth texture and a familiar homemade taste."
+  },
+  "prd_4306ae3a6082": {
+   "name": "Lentil soup",
+   "description": "Filling lentil soup for an easy weekday lunch."
+  },
+  "prd_6e8994bcd396": {
+   "name": "Cheese soup",
+   "description": "Mild cheesy flavour in every spoonful: a simple lunch for a cosy day."
+  },
+  "prd_a4f5f05cf9d3": {
+   "name": "Meatball soup",
+   "description": "A favourite homemade soup with small meatballs."
+  },
+  "prd_5b8b4a3134ff": {
+   "name": "Okroshka (cold soup)",
+   "description": "A classic chilled soup for lunch on a warm day."
+  },
+  "prd_f2420ce6e158": {
+   "name": "Gazpacho",
+   "description": "A chilled soup with a bright vegetable flavour for a hot day."
+  },
+  "prd_675d5a8cfad6": {
+   "name": "Bean soup with bacon",
+   "description": "Filling beans and bacon in a soup for a proper home-style lunch."
+  },
+  "prd_f42cc875c8f5": {
+   "name": "Rassolnik (pickle soup)",
+   "description": "A familiar soup with a pleasant tang, just like an everyday family lunch."
+  },
+  "prd_aa10fac5770a": {
+   "name": "Buckwheat soup with pork",
+   "description": "Buckwheat and pork in a simple soup that makes a good lunch at home."
+  },
+  "prd_8a7f0257119c": {
+   "name": "Glass noodle and mushroom soup",
+   "description": "Soup with glass noodles and mushrooms for when you want a little variety at lunch."
+  },
+  "prd_df001c4883fb": {
+   "name": "Chicken noodle soup",
+   "description": "Chicken soup with noodles: the taste of a lunch made with care."
+  },
+  "prd_c9501813559c": {
+   "name": "Dumpling soup",
+   "description": "Soft flour dumplings in a soup that brings back unhurried lunches at home."
+  },
+  "prd_1c7f6856e347": {
+   "name": "Kharcho soup",
+   "description": "Aromatic kharcho with a distinctive flavour for a filling lunch."
+  },
+  "prd_b94a2f526c93": {
+   "name": "Chicken soup with rice",
+   "description": "Simple chicken soup with rice: a familiar taste for every day."
+  },
+  "prd_c498258eef7b": {
+   "name": "Kulesh (millet stew)",
+   "description": "Thick, filling kulesh for days when you want simple home cooking."
+  },
+  "prd_16473eb57d30": {
+   "name": "Lagman",
+   "description": "Filling lagman noodles with your choice of meat: a whole lunch in one bowl."
+  },
+  "prd_4e8f202bfbfa": {
+   "name": "Mushroom soup",
+   "description": "Soup with a cosy mushroom aroma for a quiet lunch at home."
+  },
+  "prd_5b1d9f513894": {
+   "name": "Broccoli soup",
+   "description": "The mild vegetable taste of broccoli in an everyday soup."
+  },
+  "prd_d1b1e339ca81": {
+   "name": "Pumpkin soup",
+   "description": "Soup with the mild taste of pumpkin: a little warmth in the middle of the day."
+  },
+  "prd_68825bce9ba9": {
+   "name": "Cream of chicken soup with pumpkin, mushrooms and broccoli",
+   "description": "Chicken, pumpkin, mushrooms and broccoli in a smooth creamy soup for a cosy lunch."
+  },
+  "prd_b42c113109c6": {
+   "name": "Tomato soup",
+   "description": "Bright tomato flavour in a simple soup to enjoy at your own pace."
+  },
+  "prd_d9e873a1a7db": {
+   "name": "Creamy salmon soup",
+   "description": "Salmon in a soup with a mild creamy taste for a cosy lunch."
+  },
+  "prd_7f91a2450b76": {
+   "name": "Succotash",
+   "description": "Corn and bean soup: simple, filling and homely."
+  },
+  "prd_5e75f7756791": {
+   "name": "Minestrone with rice",
+   "description": "Soup with rice for days when you want an easy home-style lunch."
+  },
+  "prd_b5457d68766f": {
+   "name": "Soup with bulgur and meatballs",
+   "description": "Bulgur and small meatballs in a filling everyday soup."
+  },
+  "prd_87fd108d0268": {
+   "name": "Creamy cheese soup with ham",
+   "description": "Mild cheesy flavour and ham: a familiar pairing for lunch at home."
+  },
+  "prd_3a3c38a0e68e": {
+   "name": "Korean-style soup",
+   "description": "A little variety for your usual lunch: a soup in Korean style."
+  },
+  "prd_b49d6e1d1bef": {
+   "name": "Duck noodle soup",
+   "description": "Filling duck soup with noodles for a leisurely family lunch."
+  },
+  "prd_eb4d442099c8": {
+   "name": "White bean soup",
+   "description": "White beans in a simple soup that warms you up in the middle of the day."
+  },
+  "prd_ff434ca53b1a": {
+   "name": "French onion soup",
+   "description": "Mild onion flavour in a soup for a cosy evening at home."
+  },
+  "prd_5a4fb9feb3af": {
+   "name": "Chicken broth with egg",
+   "description": "Chicken broth with egg: a simple and familiar lunch at home."
+  },
+  "prd_4dadcae400ec": {
+   "name": "Cream of spinach soup",
+   "description": "Smooth spinach soup for a quiet lunch break."
+  },
+  "prd_4b47de9de694": {
+   "name": "Bograch",
+   "description": "A filling soup with your choice of meat for when you want a substantial meal."
+  },
+  "prd_1f84a5ba60a2": {
+   "name": "Cream of carrot soup",
+   "description": "Smooth soup with the mild taste of carrot and a cosy homely feel."
+  },
+  "prd_d26eeb8d6a3c": {
+   "name": "Soup with hunter's sausages and beans",
+   "description": "Beans and hunter's sausages in a filling soup for lunch at home."
+  },
+  "prd_f65bea50e8c7": {
+   "name": "Corn chowder with bacon",
+   "description": "Thick chowder with corn and bacon: simple food for a cosy day."
+  },
+  "prd_0f7b12af716a": {
+   "name": "Mashed potatoes",
+   "description": "Smooth mashed potatoes: a favourite side for a home-cooked lunch."
+  },
+  "prd_2654c8b1a98f": {
+   "name": "Fried potatoes with onion and bacon",
+   "description": "Classic fried potatoes with onion and bacon that you want to eat straight from the pan."
+  },
+  "prd_aa4c05228f26": {
+   "name": "Couscous with aubergine and tomatoes",
+   "description": "Couscous with aubergine and tomatoes: a cosy side or a lunch of its own."
+  },
+  "prd_40bf07c8fa21": {
+   "name": "Ratatouille",
+   "description": "A vegetable dish with a mild homemade taste for lunch or dinner."
+  },
+  "prd_3dec97925c32": {
+   "name": "Quinoa with cherry tomatoes",
+   "description": "Quinoa and cherry tomatoes: a simple pairing to add variety to the table."
+  },
+  "prd_9c48c73dc36e": {
+   "name": "Lentils with onion and carrot",
+   "description": "Filling lentils with onion and carrot: familiar ingredients in a simple side."
+  },
+  "prd_850eb49e4cbe": {
+   "name": "Green beans with walnuts",
+   "description": "Green beans and walnuts: a side with a pleasant nutty flavour."
+  },
+  "prd_95ccaa9920a9": {
+   "name": "Braised cabbage with beans",
+   "description": "Soft braised cabbage with beans: filling and truly homely."
+  },
+  "prd_884a9e1f020b": {
+   "name": "Braised cabbage with chicken",
+   "description": "Cabbage with chicken: a simple home-style dinner already taken care of."
+  },
+  "prd_3443a500ddc5": {
+   "name": "Bulgur with vegetables",
+   "description": "Bulgur with vegetables for an easy everyday lunch or dinner."
+  },
+  "prd_5dbf07a13c01": {
+   "name": "Glass noodles with vegetables",
+   "description": "Glass noodles with vegetables: a little variety for your home menu."
+  },
+  "prd_b845c658182a": {
+   "name": "Cabbage braised with lentils and sausages",
+   "description": "Braised cabbage with lentils and sausages: a filling dinner after a long day."
+  },
+  "prd_29639c144c1f": {
+   "name": "Mushrooms in sour cream sauce",
+   "description": "Mushrooms in a mild sour cream sauce, good with your favourite side."
+  },
+  "prd_2abbf87bf015": {
+   "name": "Chickpeas in sauce",
+   "description": "Filling chickpeas in sauce for a simple lunch or as an addition to dinner."
+  },
+  "prd_502108c78530": {
+   "name": "Rice with apples",
+   "description": "Sweet rice with apples: a familiar pairing for little fans of home cooking."
+  },
+  "prd_4fae3d65a995": {
+   "name": "Courgettes with sweet pepper",
+   "description": "Courgettes and sweet pepper: a simple vegetable side for the family table."
+  },
+  "prd_784746d9b9b0": {
+   "name": "Aubergine with egg and onion",
+   "description": "Aubergine with egg and onion: a filling combination for dinner at home."
+  },
+  "prd_7e4dd21b04cd": {
+   "name": "Julienne with chicken and mushrooms",
+   "description": "Chicken and mushrooms baked julienne-style: a filling dish for a cosy dinner."
+  },
+  "prd_59e9ff3fd910": {
+   "name": "Courgette pasta with chicken fillet",
+   "description": "Courgette pasta with chicken fillet: familiar ingredients in a slightly different form."
+  },
+  "prd_eee9d20bb407": {
+   "name": "Potato gratin",
+   "description": "A cosy potato dish that is nice to share at the table."
+  },
+  "prd_3fb28641fd8c": {
+   "name": "Moussaka",
+   "description": "A filling bake for an unhurried lunch or family dinner."
+  },
+  "prd_96f17a60f4bd": {
+   "name": "Chkmeruli",
+   "description": "A Georgian-style chicken dish for a warm evening around the table."
+  },
+  "prd_87121ca9c3e6": {
+   "name": "Country-style potatoes",
+   "description": "Country-style potatoes: a simple side with a favourite homemade taste."
+  },
+  "prd_d89d90b1b52f": {
+   "name": "Pastitsio",
+   "description": "Greek-style baked pasta: a filling dish for the whole family table."
+  },
+  "prd_3993f94fbe46": {
+   "name": "Carbonara",
+   "description": "A favourite pasta for an evening when you want a tasty, easy dinner."
+  },
+  "prd_c7fde8540428": {
+   "name": "Chicken Alfredo pasta",
+   "description": "Alfredo-style pasta with chicken: a filling dinner after a long day."
+  },
+  "prd_c416ac86c531": {
+   "name": "Liver in sour cream sauce",
+   "description": "Liver in sour cream sauce: familiar home cooking to go with your favourite side."
+  },
+  "prd_e5c04e36b845": {
+   "name": "Tsipoura (sea bream)",
+   "description": "Sea bream for a family lunch: all that's left is to pick your favourite side."
+  },
+  "prd_06ca01b06ded": {
+   "name": "Lobio",
+   "description": "A filling bean dish for a quiet lunch at home."
+  },
+  "prd_1fe436468aff": {
+   "name": "Mezhivo with aubergine and courgette",
+   "description": "Aubergine and courgette in a homemade vegetable dish for lunch or dinner."
+  },
+  "prd_c4b71750ce35": {
+   "name": "Vegetable stew",
+   "description": "Soft vegetable stew: a simple side and a cosy dinner in its own right."
+  },
+  "prd_37035f05acdd": {
+   "name": "Courgette spread (ikra)",
+   "description": "Courgette spread with a familiar taste, for lunch or simply on bread."
+  },
+  "prd_80d80db3929e": {
+   "name": "Aubergine spread (ikra)",
+   "description": "Aubergine spread with a homemade vegetable taste: a good addition to the table."
+  },
+  "prd_0e66dfc15bcc": {
+   "name": "Courgette and cheese bake",
+   "description": "Soft courgette bake with cheese: a simple dinner for the whole family."
+  },
+  "prd_b7c9f71cd1dd": {
+   "name": "Pasta with Brussels sprouts and bacon",
+   "description": "Pasta with Brussels sprouts and bacon for a substantial dinner at home."
+  },
+  "prd_ef53bc560672": {
+   "name": "Pasta with prawns",
+   "description": "Pasta with prawns: a small reason to make an ordinary dinner nicer."
+  },
+  "prd_b0dfebee93fe": {
+   "name": "Orzo with spinach and cheese",
+   "description": "Small orzo pasta with spinach and cheese: a mild, cosy combination."
+  },
+  "prd_0ab5827f118d": {
+   "name": "Ghormeh sabzi",
+   "description": "Beef with beans: a filling dish for an unhurried lunch."
+  },
+  "prd_7553d5bc1ba6": {
+   "name": "Pilaf with mushrooms",
+   "description": "Filling pilaf with a mushroom aroma for a relaxed lunch at home."
+  },
+  "prd_b71f91b65afa": {
+   "name": "Hake in sauce",
+   "description": "Hake in sauce: a familiar fish dish for lunch at home."
+  },
+  "prd_27d04dd55fe2": {
+   "name": "Tuna in sour cream sauce",
+   "description": "Tuna in a mild sour cream sauce, for dinner with your favourite side."
+  },
+  "prd_d012d64345f4": {
+   "name": "Baba ganoush",
+   "description": "Aubergine dip for lunch at home or a small snack."
+  },
+  "prd_6f562d8560e2": {
+   "name": "Lasagne",
+   "description": "Filling lasagne that is easy to share with your loved ones."
+  },
+  "prd_ae532f15be27": {
+   "name": "Pasta bolognese",
+   "description": "Bolognese-style pasta: a familiar dinner loved by adults and children alike."
+  },
+  "prd_dc6220353de4": {
+   "name": "Cauliflower with cheese",
+   "description": "Cauliflower with cheese: a mild vegetable side with a familiar taste."
+  },
+  "prd_c21f3cb3e1c2": {
+   "name": "Chicken fillet with broccoli",
+   "description": "Chicken fillet with broccoli: a simple choice for dinner at home."
+  },
+  "prd_285cd5d9067f": {
+   "name": "Cabbage rolls with rice and mushrooms",
+   "description": "Rice and mushrooms in cabbage rolls: a homemade taste in a familiar shape."
+  },
+  "prd_7fc5bd18f6de": {
+   "name": "Baked sweet potato with mushroom filling",
+   "description": "Sweet potato with mushroom filling: a filling dish for a quiet evening at home."
+  },
+  "prd_9931eb6933a7": {
+   "name": "Baked sweet potato with cheese, herbs and eggs",
+   "description": "Baked sweet potato with cheese, herbs and eggs: an easy, cosy dinner."
+  },
+  "prd_2e88fcf0dab7": {
+   "name": "Liver cake",
+   "description": "Savoury layered liver cake: a familiar filling starter for the family table."
+  },
+  "prd_83138c4a4f90": {
+   "name": "Korean-style fritters",
+   "description": "Small Korean-style fritters for lunch or a snack."
+  },
+  "prd_506bec81226d": {
+   "name": "Pasta puttanesca",
+   "description": "Pasta with a bold flavour: a little variety for an evening at home."
+  },
+  "prd_b2f635667ca7": {
+   "name": "Aubergine baked with cheese",
+   "description": "Oven-baked aubergine with cheese: a simple combination for the home table."
+  },
+  "prd_89be91ca1256": {
+   "name": "Braised courgettes with rice and vegetables",
+   "description": "Courgettes, rice and vegetables: a simple home-style lunch in one dish."
+  },
+  "prd_f1f6d0764421": {
+   "name": "Potato tart with tomatoes, cheese and herbs",
+   "description": "Potato tart with tomatoes, cheese and herbs: easy to share with everyone."
+  },
+  "prd_8d082cab2c76": {
+   "name": "Zrazy with cabbage",
+   "description": "Zrazy patties with cabbage filling: hearty home cooking with a familiar taste."
+  },
+  "prd_29cd58a48652": {
+   "name": "Courgette fritters",
+   "description": "Small courgette fritters for lunch, dinner or a snack."
+  },
+  "prd_e39221971231": {
+   "name": "Aubergine schnitzel",
+   "description": "Aubergine schnitzel for when you want to vary your usual dinner at home."
+  },
+  "prd_988d3bb9c324": {
+   "name": "Artichoke with potatoes and ham",
+   "description": "Artichoke, potatoes and ham: a filling combination for a family lunch."
+  },
+  "prd_7a94067138fd": {
+   "name": "Baked asparagus with mushrooms and garlic",
+   "description": "Oven-baked asparagus with mushrooms and garlic: a vegetable addition to dinner."
+  },
+  "prd_c2519a3ecc7a": {
+   "name": "Adjarian khachapuri with cheese",
+   "description": "Khachapuri with cheese for a filling breakfast or an unhurried snack."
+  },
+  "prd_b53af2d05739": {
+   "name": "Khychin (stuffed flatbread)",
+   "description": "Flatbread with a filling of your choice, good with tea or instead of your usual snack."
+  },
+  "prd_7fae95083912": {
+   "name": "Ossetian pie with cheese and potato",
+   "description": "A pie with cheese and potato that is nice to share with your loved ones."
+  },
+  "prd_5b4d4e0309e3": {
+   "name": "Halloumi bread",
+   "description": "Bread with halloumi for lunch at home or a cup of tea."
+  },
+  "prd_7c9e802bc65f": {
+   "name": "Calzone",
+   "description": "A folded pizza for a filling snack at home or at work."
+  },
+  "prd_c20064a42d32": {
+   "name": "Baked pirozhki",
+   "description": "Oven-baked buns with a filling of your choice, for tea or lunch at home."
+  },
+  "prd_edb371cb1ac7": {
+   "name": "Filled pancakes",
+   "description": "Pancakes with a sweet or savoury filling of your choice, for breakfast and beyond."
+  },
+  "prd_464fbd7404c2": {
+   "name": "Classic pancakes",
+   "description": "Classic thin pancakes: add whatever your family loves."
+  },
+  "prd_5baeaca1dc74": {
+   "name": "Cheese braid",
+   "description": "Braided pastry with cheese that is easy to share at the table."
+  },
+  "prd_95227ee78ec1": {
+   "name": "Sausage roll in dough",
+   "description": "A familiar snack in soft dough for a short break between tasks."
+  },
+  "prd_48c82fef622e": {
+   "name": "Meat patty in dough",
+   "description": "A meat patty in dough: a filling snack when dinner is still far away."
+  },
+  "prd_103758e3b8bd": {
+   "name": "Echpochmak",
+   "description": "A triangular beef pasty for a filling snack."
+  },
+  "prd_c60d710fcb9f": {
+   "name": "Samsa",
+   "description": "Samsa with beef: a simple pastry for lunch or a snack."
+  },
+  "prd_cefdd6e8a06d": {
+   "name": "Kulebyaka",
+   "description": "A filling pie for the family table and unhurried talks over tea."
+  },
+  "prd_86117334bf8c": {
+   "name": "Cheburek",
+   "description": "A fried turnover with a filling of your choice for a filling midday break."
+  },
+  "prd_6f54872c5450": {
+   "name": "Belyash",
+   "description": "A familiar meat pastry for a substantial, easy snack."
+  },
+  "prd_67f113c9fbde": {
+   "name": "Kurnik",
+   "description": "A pie for a feast at home, enough for both family and guests."
+  },
+  "prd_7c87bd97dbcc": {
+   "name": "Sochniki with curd cheese",
+   "description": "Pastries with curd cheese: a familiar bake for morning or evening tea."
+  },
+  "prd_90aa871f7206": {
+   "name": "Fresh aubergine and cheese pie",
+   "description": "Aubergine and cheese pie for lunch or instead of your usual dinner."
+  },
+  "prd_aef750452b5e": {
+   "name": "Rasstegai with meat",
+   "description": "An open-topped meat pasty: a filling bake to go with soup or a cup of tea."
+  },
+  "prd_6adcedf2e9db": {
+   "name": "Cabbage and egg pie",
+   "description": "Cabbage and egg in a pie: a simple filling familiar from childhood."
+  },
+  "prd_17d2bf280701": {
+   "name": "Lahmacun",
+   "description": "A thin Middle Eastern-style flatbread for a filling snack."
+  },
+  "prd_3d50109e3535": {
+   "name": "Mushroom quiche",
+   "description": "Mushroom quiche for lunch at home or an unhurried tea."
+  },
+  "prd_3c935ef12f60": {
+   "name": "Focaccia",
+   "description": "Flatbread with herbs or tomatoes, to go with soup, salad or just as it is."
+  },
+  "prd_6e86e1f7e48d": {
+   "name": "Pampushky with garlic",
+   "description": "Small garlic buns, especially good next to a bowl of borscht."
+  },
+  "prd_fc9902b4e68b": {
+   "name": "Vatrushka",
+   "description": "A familiar curd cheese bun for tea: a small joy in an ordinary day."
+  },
+  "prd_97c8fddf091f": {
+   "name": "Onion pie",
+   "description": "A pie with a mild onion flavour for a quiet evening at home."
+  },
+  "prd_6f20e935806d": {
+   "name": "Plyushki (sweet buns)",
+   "description": "Sweet buns for tea to make an ordinary break a little cosier."
+  },
+  "prd_6282772f4501": {
+   "name": "Pizza with champignons",
+   "description": "Pizza with champignon mushrooms for a quiet evening at home and a shared table."
+  },
+  "prd_725846471977": {
+   "name": "Pizza with chicken and pineapple",
+   "description": "Chicken and pineapple on a pizza: a familiar combination for a family evening."
+  },
+  "prd_6bf748fe84f9": {
+   "name": "Pizza with tuna",
+   "description": "Pizza with tuna to add a little variety to an ordinary dinner."
+  },
+  "prd_d1b6e309b202": {
+   "name": "Pepperoni pizza",
+   "description": "Everyone's favourite pepperoni, easy to share over a film or a chat."
+  },
+  "prd_14ca7bc89eca": {
+   "name": "Pizza Margherita",
+   "description": "A simple pizza with a familiar taste for an easy evening at home."
+  },
+  "prd_6b650769d611": {
+   "name": "Pizza with bacon and mushrooms",
+   "description": "Pizza with bacon and mushrooms: a filling reason to gather around one table."
+  },
+  "prd_ebf1a7129ceb": {
+   "name": "Courgette pie with bacon",
+   "description": "Courgette pie with bacon: a filling bake for the family table."
+  },
+  "prd_33f22e4329cb": {
+   "name": "Curd cheese pie",
+   "description": "A pie with a mild curd cheese flavour for breakfast or evening tea."
+  },
+  "prd_adaa1c0cbb0b": {
+   "name": "Yavoriv pie",
+   "description": "A pie with buckwheat and potato: a simple, hearty filling for the home table."
+  },
+  "prd_04abb9ca5e63": {
+   "name": "Draniki (potato pancakes)",
+   "description": "Potato pancakes: the taste of a simple lunch at home."
+  },
+  "prd_f1b426e6ee3c": {
+   "name": "Cabbage and mushroom pie",
+   "description": "Cabbage and mushroom pie for when you want familiar home baking."
+  },
+  "prd_52257162767b": {
+   "name": "Pelmeni",
+   "description": "Pelmeni dumplings with your choice of meat: a familiar, easy lunch at home."
+  },
+  "prd_b4afbffed36e": {
+   "name": "Vareniki",
+   "description": "Vareniki dumplings with your favourite filling: a simple way to feel at home."
+  },
+  "prd_c18bbdfd69ef": {
+   "name": "Meat patties (kotlety)",
+   "description": "Homemade patties with your choice of meat, to go with your favourite side."
+  },
+  "prd_a3dd77a3b973": {
+   "name": "Hrechanyky (buckwheat patties)",
+   "description": "Filling buckwheat and meat patties: a familiar dish for an everyday family lunch."
+  },
+  "prd_8753b3fb6aae": {
+   "name": "Khinkali",
+   "description": "Khinkali dumplings with beef: a filling lunch worth taking your time over."
+  },
+  "prd_b731c8bc4877": {
+   "name": "Meatballs in sauce (tefteli)",
+   "description": "Meatballs for lunch at home: all that's left is to choose your favourite side."
+  },
+  "prd_7738d13741bb": {
+   "name": "Cabbage rolls (golubtsy)",
+   "description": "Classic cabbage rolls for a lunch that brings back family weekends."
+  },
+  "prd_f591eea6116e": {
+   "name": "Dolma",
+   "description": "Small, filling stuffed rolls for lunch at home and a shared table."
+  },
+  "prd_0d047e67585c": {
+   "name": "Stuffed peppers",
+   "description": "Stuffed peppers: the familiar taste of a family lunch at home."
+  },
+  "prd_b7d456e5716b": {
+   "name": "Stuffed courgettes",
+   "description": "Courgettes with a filling: a hearty home-style dish for lunch or dinner."
+  },
+  "prd_3ed96021e0cf": {
+   "name": "Beef Stroganoff",
+   "description": "A classic meat dish that simply asks for a homemade side."
+  },
+  "prd_d11bc598828a": {
+   "name": "Schnitzel",
+   "description": "Chicken or pork schnitzel: a filling addition to lunch."
+  },
+  "prd_ff83382bef5f": {
+   "name": "Beshbarmak",
+   "description": "A filling dish with beef or lamb for a leisurely family lunch."
+  },
+  "prd_dda2fe8bb37b": {
+   "name": "Kholodets (meat in aspic)",
+   "description": "Pork or chicken in aspic: a classic starter for a feast at home."
+  },
+  "prd_a492ee24228f": {
+   "name": "Kofta",
+   "description": "Filling kofta for days when you want to vary your meat lunch."
+  },
+  "prd_b9146ad97998": {
+   "name": "Country-style roast",
+   "description": "A roast with a familiar homemade taste: a whole lunch without any hassle."
+  },
+  "prd_5737bad35fda": {
+   "name": "Thai-style meat",
+   "description": "A Thai-style meat dish: a little variety for the home table."
+  },
+  "prd_8c164d2844d3": {
+   "name": "Uzbek pilaf",
+   "description": "Filling pilaf for a family lunch that brings everyone to one table."
+  },
+  "prd_cfd6cf07a885": {
+   "name": "Rabbit fricassee",
+   "description": "Rabbit fricassee for a cosy, relaxed lunch at home."
+  },
+  "prd_c86f69396a06": {
+   "name": "Roast duck",
+   "description": "Roast duck for a family lunch or a small celebration at home."
+  },
+  "prd_cdd923cafdd7": {
+   "name": "Roast goose",
+   "description": "Oven-roasted goose for a shared table and an unhurried family feast."
+  },
+  "prd_2859d3988884": {
+   "name": "Chicken tabaka",
+   "description": "Pressed fried chicken: a classic dish for a filling dinner at home."
+  },
+  "prd_3cac79198e0d": {
+   "name": "Kubbeh",
+   "description": "Bulgur balls with beef: a filling addition to the home table."
+  },
+  "prd_6c9de6776ee0": {
+   "name": "Potato zrazy with meat",
+   "description": "Potato patties with a meat filling: a simple and familiar homemade taste."
+  },
+  "prd_770ced9dc3a1": {
+   "name": "Oven-baked rice with chicken drumsticks",
+   "description": "Oven-baked chicken drumsticks with rice: a dinner already taken care of."
+  },
+  "prd_96792bca0f6c": {
+   "name": "Chicken in sweet and sour sauce",
+   "description": "Chicken with a sweet and sour taste to vary your usual home menu."
+  },
+  "prd_2dd96c170de1": {
+   "name": "Chashushuli",
+   "description": "A filling Georgian-style meat dish for a cosy lunch."
+  },
+  "prd_41360f4208f2": {
+   "name": "Merchant-style buckwheat",
+   "description": "Filling merchant-style buckwheat: a simple everyday lunch at home."
+  },
+  "prd_e4f3d547cf8c": {
+   "name": "French-style baked meat",
+   "description": "A classic meat dish for a family dinner or a table for guests."
+  },
+  "prd_b0ee68433e7b": {
+   "name": "Classic chakhokhbili",
+   "description": "Classic chakhokhbili: a filling dish with a homely feel."
+  },
+  "prd_8b298a5906e3": {
+   "name": "Goulash",
+   "description": "Familiar goulash that goes well with whatever side your family loves."
+  },
+  "prd_530f8fc17571": {
+   "name": "Braised beef with courgettes",
+   "description": "Beef with courgettes: a filling braised dish for lunch at home."
+  },
+  "prd_5b344fc72280": {
+   "name": "Chanakhi with lamb",
+   "description": "A lamb dish for an unhurried lunch around the table."
+  },
+  "prd_324ef9b45fc8": {
+   "name": "Vinegret (beetroot salad)",
+   "description": "A classic vegetable salad for an everyday lunch or the family table."
+  },
+  "prd_f3b74153c5f7": {
+   "name": "Olivier salad",
+   "description": "Everyone's favourite salad, and you don't have to wait for a holiday."
+  },
+  "prd_4a08d3b213ab": {
+   "name": "Shuba (herring under a fur coat)",
+   "description": "A classic salad for the family table: a little festive mood for no reason at all."
+  },
+  "prd_2a3cc382472f": {
+   "name": "Crab stick salad",
+   "description": "A familiar salad for a feast at home or as an addition to lunch."
+  },
+  "prd_41df45bb389f": {
+   "name": "Mushroom Glade salad",
+   "description": "A salad to share when you feel like a small celebration at home."
+  },
+  "prd_f912d5f78f84": {
+   "name": "Sunflower salad",
+   "description": "A classic party salad for a family gathering or dinner with guests."
+  },
+  "prd_8f26393d9d95": {
+   "name": "Salad with beans and sweet pepper",
+   "description": "Beans and sweet pepper in a filling salad for lunch at home."
+  },
+  "prd_ae26122f976c": {
+   "name": "Marichka salad",
+   "description": "A salad for the family table, for an ordinary dinner or time with loved ones."
+  },
+  "prd_9eb31174036c": {
+   "name": "Mimosa salad",
+   "description": "Everyone's favourite Mimosa: the familiar taste of family celebrations."
+  },
+  "prd_3c9ef87d1967": {
+   "name": "Capercaillie's Nest salad",
+   "description": "A salad for a shared table and a small feast at home."
+  },
+  "prd_e9344ac7c162": {
+   "name": "Pomegranate Bracelet salad",
+   "description": "A classic party salad for getting together with loved ones, no special occasion needed."
+  },
+  "prd_2940d21dfbc5": {
+   "name": "Emerald salad",
+   "description": "A salad for a feast at home when you want variety on the table."
+  },
+  "prd_d01098aa41ec": {
+   "name": "Snow Queen salad",
+   "description": "A salad for the family table, for a holiday or simply for time with loved ones."
+  },
+  "prd_6979a1e6e898": {
+   "name": "Salad with chicken and pineapple",
+   "description": "Chicken and pineapple in a salad: a familiar combination with a pleasant sweet note."
+  },
+  "prd_09f72372bf7f": {
+   "name": "Count salad",
+   "description": "A salad for an unhurried dinner with loved ones or a small celebration at home."
+  },
+  "prd_361c60cde6e6": {
+   "name": "Salad with squid",
+   "description": "Salad with squid: a little variety for your usual table at home."
+  },
+  "prd_e19149d2c736": {
+   "name": "Ministry salad",
+   "description": "A salad for a family lunch or a table for guests: simple and homely."
+  },
+  "prd_ef906fb8a336": {
+   "name": "Tabbouleh salad",
+   "description": "Tabbouleh for days when you want a change from the usual salads."
+  },
+  "prd_c326c5cb241f": {
+   "name": "Tbilisi salad",
+   "description": "A Georgian-style salad for a filling lunch and a shared family table."
+  },
+  "prd_9364b6ce6b74": {
+   "name": "Day and Night salad",
+   "description": "A salad with liver: a filling addition to lunch at home."
+  },
+  "prd_a435f84d753b": {
+   "name": "Caesar salad",
+   "description": "A family favourite: a salad for an easy dinner."
+  },
+  "prd_a8cf9a01a8b7": {
+   "name": "Greek salad",
+   "description": "Greek salad: a familiar addition to lunch or dinner."
+  },
+  "prd_792164028864": {
+   "name": "Salad with warm aubergine",
+   "description": "Warm aubergine in a salad: a cosy addition to dinner at home."
+  },
+  "prd_dd3f3866dbb7": {
+   "name": "Salad with pear, jamon and cheese",
+   "description": "Pear, jamon and cheese: a salad with a pleasant mix of sweet and salty."
+  },
+  "prd_49dba5bc12e1": {
+   "name": "Salad with tuna",
+   "description": "Salad with tuna: a simple way to add variety to the lunch table."
+  },
+  "prd_a91021121715": {
+   "name": "Salad with avocado and chicken",
+   "description": "Avocado and chicken in a filling salad for lunch or dinner."
+  },
+  "prd_0be9e2cf4b16": {
+   "name": "Salad with chicken, prunes and mushrooms",
+   "description": "Chicken, mushrooms and prunes: a familiar salad with a mild sweet note."
+  },
+  "prd_1d678eab9cb1": {
+   "name": "Salad with beans and smoked sausage",
+   "description": "Beans and smoked sausage: a filling salad for lunch at home."
+  },
+  "prd_60fd36976139": {
+   "name": "Salad with green peas and chicken hearts",
+   "description": "Chicken hearts and green peas in a simple, filling salad."
+  },
+  "prd_058253fdc876": {
+   "name": "Salad with beetroot and garlic",
+   "description": "Beetroot with garlic: a familiar homemade salad for an everyday lunch."
+  },
+  "prd_e0fc9c12869e": {
+   "name": "Warm salad with chicken and sweet pepper",
+   "description": "Chicken and sweet pepper in a warm salad for a cosy dinner."
+  },
+  "prd_e7d8be379084": {
+   "name": "Salad with Chinese cabbage and cheese",
+   "description": "Chinese cabbage with cheese: a simple combination for lunch at home."
+  },
+  "prd_78c779634381": {
+   "name": "Salad with pomegranate and beef",
+   "description": "Beef and pomegranate in a filling salad for the family table."
+  },
+  "prd_6a9857b00cff": {
+   "name": "Warm salad with halloumi and oranges",
+   "description": "Halloumi and oranges in a warm salad: a little sunshine at your table."
+  },
+  "prd_02b5c8a89d61": {
+   "name": "Salad with apple and chicken",
+   "description": "Chicken and apple: familiar ingredients in a simple homemade salad."
+  },
+  "prd_d8775fb31b98": {
+   "name": "Salad with liver, carrot and beetroot",
+   "description": "Liver, carrot and beetroot: a filling combination for an ordinary lunch."
+  },
+  "prd_73e11a7b6e06": {
+   "name": "Red Sea salad",
+   "description": "A salad for a feast at home that adds variety to the usual dishes."
+  },
+  "prd_a9f30ae63634": {
+   "name": "Salad with tuna and avocado",
+   "description": "Tuna and avocado in a salad for a quiet lunch or dinner."
+  },
+  "prd_85b306b70c47": {
+   "name": "Salad with chicken, sweet pepper, mozzarella and mandarin dressing",
+   "description": "Chicken, pepper and mozzarella with mandarin dressing: a salad with a sunny mood."
+  },
+  "prd_8d6e8c5f829b": {
+   "name": "Salad with rocket, beetroot and goat's cheese",
+   "description": "Rocket, beetroot and goat's cheese: familiar flavours in a salad for dinner."
+  },
+  "prd_abfd6a57dcea": {
+   "name": "Salad with chicken and Korean-style carrot",
+   "description": "Chicken and Korean-style carrot: a filling salad with a bold flavour."
+  },
+  "prd_e06d9f51c10d": {
+   "name": "Salad with rocket, tomatoes and prawns",
+   "description": "Rocket, tomatoes and prawns: a salad for a pleasant evening at home."
+  },
+  "prd_f6deacc286b6": {
+   "name": "Tiffany salad",
+   "description": "A salad for a family feast to treat your loved ones without hours of cooking."
+  },
+  "prd_25ccc9180e51": {
+   "name": "Salad with rocket, persimmon and walnuts",
+   "description": "Rocket, sweet persimmon and walnuts: a little autumn mood for dinner."
+  },
+  "prd_20268d34bc0d": {
+   "name": "Aubergine boats with vegetables and mince",
+   "description": "Aubergine boats with vegetables and minced meat, easy to serve for lunch."
+  },
+  "prd_566a97b81905": {
+   "name": "Aubergine rolls",
+   "description": "Small aubergine rolls for dinner at home or a table for guests."
+  },
+  "prd_9d2241371a6e": {
+   "name": "Georgian-style aubergine rolls",
+   "description": "Georgian-style aubergine rolls for a cosy feast."
+  },
+  "prd_61fc2a39c494": {
+   "name": "Open sandwiches",
+   "description": "Open sandwiches with a topping of your choice: a simple snack with a familiar taste."
+  },
+  "prd_1701ffdd3f6b": {
+   "name": "Hot sandwiches",
+   "description": "Favourite hot sandwiches for breakfast or a short break."
+  },
+  "prd_15fbaa610cf2": {
+   "name": "Liver fritters",
+   "description": "Small liver fritters: a filling addition to lunch at home."
+  },
+  "prd_16ce4d74b46c": {
+   "name": "Potatoes wrapped in bacon",
+   "description": "Potatoes in bacon: a simple, filling snack for a shared table."
+  },
+  "prd_95b73df70d71": {
+   "name": "Mushrooms stuffed with cheese",
+   "description": "Mushrooms with a cheese filling: a small starter for a family dinner."
+  },
+  "prd_72f243100bab": {
+   "name": "Tomatoes stuffed with vegetables and cheese",
+   "description": "Tomatoes with a vegetable and cheese filling for a table with your loved ones."
+  },
+  "prd_9b6d322ed8bf": {
+   "name": "Onion rings",
+   "description": "Onion rings to crunch on over a film or a chat."
+  },
+  "prd_d72fe1aea144": {
+   "name": "Courgette rolls with cream cheese",
+   "description": "Courgette rolls with cream cheese: a small starter for dinner."
+  },
+  "prd_9458a6f20cfd": {
+   "name": "Raffaello appetiser",
+   "description": "A small snack for a shared table, handy for treating guests."
+  },
+  "prd_670c1eaa41fa": {
+   "name": "Canapes with sausage and cheese",
+   "description": "Small canapes with sausage and cheese for family gatherings and guests."
+  },
+  "prd_ab84f6d986ff": {
+   "name": "Toasts with tuna",
+   "description": "Toasts with tuna: a simple snack or an addition to the home table."
+  },
+  "prd_a3268df1d747": {
+   "name": "Lavash appetiser",
+   "description": "A lavash flatbread snack that is easy to share with loved ones at the table."
+  },
+  "prd_904d9efa4df0": {
+   "name": "Stuffed bubliki",
+   "description": "Ring-shaped bread rolls with a filling: a hearty snack with a homely feel."
+  },
+  "prd_b311d12ae0a6": {
+   "name": "Side for shashlik",
+   "description": "An addition to grilled shashlik for an unhurried lunch with loved ones."
+  },
+  "prd_c6fc14bc2ee1": {
+   "name": "Cheese croquettes",
+   "description": "Small croquettes with a cheesy taste for dinner or a shared table."
+  },
+  "prd_8d05c46f66e6": {
+   "name": "Crostini with tomato and mozzarella",
+   "description": "Small toasts with tomato and mozzarella: a simple treat for loved ones."
+  },
+  "prd_e0f28df21f16": {
+   "name": "Classic hummus",
+   "description": "A smooth chickpea dip for lunch or a small snack."
+  },
+  "prd_39a26824c9e4": {
+   "name": "Forshmak (chopped herring)",
+   "description": "A classic starter for a feast at home, good for a shared table."
+  },
+  "prd_413e3a47b3af": {
+   "name": "Baked vegetables with feta",
+   "description": "Oven-baked vegetables with feta: a cosy addition to a family dinner."
+  },
+  "prd_3c91192599ac": {
+   "name": "Syrniki with chocolate",
+   "description": "Curd cheese pancakes with chocolate: a small joy for breakfast or a cup of tea."
+  },
+  "prd_1168b381fee3": {
+   "name": "Syrniki with dried apricots",
+   "description": "Curd cheese pancakes with dried apricots: a familiar breakfast with a mild fruity sweetness."
+  },
+  "prd_efb0e824d42c": {
+   "name": "Curd cheese bake",
+   "description": "Curd cheese bake: the familiar taste of breakfasts at home."
+  },
+  "prd_2127e2bc700b": {
+   "name": "Banana pie",
+   "description": "A banana-flavoured pie for family tea or an unhurried breakfast."
+  },
+  "prd_2b640bc125a0": {
+   "name": "Brownie",
+   "description": "A chocolate dessert for a cosy break with a cup of tea or coffee."
+  },
+  "prd_1c5f1fad8fc5": {
+   "name": "Stollen",
+   "description": "Stollen for family tea: a little festive mood at home."
+  },
+  "prd_ac4d358324c3": {
+   "name": "Citrus cake",
+   "description": "A cake with the citrus flavour of your choice for morning or evening tea."
+  },
+  "prd_21e0c771a1a4": {
+   "name": "Apple strudel",
+   "description": "An apple pastry for a cosy tea with loved ones."
+  },
+  "prd_bdeb5be2431f": {
+   "name": "Medovik (honey cake)",
+   "description": "Everyone's favourite honey cake, for tea at home without a special occasion."
+  },
+  "prd_ee03a57d536a": {
+   "name": "Napoleon cake",
+   "description": "A classic layered cake for a family celebration or a long talk over tea."
+  },
+  "prd_2be460f97ee9": {
+   "name": "Cinnamon rolls",
+   "description": "A sweet bake for a morning when you can take your time."
+  },
+  "prd_198207cdbe99": {
+   "name": "Baklava",
+   "description": "A small sweet treat with tea for a quiet break in the middle of the day."
+  },
+  "prd_6b1d875519ae": {
+   "name": "Syrniki (curd cheese pancakes)",
+   "description": "Familiar curd cheese pancakes for a cosy breakfast at home and small family traditions."
+  },
+  "prd_1b48912fb18e": {
+   "name": "Banana pancakes",
+   "description": "Banana pancakes: a simple reason to linger a little longer over breakfast."
+  },
+  "prd_8f9bfdea4115": {
+   "name": "Sharlotka (apple cake)",
+   "description": "A favourite home bake for a cup of tea and a chat with loved ones."
+  },
+  "prd_d889d21b9738": {
+   "name": "Meringue roulade",
+   "description": "Meringue roulade with the berry flavour of your choice for tea at home."
+  },
+  "prd_f0670b3266a1": {
+   "name": "Cherry pie",
+   "description": "A pie with cherries: a familiar sweet with a pleasant berry tang."
+  },
+  "prd_84d55736bfd9": {
+   "name": "Tiramisu",
+   "description": "A dessert for tea or coffee, for a quiet evening and a small pause for yourself."
+  },
+  "prd_94237e26a9ee": {
+   "name": "Mannik (semolina cake)",
+   "description": "Simple homemade semolina cake for breakfast or an unhurried family tea."
+  },
+  "prd_d35f3652f6b1": {
+   "name": "Belgian waffles",
+   "description": "Waffles for an unhurried breakfast: top them with whatever your family loves."
+  },
+  "prd_11271c9eb60e": {
+   "name": "Banana and curd cheese bake",
+   "description": "Curd cheese and banana in a bake: a mild homemade taste for breakfast."
+  },
+  "prd_86172af1198b": {
+   "name": "Royal vatrushka (curd cheese cake)",
+   "description": "A favourite bake for tea to make an ordinary evening a little cosier."
+  },
+  "prd_b39071f61d00": {
+   "name": "Sugar palmiers",
+   "description": "Sweet palmiers that are handy to put on the table for the whole family's tea."
+  },
+  "prd_70325efa50ad": {
+   "name": "Maamoul",
+   "description": "Date-filled cookies: a small sweet treat for tea or coffee."
+  },
+  "prd_0554d3c1b253": {
+   "name": "Strawberry tiramisu",
+   "description": "A strawberry dessert for tea at home, made in strawberry season."
+  },
+  "prd_c719d0620a29": {
+   "name": "Bounty cookies",
+   "description": "Cookies for a small sweet break with tea, coffee and a good chat."
+  },
+  "prd_42077e3061ac": {
+   "name": "Curd cheese buns with jam",
+   "description": "Curd cheese buns with jam for breakfast at home or an afternoon snack."
+  },
+  "prd_6ffd0aac2f59": {
+   "name": "Poppy seed roll",
+   "description": "A roll with poppy seeds: a familiar bake for an unhurried family tea."
+  },
+  "prd_97b0867f074e": {
+   "name": "Basbousa",
+   "description": "Semolina cake with coconut: a simple sweet for a cosy break."
+  },
+  "prd_b07f3cf8a019": {
+   "name": "Pumpkin cupcake (single)",
+   "description": "A small pumpkin cupcake: a sweet companion for a cup of tea or coffee."
+  },
+  "prd_778f395664e5": {
+   "name": "Wafer rolls with condensed milk",
+   "description": "Wafer rolls with condensed milk: the sweet taste familiar from childhood."
+  },
+  "prd_be3bdc5fbd59": {
+   "name": "Chocolate salami",
+   "description": "A favourite childhood dessert to slice for tea and share with loved ones."
+  },
+  "prd_443dc4e8e031": {
+   "name": "Lemon cakes",
+   "description": "Small lemon cakes for tea with a pleasant citrus note."
+  },
+  "prd_4d730fb3b37a": {
+   "name": "Zebra cake",
+   "description": "A classic striped cake for tea at home without a special occasion."
+  },
+  "prd_eca03218071e": {
+   "name": "Banana parfait",
+   "description": "A banana dessert: a small sweet pause in an ordinary day."
+  },
+  "prd_d7fc3948356e": {
+   "name": "Panforte",
+   "description": "Panforte with tea: a sweet addition to an unhurried evening at home."
+  },
+  "prd_a4792a65e7b0": {
+   "name": "Clafoutis with apples and cinnamon",
+   "description": "Apples and cinnamon in a dessert: a warm combination for tea at home."
+  },
+  "prd_60c8a0562c67": {
+   "name": "Syrniki with carrot and pear",
+   "description": "Curd cheese pancakes with carrot and pear: a little variety for a favourite breakfast."
+  },
+  "prd_ddcc2f421dbd": {
+   "name": "Carrot bake with raisins",
+   "description": "Carrot bake with raisins: a mild homemade taste for tea or breakfast."
+  },
+  "prd_ef70bb2f2883": {
+   "name": "Pumpkin cake",
+   "description": "A cake with a mild pumpkin taste for a family breakfast or evening tea."
+  },
+  "prd_84e6bdd5ad0b": {
+   "name": "Pumpkin pie with nuts",
+   "description": "Pumpkin pie with nuts for a cosy evening and a big cup of tea."
+  },
+  "prd_bd9e5d94d7ad": {
+   "name": "Chocolate banana cake",
+   "description": "Chocolate and banana in a cake: a familiar sweet combination for family tea."
+  },
+  "prd_36dbf4c14633": {
+   "name": "Berry galette",
+   "description": "Berry galette: a simple bake that is nice to share with loved ones."
+  },
+  "prd_302f820ff28c": {
+   "name": "Pie with nut filling and cinnamon",
+   "description": "Nut pie with cinnamon to gather in the kitchen over a cup of tea."
+  },
+  "prd_393040312e8b": {
+   "name": "Orange muffin",
+   "description": "A small orange-flavoured muffin for morning coffee or an afternoon snack."
+  },
+  "prd_1844fde0bbd0": {
+   "name": "Raisin cake",
+   "description": "Cake with raisins: a familiar home bake for the whole family."
+  },
+  "prd_7763fc65ec66": {
+   "name": "Apple waffles",
+   "description": "Waffles with an apple taste: a pleasant start to a quiet morning at home."
+  },
+  "prd_937be410c12a": {
+   "name": "Carrot cake with dates and nuts",
+   "description": "Carrot, dates and nuts in a cake: a filling sweet for tea."
+  },
+  "prd_348d4dac0f9e": {
+   "name": "Honey cake with walnuts",
+   "description": "Honey cake with walnuts: familiar flavours for family tea."
+  },
+  "prd_7f2581190c21": {
+   "name": "Semolina cake with raspberries",
+   "description": "Homemade semolina cake with raspberries for a sweet break with a berry mood."
+  },
+  "prd_8f1aa4dfb962": {
+   "name": "Spiced cake with prunes",
+   "description": "Cake with prunes and a spicy aroma for an unhurried evening tea."
+  },
+  "prd_3098f1c430b8": {
+   "name": "Orange cake with dried apricots",
+   "description": "Orange cake with dried apricots: a little sunny mood for tea."
+  },
+  "prd_a2d1065fd2c5": {
+   "name": "Apple pancakes",
+   "description": "Thick pancakes with apple: a familiar breakfast for young and old."
+  },
+  "prd_24f1e747ac53": {
+   "name": "Pear sharlotka",
+   "description": "Sponge cake with pear: a simple bake for a warm family tea."
+  },
+  "prd_010da3b68f22": {
+   "name": "Fig pie",
+   "description": "A pie with figs for a quiet evening over tea with loved ones."
+  },
+  "prd_c43662f58966": {
+   "name": "Mandarin pie",
+   "description": "A mandarin-flavoured pie: a small celebration at home with tea."
+  },
+  "prd_32a9798ff3e4": {
+   "name": "Easy honey cake with cherries",
+   "description": "Honey cake with a cherry note: a favourite cake for family tea."
+  },
+  "prd_3d7bd982df3c": {
+   "name": "Plum pie",
+   "description": "A pie with plums: simple home baking with a fruity mood."
+  },
+  "prd_3d390dc31566": {
+   "name": "Lemon tart",
+   "description": "Lemon tart for tea with a pleasant citrus tang."
+  },
+  "prd_69e6432787b7": {
+   "name": "Nuggets",
+   "description": "Small nuggets: a familiar choice for a child's lunch or snack."
+  },
+  "prd_6510255712b0": {
+   "name": "Rice porridge",
+   "description": "Rice porridge: a familiar breakfast for a calm start to the day."
+  },
+  "prd_5a4b1a136423": {
+   "name": "Mini pizza",
+   "description": "A small pizza for a child's snack and little joys at the table."
+  },
+  "prd_291b3f66fab4": {
+   "name": "Fish fingers",
+   "description": "Small fish fingers to go with a favourite side for a child's lunch."
+  },
+  "prd_b3a443062395": {
+   "name": "Burgers",
+   "description": "A burger for a filling snack when you want a little change from the usual menu."
+  },
+  "prd_2cddccd092bf": {
+   "name": "Pumpkin porridge",
+   "description": "Porridge with a pumpkin taste: a cosy breakfast for young and old."
+  },
+  "prd_4aba25b59391": {
+   "name": "Milk soup with vermicelli",
+   "description": "Milk soup with vermicelli: the familiar taste of childhood."
+  }
+ }
+}

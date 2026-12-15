@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/language";
 import { applyTheme, currentTheme, themes, type ThemeId } from "@/lib/theme";
 
 function Swatch({ colors }: { colors: readonly [string, string] }) {
@@ -13,6 +15,7 @@ function Swatch({ colors }: { colors: readonly [string, string] }) {
 }
 
 export function ThemeSwitcher() {
+  useLanguage();
   const [theme, setTheme] = useState<ThemeId>(currentTheme);
   const [open, setOpen] = useState(false);
   const active = themes.find((item) => item.id === theme) ?? themes[0];
@@ -22,14 +25,14 @@ export function ThemeSwitcher() {
         <button
           type="button"
           className="theme-trigger"
-          aria-label={`Тема оформления: ${active.name}`}
-          title="Тема оформления"
+          aria-label={`${t("Тема оформления", "Colour theme")}: ${t(active.name, active.en)}`}
+          title={t("Тема оформления", "Colour theme")}
         >
           <Swatch colors={active.swatch} />
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="theme-menu">
-        <p className="theme-menu-title" id="theme-menu-title">Тема оформления</p>
+        <p className="theme-menu-title" id="theme-menu-title">{t("Тема оформления", "Colour theme")}</p>
         <div className="theme-options" role="group" aria-labelledby="theme-menu-title">
           {themes.map((item) => (
             <button
@@ -44,7 +47,7 @@ export function ThemeSwitcher() {
               }}
             >
               <Swatch colors={item.swatch} />
-              <span>{item.name}</span>
+              <span>{t(item.name, item.en)}</span>
               {item.id === theme && <Check className="theme-option-check" size={18} aria-hidden="true" />}
             </button>
           ))}

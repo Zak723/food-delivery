@@ -14,16 +14,19 @@ import type { OrderReceipt } from "@/lib/order-receipt";
 import { InformationPages } from "@/components/information-pages";
 import { useHeader } from "@/hooks/use-header";
 import { ThemeSwitcher } from "@/components/theme-switcher";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/language";
 import { BasketProvider, useBasket } from "@/state/basket";
 import { menuPath } from "@/lib/menu";
 import type { Menu, Product, Route } from "@/lib/types";
 import information from "@/content/information.json";
 
-const siteTitle = "Славянская кухня от Инны Высочин";
-const routeLabels = {
-  catalog: "Меню",
-  delivery: information.delivery.title,
-  faq: information.questions.title,
+const siteTitle = () => t("Славянская кухня от Инны Высочин", "Slavic cuisine by Inna Vysochin");
+const routeLabels: Record<Route, () => string> = {
+  catalog: () => t("Меню", "Menu"),
+  delivery: () => t(information.delivery.title, "Delivery"),
+  faq: () => t(information.questions.title, "Questions"),
 };
 function readRoute(): Route {
   const hash = location.hash.slice(1);
@@ -31,8 +34,9 @@ function readRoute(): Route {
 }
 function Shop() {
   const [route, setRoute] = useState(readRoute);
+  const language = useLanguage();
   const [menu, setMenu] = useState<Menu | null>(null),
-    [error, setError] = useState(""),
+    [failed, setFailed] = useState(false),
     [loading, setLoading] = useState(true);
   const [dish, setDish] = useState<{
     product: Product;
@@ -57,8 +61,6 @@ function Shop() {
   }, [dish, orderOpen, receipt]);
   useLayoutEffect(() => {
     document.documentElement.dataset.page = route;
-    document.title =
-      route === "catalog" ? siteTitle : routeLabels[route] + " — " + siteTitle;
     window.scrollTo({
       top: scrollPositions.current.get(route) || 0,
       behavior: "instant",
@@ -70,6 +72,10 @@ function Shop() {
         )
         ?.focus({ preventScroll: true });
   }, [route]);
+  useLayoutEffect(() => {
+    document.title =
+      route === "catalog" ? siteTitle() : routeLabels[route]() + " — " + siteTitle();
+  }, [route, language]);
   useHeader(header, route);
   useEffect(() => {
     function navigate() {
@@ -101,13 +107,11 @@ function Shop() {
         )
           throw new Error("Invalid menu data");
         setMenu(data);
-        setError("");
+        setFailed(false);
       } catch (error) {
         if (controller.signal.aborted) return;
         console.error("Не удалось открыть меню:", error);
-        setError(
-          "Не удалось загрузить меню. Обновите страницу или попробуйте позже.",
-        );
+        setFailed(true);
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -124,18 +128,20 @@ function Shop() {
     <>
       <header className="site-header" ref={header}>
         <div className="site-header-inner">
-          <nav className="site-nav" aria-label="Основная навигация">
-            {(["catalog", "delivery", "faq"] as const).map((name) => (
+          <nav className="site-nav" aria-label={t("Основная навигация", "Main navigation")}>
+            {/* The "Вопросы" item is hidden for now; the page still opens at #faq. */}
+            {(["catalog", "delivery" /* , "faq" */] as const).map((name) => (
               <Button asChild variant="ghost" key={name}>
                 <a
                   href={"#" + name}
                   aria-current={route === name ? "page" : undefined}
                 >
-                  {routeLabels[name]}
+                  {routeLabels[name]()}
                 </a>
               </Button>
             ))}
           </nav>
+          <LanguageSwitcher />
           <ThemeSwitcher />
         </div>
       </header>
@@ -147,8 +153,8 @@ function Shop() {
         <div className="catalog-hero">
           <div className="fd-ornament fd-ornament-sm" role="presentation" />
           <div className="catalog-hero-text">
-            <h1 tabIndex={-1}>Славянская кухня</h1>
-            <p className="catalog-hero-byline">от Инны Высочин</p>
+            <h1 tabIndex={-1}>{t("Славянская кухня", "Slavic cuisine")}</h1>
+            <p className="catalog-hero-byline">{t("от Инны Высочин", "by Inna Vysochin")}</p>
           </div>
           <div className="fd-ornament fd-ornament-sm" role="presentation" />
         </div>
@@ -157,7 +163,7 @@ function Shop() {
         <Catalog
           menu={menu}
           loading={loading}
-          error={error}
+          error={failed ? t("Не удалось загрузить меню. Обновите страницу или попробуйте позже.", "The menu could not be loaded. Refresh the page or try again later.") : ""}
           active={route === "catalog"}
           onOpen={openDish}
         />

@@ -1,3 +1,5 @@
+import { currentLanguage } from "./language";
+
 // Catalog search: every word of the query must match somewhere in the dish,
 // small typos are forgiven, and text typed in the English keyboard layout
 // (",jhol") is read as Russian ("борщ").
@@ -106,6 +108,8 @@ function rankAll<T>(query: string, items: T[], entryOf: (item: T) => SearchEntry
 export function searchRanked<T>(query: string, items: T[], entryOf: (item: T) => SearchEntry) {
   const run = (q: string) => rankAll(q, items, entryOf);
   const direct = run(query);
+  // On the English site Latin letters are real words: re-read them only when nothing matched.
+  if (direct.length && currentLanguage() === "en") return direct;
   const converted = fromEnglishLayout(normalize(query));
   if (!converted) return direct;
   const russian = run(converted);

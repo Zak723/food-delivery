@@ -1,24 +1,25 @@
 import type { BasketItem, Portion } from "./types.ts";
+import { locale, t } from "./language.ts";
 
 export function amountRange(min: number, max: number, unit: Portion["unit"]) {
   const large = (unit === "g" || unit === "ml") && max >= 1000;
   const scale = large ? 1000 : 1;
   const number = (n: number) =>
-    new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 }).format(
+    new Intl.NumberFormat(locale(), { maximumFractionDigits: 3 }).format(
       n / scale,
     );
   const label =
     unit === "g"
       ? large
-        ? "кг"
-        : "г"
+        ? t("кг", "kg")
+        : t("г", "g")
       : unit === "ml"
         ? large
-          ? "л"
-          : "мл"
+          ? t("л", "l")
+          : t("мл", "ml")
         : unit === "piece"
-          ? "шт."
-          : "порция";
+          ? t("шт.", "pcs")
+          : t("порция", "portion");
   return number(min) + (min === max ? "" : "–" + number(max)) + " " + label;
 }
 export function basketMeasures(items: BasketItem[]) {

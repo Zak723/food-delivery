@@ -16,8 +16,11 @@ import {
   allergenLabel,
   moneyLabel,
   portionLabel,
-  reviewLabels,
+  reviewLabel,
 } from "@/lib/menu";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/language";
+import { dishDescription, dishName, word } from "@/lib/i18n";
 import { useBasket } from "@/state/basket";
 import type { Menu, Product } from "@/lib/types";
 import { DishPhoto } from "./dish-photo";
@@ -25,6 +28,7 @@ import { normalize, searchEntry, searchRanked } from "@/lib/search";
 import { dietIndex, fittingVariants, type DietId } from "@/lib/diet";
 import { DietFilter } from "./diet-filter";
 
+const both = (ru: string, shown: string) => (ru === shown ? ru : `${shown} ${ru}`);
 const reducedMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -44,24 +48,26 @@ const ProductCard = memo(function ProductCard({
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
   onAdd: (product: Product) => void;
 }) {
+  useLanguage();
+  const name = dishName(product.id, product.name);
   const minimumPrice = Math.min(...product.variants.map(variant => variant.price_minor));
   const firstPrice = product.variants[0].price_minor;
   const pricesDiffer = product.variants.some(variant => variant.price_minor !== firstPrice);
   const quantity = product.variants.reduce((total, variant) => total + (quantities.get(variant.id) || 0), 0);
   const selectedVariantId = product.variants.find(variant => (quantities.get(variant.id) || 0) > 0)?.id;
   const variantCount = product.variants.length;
-  const ingredients = product.ingredient_estimate?.items.join(", ");
+  const ingredients = product.ingredient_estimate?.items.map(word).join(", ");
   // Up to three variant names joined by a middle dot; the rest collapse into "ещё N".
   const shownVariants = fitting && fitting.length < variantCount
     ? product.variants.filter(variant => fitting.includes(variant.id))
     : product.variants;
-  const variantNames = shownVariants.map(variant => variant.name);
+  const variantNames = shownVariants.map(variant => word(variant.name));
   const preferredVariant = shownVariants === product.variants ? undefined : shownVariants[0]?.id;
   const summary = variantCount > 1
-    ? [...variantNames.slice(0, 3), ...(variantNames.length > 3 ? [`ещё ${variantNames.length - 3}`] : [])].join(" · ")
+    ? [...variantNames.slice(0, 3), ...(variantNames.length > 3 ? [t(`ещё ${variantNames.length - 3}`, `${variantNames.length - 3} more`)] : [])].join(" · ")
     : ingredients
       ? ingredients[0].toLocaleUpperCase("ru") + ingredients.slice(1)
-      : "Состав уточняется";
+      : t("Состав уточняется", "Ingredients to be confirmed");
   const single = variantCount === 1;
   return (
     <Card asChild className="product-card gap-4">
@@ -74,26 +80,26 @@ const ProductCard = memo(function ProductCard({
           type="button"
           className="product-open"
           aria-haspopup="dialog"
-          aria-label={"Открыть блюдо: " + product.name}
+          aria-label={t("Открыть блюдо: ", "Open dish: ") + name}
           onClick={(event) => onOpen(product, event.currentTarget, preferredVariant)}
         />
         <DishPhoto product={product} context="catalog" />
         <CardHeader className="catalog-card-heading">
-          <h2>{product.name}</h2>
-          <p className="catalog-card-summary" title={variantCount > 1 ? variantNames.join(" · ") : `Типовой состав: ${summary}`}>
+          <h2>{name}</h2>
+          <p className="catalog-card-summary" title={variantCount > 1 ? variantNames.join(" · ") : `${t("Типовой состав", "Typical ingredients")}: ${summary}`}>
             {summary}
           </p>
           <div className="catalog-card-price">
-            <b>{pricesDiffer ? "от " : ""}{moneyLabel(pricesDiffer ? minimumPrice : firstPrice)}</b>
+            <b>{pricesDiffer ? t("от ", "from ") : ""}{moneyLabel(pricesDiffer ? minimumPrice : firstPrice)}</b>
             <Badge className="cart-badge" data-variant-id={selectedVariantId}
-              hidden={!quantity} aria-label={"В корзине: " + quantity}>
+              hidden={!quantity} aria-label={t("В корзине: ", "In basket: ") + quantity}>
               {quantity || ""}
             </Badge>
             <button
               type="button"
               className="product-add"
-              aria-label={(single ? "Добавить в корзину: " : "Выбрать вариант: ") + product.name}
-              title={single ? "Добавить в корзину" : "Выбрать вариант"}
+              aria-label={(single ? t("Добавить в корзину: ", "Add to basket: ") : t("Выбрать вариант: ", "Choose an option: ")) + name}
+              title={single ? t("Добавить в корзину", "Add to basket") : t("Выбрать вариант", "Choose an option")}
               aria-haspopup={single ? undefined : "dialog"}
               onClick={(event) => {
                 if (single) onAdd(product);
@@ -122,6 +128,7 @@ export function Catalog({
   active: boolean;
   onOpen: (product: Product, card: HTMLElement, variantId?: string) => void;
 }) {
+  const language = useLanguage();
   const [query, setQuery] = useState("");
   const [selectedDiets, setSelectedDiets] = useState<ReadonlySet<DietId>>(() => new Set());
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -151,24 +158,25 @@ export function Catalog({
         menu?.products.map((product) => [
           product.id,
           searchEntry([
-            product.name,
-            product.variants.map((v) => v.name).join(" "),
+            // Russian names stay searchable on the English site.
+            both(product.name, dishName(product.id, product.name)),
+            product.variants.map((v) => both(v.name, word(v.name))).join(" "),
             [
               ...product.variants.map(
                 (v) =>
-                  `${v.name} ${portionLabel(v.portion)} ${allergenLabel(v, menu)}`,
+                  `${word(v.name)} ${portionLabel(v.portion)} ${allergenLabel(v, menu)}`,
               ),
-              ...product.review_flags.map((flag) => reviewLabels[flag] || ""),
-              ...(product.ingredient_estimate?.items || []),
+              ...product.review_flags.map((flag) => reviewLabel(flag)),
+              ...(product.ingredient_estimate?.items || []).map((item) => both(item, word(item))),
               ...product.category_ids.map(
-                (id) => menu.categories.find((c) => c.id === id)?.name,
+                (id) => word(menu.categories.find((c) => c.id === id)?.name || ""),
               ),
             ].join(" "),
-            product.description,
+            dishDescription(product),
           ]),
         ]),
       ),
-    [menu],
+    [menu, language],
   );
   const rankedProducts = useMemo(
     () =>
@@ -312,7 +320,7 @@ export function Catalog({
     );
     if (tab && !tab.hidden) reveal(tab);
     else updateArrows();
-  }, [activeCategory, categoryKey, reveal, updateArrows]);
+  }, [activeCategory, categoryKey, language, reveal, updateArrows]);
 
   function scrollCategory(id: string) {
     const section = document.getElementById("category-" + id)!;
@@ -351,7 +359,7 @@ export function Catalog({
       className="site-page"
       data-page="catalog"
       hidden={!active}
-      aria-label="Меню"
+      aria-label={t("Меню", "Menu")}
     >
       <div className="catalog-controls" ref={controls}>
         <div className="bar">
@@ -364,13 +372,13 @@ export function Catalog({
               ref={searchInput}
               id="q"
               type="search"
-              aria-label="Поиск блюда"
-              placeholder="Найти самое вкусное"
+              aria-label={t("Поиск блюда", "Search dishes")}
+              placeholder={t("Найти самое вкусное", "Find something tasty")}
               disabled={loading || !menu}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
-            <Button type="button" variant="ghost" className="search-clear" aria-label="Очистить поиск" hidden={!query}
+            <Button type="button" variant="ghost" className="search-clear" aria-label={t("Очистить поиск", "Clear search")} hidden={!query}
               onMouseDown={event => event.preventDefault()}
               onClick={() => { setQuery(""); searchInput.current?.focus(); }}>
               <Icon src="icons/close.svg" />
@@ -380,14 +388,14 @@ export function Catalog({
         </div>
         <nav
           className="category-nav"
-          aria-label="Категории блюд"
+          aria-label={t("Категории блюд", "Dish categories")}
           hidden={!!search || !visibleCategories.length}
         >
           <Button
             type="button"
             variant="secondary"
             className="category-arrow category-prev"
-            aria-label="Прокрутить категории влево"
+            aria-label={t("Прокрутить категории влево", "Scroll categories left")}
             disabled={!arrows.previous}
             onClick={() =>
               strip.current!.scrollBy({
@@ -474,7 +482,7 @@ export function Catalog({
                   reveal(tabs[i]);
                 }}
               >
-                {category.name}
+                {word(category.name)}
               </a>
             ))}
           </div>
@@ -482,7 +490,7 @@ export function Catalog({
             type="button"
             variant="secondary"
             className="category-arrow category-next"
-            aria-label="Прокрутить категории вправо"
+            aria-label={t("Прокрутить категории вправо", "Scroll categories right")}
             disabled={!arrows.next}
             onClick={() =>
               strip.current!.scrollBy({
@@ -496,14 +504,14 @@ export function Catalog({
         </nav>
       </div>
       <div id="count" role="status" aria-live="polite" hidden={!filtering}>
-        {filtering && `Найдено: ${matches.size} / ${menu?.products.length || 0}`}
+        {filtering && `${t("Найдено", "Found")}: ${matches.size} / ${menu?.products.length || 0}`}
       </div>
       <p id="catalog-error" role="alert" hidden={!error}>
         {error}
       </p>
       <div id="catalog" aria-busy={loading}>
         {search ? <section id="search-results" className="category-section" data-category="search" aria-labelledby="search-title" hidden={!matches.size}>
-          <h2 id="search-title" className="category-heading">Результаты поиска</h2>
+          <h2 id="search-title" className="category-heading">{t("Результаты поиска", "Search results")}</h2>
           <div className="grid">
             {filteredProducts.map(product => <ProductCard key={product.id} product={product} hidden={false} quantities={basket.quantities} fitting={fitting?.get(product.id)} onOpen={onOpen} onAdd={addOne} />)}
           </div>
@@ -521,7 +529,7 @@ export function Catalog({
               id={"category-title-" + category.id}
             >
               <Icon className="category-icon" src={category.icon_svg} size={30} />
-              <span>{category.name}</span>
+              <span>{word(category.name)}</span>
             </h2>
             <div className="grid">
               {menu.products
@@ -542,17 +550,17 @@ export function Catalog({
         ))}
       </div>
       <div id="empty" className="catalog-empty" hidden={!menu || matches.size > 0}>
-        <p className="catalog-empty-title">Ничего не нашлось</p>
+        <p className="catalog-empty-title">{t("Ничего не нашлось", "Nothing found")}</p>
         <p className="catalog-empty-text">
           {search && fitting
-            ? "Попробуйте другой запрос или уберите часть фильтров."
+            ? t("Попробуйте другой запрос или уберите часть фильтров.", "Try another search or remove some filters.")
             : fitting
-              ? "Таких блюд с этим сочетанием фильтров нет. Уберите один из них."
-              : "Попробуйте другое название или ингредиент."}
+              ? t("Таких блюд с этим сочетанием фильтров нет. Уберите один из них.", "No dishes match this combination of filters. Remove one of them.")
+              : t("Попробуйте другое название или ингредиент.", "Try another name or ingredient.")}
         </p>
         <div className="catalog-empty-actions">
-          {fitting && <Button type="button" variant="outline" onClick={resetDiets}>Сбросить фильтры</Button>}
-          {search && <Button type="button" variant="outline" onClick={() => { setQuery(""); searchInput.current?.focus(); }}>Очистить поиск</Button>}
+          {fitting && <Button type="button" variant="outline" onClick={resetDiets}>{t("Сбросить фильтры", "Reset filters")}</Button>}
+          {search && <Button type="button" variant="outline" onClick={() => { setQuery(""); searchInput.current?.focus(); }}>{t("Очистить поиск", "Clear search")}</Button>}
         </div>
       </div>
     </section>

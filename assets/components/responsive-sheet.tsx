@@ -1,5 +1,7 @@
 import { Icon } from "@/components/icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLanguage } from "@/hooks/use-language";
+import { t } from "@/lib/language";
 import { useSwipeToDismiss } from "@/hooks/use-swipe-to-dismiss";
 import {
   Sheet,
@@ -47,6 +49,7 @@ export function ResponsiveSheet({
   /** Inline control placed right after the title text, e.g. an info button. */
   titleAfter?: ReactNode;
 }) {
+  useLanguage();
   const heading = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [sheet, setSheet] = useState<HTMLDivElement | null>(null);
@@ -99,7 +102,7 @@ export function ResponsiveSheet({
         }}
       >
         {id === "dish-sheet" && (
-          <SheetClose className="sheet-close dish-photo-close" aria-label="Закрыть блюдо">
+          <SheetClose className="sheet-close dish-photo-close" aria-label={t("Закрыть блюдо", "Close dish")}>
             <Icon src="icons/close.svg" />
           </SheetClose>
         )}
@@ -119,9 +122,9 @@ export function ResponsiveSheet({
           <SheetDescription className="sr-only">
             {description ??
               (id === "dish-sheet"
-                ? "Выбор варианта, количества и пожеланий к блюду."
-                : "Состав заказа, адрес и оплата.")}{" "}
-            Закрыть можно клавишей Escape или нажатием вне панели.
+                ? t("Выбор варианта, количества и пожеланий к блюду.", "Choose an option, quantity and requests for the dish.")
+                : t("Состав заказа, адрес и оплата.", "Order contents, address and payment."))}{" "}
+            {t("Закрыть можно клавишей Escape или нажатием вне панели.", "Press Escape or click outside the panel to close.")}
           </SheetDescription>
           {children}
         </div>
