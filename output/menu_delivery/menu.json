@@ -7979,7 +7979,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-gorme-sabzi-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8004,7 +8004,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-gorme-sabzi-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Горме Сабзи — иллюстрация"
     },
     {
       "id": "prd_7553d5bc1ba6",
@@ -8340,7 +8344,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-babaganush-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -8374,7 +8378,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-babaganush-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Бабагануш — иллюстрация"
     },
     {
       "id": "prd_6f562d8560e2",
@@ -8744,7 +8752,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-kurinoe-file-s-brokkoli-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -8768,7 +8776,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-kurinoe-file-s-brokkoli-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Куриное филе с брокколи — иллюстрация"
     },
     {
       "id": "prd_285cd5d9067f",
@@ -9096,7 +9108,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-pechenochnyy-tort-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -9148,7 +9160,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-pechenochnyy-tort-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Печёночный торт — иллюстрация"
     },
     {
       "id": "prd_83138c4a4f90",
@@ -10133,7 +10149,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-khachapuri-po-adzharski-s-syrom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10178,7 +10194,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-khachapuri-po-adzharski-s-syrom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Хачапури по-аджарски с сыром — иллюстрация"
     },
     {
       "id": "prd_b53af2d05739",
@@ -10335,7 +10355,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-khychin-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -10369,7 +10389,11 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial"
+      "description_origin": "editorial",
+      "image_small_url": "photos/dish-khychin-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Хычин — иллюстрация"
     },
     {
       "id": "prd_7fae95083912",
@@ -12039,7 +12063,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-bliny-s-nachinkoy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12116,7 +12140,11 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial"
+      "description_origin": "editorial",
+      "image_small_url": "photos/dish-bliny-s-nachinkoy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Блины с начинкой — иллюстрация"
     },
     {
       "id": "prd_464fbd7404c2",
@@ -12200,7 +12228,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-bliny-klassicheskie-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12245,7 +12273,11 @@
           "pancakes"
         ],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-bliny-klassicheskie-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Блины классические — иллюстрация"
     },
     {
       "id": "prd_5baeaca1dc74",
@@ -12459,7 +12491,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-sosiska-v-teste-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -12501,7 +12533,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-sosiska-v-teste-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Сосиска в тесте — иллюстрация"
     },
     {
       "id": "prd_48c82fef622e",
@@ -14985,7 +15021,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-pizza-s-shampinonami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15024,7 +15060,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-pizza-s-shampinonami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Пицца с шампиньонами — иллюстрация"
     },
     {
       "id": "prd_725846471977",
@@ -15087,7 +15127,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-pizza-s-kuritsey-i-ananasami-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -15127,7 +15167,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-pizza-s-kuritsey-i-ananasami-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Пицца с курицей и ананасами — иллюстрация"
     },
     {
       "id": "prd_6bf748fe84f9",
@@ -16305,7 +16349,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-pelmeni-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -16336,7 +16380,11 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial"
+      "description_origin": "editorial",
+      "image_small_url": "photos/dish-pelmeni-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Пельмени — иллюстрация"
     },
     {
       "id": "prd_b4afbffed36e",
@@ -16618,7 +16666,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-vareniki-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -16657,7 +16705,11 @@
         "cross_contact": null
       },
       "source_description": null,
-      "description_origin": "editorial"
+      "description_origin": "editorial",
+      "image_small_url": "photos/dish-vareniki-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Вареники — иллюстрация"
     },
     {
       "id": "prd_c18bbdfd69ef",
@@ -19301,7 +19353,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-vinegret-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -19327,7 +19379,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-vinegret-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Винегрет — иллюстрация"
     },
     {
       "id": "prd_f3b74153c5f7",
@@ -19410,7 +19466,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-olivye-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -19452,7 +19508,11 @@
           "russian_salad"
         ],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-olivye-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Оливье — иллюстрация"
     },
     {
       "id": "prd_4a08d3b213ab",
@@ -26026,7 +26086,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-syrniki-s-shokoladom-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -26076,7 +26136,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-syrniki-s-shokoladom-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Сырники с шоколадом — иллюстрация"
     },
     {
       "id": "prd_1168b381fee3",
@@ -26172,7 +26236,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-syrniki-s-kuragoy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [],
@@ -26222,7 +26286,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-syrniki-s-kuragoy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Сырники с курагой — иллюстрация"
     },
     {
       "id": "prd_efb0e824d42c",
@@ -34027,7 +34095,7 @@
       "ingredients": null,
       "allergens": null,
       "dietary_tags": null,
-      "image_url": null,
+      "image_url": "photos/dish-naggetsy-1600x1000.webp",
       "availability": null,
       "publication_status": "draft",
       "review_flags": [
@@ -34073,7 +34141,11 @@
         ],
         "source_ids": [],
         "complete": false
-      }
+      },
+      "image_small_url": "photos/dish-naggetsy-480.webp",
+      "image_width": 1600,
+      "image_small_width": 480,
+      "image_alt": "Наггетсы — иллюстрация"
     },
     {
       "id": "prd_6510255712b0",
