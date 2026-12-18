@@ -846,3 +846,44 @@ test("display order numbers retain six digits and stay stable for the same ID", 
   assert.match(orderNumber(id), /^\d{6}$/);
   assert.equal(orderNumber(id.toUpperCase()), orderNumber(id));
 });
+
+test("mobile app orders are off by default and never weaken the website checks", async t => {
+  const f = fixture(t);
+  const app = { Origin: undefined, "X-FD-Client": "mobile-app" };
+  const appSend = (input = order(), headers = {}) => f.worker.fetch(new Request("https://food.example/api/orders", {
+    method: "POST",
+    headers: Object.fromEntries(Object.entries({ "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID(), "CF-Connecting-IP": "192.0.2.9", ...app, ...headers }).filter(([, v]) => v !== undefined)),
+    body: JSON.stringify(input),
+  }), f.env);
+  const disabled = await appSend();
+  assert.equal(disabled.status, 403);
+  assert.equal((await disabled.json()).error, "mobile_disabled");
+  f.env.MOBILE_ORDERS_ENABLED = "true";
+  // A web page cannot claim to be the app: browsers always attach Origin to a cross-origin POST.
+  assert.equal((await appSend(order(), { Origin: "https://evil.example" })).status, 403);
+  assert.equal((await appSend(order(), { Origin: "https://food.example" })).status, 403);
+  // The website path still requires its own Origin and Turnstile.
+  assert.equal((await f.send(order(), undefined, { Origin: "https://foreign.example" })).status, 403);
+  assert.equal(f.calls.length, 0);
+  const { turnstile_token, ...withoutToken } = order();
+  const sent = await appSend(withoutToken);
+  assert.equal(sent.status, 201);
+  assert.equal((await sent.json()).status, "sent");
+  assert.equal(f.calls.length, 1);
+  assert.equal(f.verifications.length, 0);
+});
+
+test("mobile app orders have a tighter per-connection allowance", async t => {
+  const f = fixture(t);
+  f.env.MOBILE_ORDERS_ENABLED = "true";
+  const statuses = [];
+  for (let i = 0; i < 6; i++) {
+    const input = { ...order(), customer: { name: "", contact: { type: "telegram", value: `guest_customer_${i}` } }, items: [{ ...order().items[0], quantity: i + 1 }], total_minor: variant.price_minor * (i + 1) + 400 };
+    const response = await f.worker.fetch(new Request("https://food.example/api/orders", {
+      method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID(), "CF-Connecting-IP": "192.0.2.10", "X-FD-Client": "mobile-app" },
+      body: JSON.stringify(input),
+    }), f.env);
+    statuses.push(response.status);
+  }
+  assert.deepEqual(statuses, [201, 201, 201, 201, 429, 429]);
+});
