@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Icon } from "@/components/icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +18,20 @@ import { t } from "@/lib/language";
 import { dishDescription, dishName, word } from "@/lib/i18n";
 import type { Menu, Product } from "@/lib/types";
 import { useBasket } from "@/state/basket";
+
+// Phones get a compact "Add a request" button instead of an always-open field,
+// like the mobile app. Same breakpoint as the icon-only filter button.
+const PHONE = "(max-width: 600px)";
+function usePhone() {
+  return useSyncExternalStore(
+    (notify) => {
+      const query = matchMedia(PHONE);
+      query.addEventListener("change", notify);
+      return () => query.removeEventListener("change", notify);
+    },
+    () => matchMedia(PHONE).matches,
+  );
+}
 
 export function DishDetails({
   product,
@@ -42,13 +57,21 @@ export function DishDetails({
   const inBasket = basket.quantities.get(variantId) || 0;
   const [quantity, setQuantity] = useState(() => Math.max(1, inBasket));
   const [notes, setNotes] = useState("");
+  const phone = usePhone();
+  const [notesOpen, setNotesOpen] = useState(false);
+  const notesInput = useRef<HTMLInputElement>(null);
+  const showNotesInput = !phone || notesOpen;
   const plus = useRef<HTMLButtonElement>(null);
   useEffect(() => { setQuantity(Math.max(1, inBasket)); }, [variantId, inBasket]);
+  // A dish already in the basket can be taken down to 0 here, which removes it.
+  const minQuantity = inBasket ? 0 : 1;
+  const removing = inBasket > 0 && quantity === 0;
   const variant = product.variants.find((v) => v.id === variantId)!;
   const total = moneyLabel(variant.price_minor * quantity);
   const chooseVariant = (value: string) => {
     setVariantId(value);
     setNotes("");
+    setNotesOpen(false);
     setQuantity(Math.max(1, basket.quantities.get(value) || 0));
   };
   const portionClass = (item: Product["variants"][number]) =>
@@ -127,10 +150,10 @@ export function DishDetails({
                 variant="ghost"
                 className="quantity-minus"
                 aria-label={t("Уменьшить количество", "Decrease quantity")}
-                disabled={quantity === 1}
+                disabled={quantity <= minQuantity}
                 onClick={() => {
-                  setQuantity((q) => q - 1);
-                  if (quantity === 2) plus.current?.focus();
+                  setQuantity((q) => Math.max(minQuantity, q - 1));
+                  if (quantity === minQuantity + 1) plus.current?.focus();
                 }}
               >
                 −
@@ -154,17 +177,20 @@ export function DishDetails({
           </div>
           <Button
             className="sheet-add"
-            data-long-price={total.length > 7 || undefined}
+            data-long-price={(!removing && total.length > 7) || undefined}
+            data-removing={removing || undefined}
             onClick={() => {
               basket.setVariantQuantity(product, variant, quantity, notes);
               onClose();
             }}
           >
-            <span>{inBasket ? t("Сохранить", "Save") : t("В корзину", "Add to basket")}</span>
-            <span aria-hidden="true">·</span>
-            <span id="sheet-price">
-              {total}
-            </span>
+            {removing ? <span>{t("Удалить из корзины", "Remove from basket")}</span> : <>
+              <span>{inBasket ? t("Сохранить", "Save") : t("В корзину", "Add to basket")}</span>
+              <span aria-hidden="true">·</span>
+              <span id="sheet-price">
+                {total}
+              </span>
+            </>}
           </Button>
         </div>
       }
@@ -191,24 +217,43 @@ export function DishDetails({
           ))}
       </div>
       <div className="dish-notes">
-        <Label htmlFor="dish-notes">{t("Пожелания к блюду", "Dish requests")}</Label>
-        <Input
-          type="text"
-          id="dish-notes"
-          name="dish-notes"
-          enterKeyHint="next"
-          maxLength={300}
-          placeholder={t("Например, соус отдельно", "For example, sauce on the side")}
-          value={notes}
-          disabled={inBasket > 0 && quantity <= inBasket}
-          aria-describedby={inBasket ? "dish-notes-hint" : undefined}
-          onChange={(event) => setNotes(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key !== "Enter" || event.nativeEvent.isComposing || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
-            event.preventDefault();
-            plus.current?.focus();
-          }}
-        />
+        {showNotesInput ? <>
+          <Label htmlFor="dish-notes" className={phone ? "sr-only" : undefined}>{t("Пожелания к блюду", "Dish requests")}</Label>
+          <Input
+            ref={notesInput}
+            type="text"
+            id="dish-notes"
+            name="dish-notes"
+            enterKeyHint="next"
+            maxLength={300}
+            placeholder={t("Например, соус отдельно", "For example, sauce on the side")}
+            value={notes}
+            disabled={inBasket > 0 && quantity <= inBasket}
+            aria-describedby={inBasket ? "dish-notes-hint" : undefined}
+            onChange={(event) => setNotes(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.nativeEvent.isComposing || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+              event.preventDefault();
+              plus.current?.focus();
+            }}
+          />
+        </> : (
+          <Button
+            type="button"
+            variant="ghost"
+            className="dish-notes-trigger"
+            disabled={inBasket > 0 && quantity <= inBasket}
+            aria-expanded={false}
+            aria-describedby={inBasket ? "dish-notes-hint" : undefined}
+            onClick={() => {
+              setNotesOpen(true);
+              requestAnimationFrame(() => notesInput.current?.focus());
+            }}
+          >
+            <Icon src="icons/message-square-plus.svg" size={18} />
+            {t("Добавить пожелание к блюду", "Add a request for this dish")}
+          </Button>
+        )}
         {inBasket > 0 && <p id="dish-notes-hint" className="dish-notes-hint">
           {quantity > inBasket ? t("Пожелания относятся только к добавляемым порциям.", "Requests apply only to the portions you are adding.") : t("Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе.", "To add portions with requests, increase the quantity. Requests for portions already added can be changed in the order.")}
         </p>}
