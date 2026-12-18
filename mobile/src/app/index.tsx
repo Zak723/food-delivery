@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { menuAsset } from "@/lib/config";
 import { searchProducts } from "@/lib/search";
 import type { Product } from "@/lib/types";
+import { useFilters } from "@/state/filters";
 import { useMenu } from "@/state/menu";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { CartBar } from "@/ui/cart-bar";
@@ -21,6 +22,7 @@ export default function Catalog() {
   const router = useRouter();
   const { width } = useWindowDimensions();
   const [query, setQuery] = useState("");
+  const filters = useFilters();
   const [active, setActive] = useState<string | null>(null);
   const list = useRef<SectionList<Product>>(null);
   const chips = useRef<ScrollViewInstance>(null);
@@ -29,11 +31,12 @@ export default function Catalog() {
 
   const sections = useMemo(() => {
     if (state.status !== "ready") return [];
-    const products = searchProducts(state.menu.products, query);
+    const fitting = filters.fitting;
+    const products = searchProducts(state.menu.products, query).filter(p => !fitting || fitting.has(p.id));
     return state.menu.categories
       .map(category => ({ category, data: products.filter(p => p.category_ids[0] === category.id) }))
       .filter(section => section.data.length);
-  }, [state, query]);
+  }, [state, query, filters.fitting]);
 
   const onViewable = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
     const first = viewableItems.find(v => v.section)?.section as { category: { id: string } } | undefined;
@@ -83,6 +86,7 @@ export default function Catalog() {
             <View style={[styles.swatchHalf, { backgroundColor: theme.ornament2 }]} />
           </Pressable>
         </View>
+        <View style={styles.searchRow}>
         <View style={[styles.search, { backgroundColor: theme.surfaceSunken }]}>
           <Icon name="search" color={theme.inkMuted} size={18} />
           <TextInput
@@ -95,6 +99,23 @@ export default function Catalog() {
               <Icon name="close" color={theme.inkMuted} size={18} />
             </Pressable>
           ) : null}
+        </View>
+        <Pressable
+          accessibilityRole="button" hitSlop={4}
+          accessibilityLabel={filters.selected.size ? `Фильтры, выбрано: ${filters.selected.size}` : "Фильтры"}
+          onPress={() => { tap(); router.push("/filters"); }}
+          style={[styles.filterButton, {
+            backgroundColor: filters.selected.size ? theme.selectSoft : theme.surfaceSunken,
+            borderColor: filters.selected.size ? theme.select : "transparent",
+          }]}
+        >
+          <Icon name="sliders" color={filters.selected.size ? theme.selectSoftInk : theme.ink} size={20} />
+          {filters.selected.size ? (
+            <View style={[styles.filterCount, { backgroundColor: theme.select }]}>
+              <T size={12} weight="bold" style={{ color: theme.dark ? theme.bg : "#fff", lineHeight: 16 }}>{filters.selected.size}</T>
+            </View>
+          ) : null}
+        </Pressable>
         </View>
         <ScrollView ref={chips} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {sections.map(({ category }) => {
@@ -142,9 +163,12 @@ export default function Catalog() {
           </Pressable>
         ) : undefined}
         ListEmptyComponent={
-          <View style={{ padding: space[6], alignItems: "center", gap: space[2] }}>
+          <View style={{ padding: space[6], alignItems: "center", gap: space[3] }}>
             <T weight="semibold" size={18}>Ничего не нашлось</T>
-            <T muted style={{ textAlign: "center" }}>Попробуйте другое название блюда или ингредиент.</T>
+            <T muted style={{ textAlign: "center" }}>
+              {filters.selected.size ? "С такими фильтрами блюд нет. Попробуйте убрать часть фильтров." : "Попробуйте другое название блюда или ингредиент."}
+            </T>
+            {filters.selected.size ? <Button label="Сбросить фильтры" variant="outline" onPress={filters.reset} /> : null}
           </View>
         }
       />
@@ -158,7 +182,10 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: "row", alignItems: "center", paddingHorizontal: space[4], paddingTop: space[2], gap: space[3] },
   swatch: { width: 32, height: 32, borderRadius: 16, overflow: "hidden", flexDirection: "row", borderWidth: 2, transform: [{ rotate: "45deg" }] },
   swatchHalf: { flex: 1 },
-  search: { flexDirection: "row", alignItems: "center", gap: space[2], marginHorizontal: space[4], marginTop: space[3], borderRadius: radius.pill, paddingHorizontal: space[4], height: 44 },
+  searchRow: { flexDirection: "row", alignItems: "center", gap: space[2], marginHorizontal: space[4], marginTop: space[3] },
+  filterButton: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", borderWidth: 1.5 },
+  filterCount: { position: "absolute", top: -2, right: -2, minWidth: 18, height: 18, borderRadius: 9, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
+  search: { flex: 1, flexDirection: "row", alignItems: "center", gap: space[2], borderRadius: radius.pill, paddingHorizontal: space[4], height: 44 },
   searchInput: { flex: 1, fontSize: 16, height: 44 },
   chips: { gap: space[2], paddingHorizontal: space[4], paddingVertical: space[3] },
   chip: { flexDirection: "row", alignItems: "center", gap: 6, height: 38, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1 },

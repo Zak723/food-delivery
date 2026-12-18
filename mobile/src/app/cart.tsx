@@ -6,6 +6,7 @@ import { itemKey, useBasket } from "@/state/basket";
 import { useMenu } from "@/state/menu";
 import { radius, space, useTheme } from "@/state/theme";
 import { Icon } from "@/ui/icon";
+import { CartNotes } from "@/ui/cart-notes";
 import { Button, Stepper, T, tap } from "@/ui/kit";
 
 export default function Cart() {
@@ -36,18 +37,20 @@ export default function Cart() {
           </Pressable>
         ),
       }} />
-      <ScrollView contentContainerStyle={{ padding: space[4], paddingBottom: 120 + insets.bottom, gap: space[3] }}>
+      <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: space[4], paddingBottom: 120 + insets.bottom, gap: space[3] }}>
         {basket.items.map(item => {
           const key = itemKey(item);
           return (
             <View key={key} style={[styles.row, { backgroundColor: theme.surface, borderColor: theme.line }]}>
-              <View style={{ flex: 1, gap: 2 }}>
-                <T weight="semibold" size={16}>{item.product_name}</T>
-                <T muted size={14}>{item.variant_name !== "Порция" ? `${item.variant_name} · ` : ""}{portionLabel(item.portion)}</T>
-                {item.notes ? <T muted size={14} style={{ fontStyle: "italic" }}>«{item.notes}»</T> : null}
-                <T weight="bold" size={16} style={{ marginTop: space[1] }}>{moneyLabel(item.price_minor * item.quantity)}</T>
+              <View style={styles.rowTop}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <T weight="semibold" size={16}>{item.product_name}</T>
+                  <T muted size={14}>{item.variant_name !== "Порция" ? `${item.variant_name} · ` : ""}{portionLabel(item.portion)}</T>
+                  <T weight="bold" size={16} style={{ marginTop: space[1] }}>{moneyLabel(item.price_minor * item.quantity)}</T>
+                </View>
+                <Stepper value={item.quantity} label={item.product_name} onChange={d => basket.change(key, d)} />
               </View>
-              <Stepper value={item.quantity} label={item.product_name} onChange={d => basket.change(key, d)} />
+              <CartNotes item={item} onSave={notes => basket.setNotes(key, notes)} />
             </View>
           );
         })}
@@ -69,7 +72,8 @@ export default function Cart() {
 
 const styles = StyleSheet.create({
   empty: { flex: 1, alignItems: "center", justifyContent: "center", gap: space[4], padding: space[5] },
-  row: { flexDirection: "row", alignItems: "center", gap: space[3], padding: space[4], borderRadius: radius.lg, borderWidth: 1 },
+  row: { padding: space[4], borderRadius: radius.lg, borderWidth: 1 },
+  rowTop: { flexDirection: "row", alignItems: "center", gap: space[3] },
   summary: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: space[4], marginTop: space[2], gap: space[2] },
   line: { flexDirection: "row", justifyContent: "space-between" },
   bottom: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: space[4], paddingTop: space[3] },

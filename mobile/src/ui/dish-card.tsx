@@ -6,16 +6,17 @@ import { menuAsset } from "@/lib/config";
 import { moneyLabel, portionLabel } from "@/lib/format";
 import type { Product } from "@/lib/types";
 import { useBasket } from "@/state/basket";
+import { useFilters } from "@/state/filters";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { RoundButton, T } from "./kit";
 
-export function variantsLine(product: Product) {
+export function variantsLine(product: Product, variants = product.variants) {
   if (product.variants.length < 2) return portionLabel(product.variants[0]?.portion ?? null);
-  const names = product.variants.map(v => v.name);
+  const names = variants.map(v => v.name);
   return names.length > 3 ? `${names.slice(0, 3).join(" · ")} · ещё ${names.length - 3}` : names.join(" · ");
 }
-export function priceLine(product: Product) {
-  const prices = product.variants.map(v => v.price_minor);
+export function priceLine(product: Product, variants = product.variants) {
+  const prices = variants.map(v => v.price_minor);
   const min = Math.min(...prices);
   return prices.some(p => p !== min) ? `от ${moneyLabel(min)}` : moneyLabel(min);
 }
@@ -25,12 +26,13 @@ export const DishCard = memo(function DishCard({ product }: { product: Product }
   const router = useRouter();
   const basket = useBasket();
   const inBasket = basket.byProduct.get(product.id) ?? 0;
-  const single = product.variants.length === 1;
+  const variants = useFilters().variantsOf(product);
+  const single = variants.length === 1;
   const open = () => router.push({ pathname: "/dish/[id]", params: { id: product.id } });
   const composition = product.ingredient_estimate?.items.join(", ");
   return (
     <Pressable
-      onPress={open} accessibilityRole="button" accessibilityLabel={`${product.name}, ${priceLine(product)}`}
+      onPress={open} accessibilityRole="button" accessibilityLabel={`${product.name}, ${priceLine(product, variants)}`}
       style={({ pressed }) => [styles.card, { backgroundColor: pressed ? theme.surfaceSunken : "transparent" }]}
     >
       <View style={[styles.photo, { backgroundColor: theme.surfaceSunken }]}>
@@ -47,14 +49,14 @@ export const DishCard = memo(function DishCard({ product }: { product: Product }
       </View>
       <View style={styles.body}>
         <T weight="semibold" size={17} numberOfLines={2}>{product.name}</T>
-        <T muted size={14} numberOfLines={1}>{variantsLine(product)}</T>
+        <T muted size={14} numberOfLines={1}>{variantsLine(product, variants)}</T>
         {composition ? <T muted size={13} numberOfLines={2} style={{ marginTop: 2 }}>{composition}</T> : null}
         <View style={styles.footer}>
-          <T weight="bold" size={16}>{priceLine(product)}</T>
+          <T weight="bold" size={16}>{priceLine(product, variants)}</T>
           <RoundButton
             icon="plus" filled size={36}
             label={single ? `Добавить в корзину: ${product.name}` : `Выбрать вариант: ${product.name}`}
-            onPress={() => (single ? basket.add(product, product.variants[0]) : open())}
+            onPress={() => (single ? basket.add(product, variants[0]) : open())}
           />
         </View>
       </View>

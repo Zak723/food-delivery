@@ -7,6 +7,7 @@ import { useFonts, Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_7
 import { Pacifico_400Regular } from "@expo-google-fonts/pacifico";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { BasketProvider } from "@/state/basket";
+import { FilterProvider } from "@/state/filters";
 import { MenuProvider } from "@/state/menu";
 import { font, ThemeProvider, useTheme } from "@/state/theme";
 import { useOverTheAirUpdates } from "@/lib/updates";
@@ -34,6 +35,7 @@ function Navigation() {
         <Stack.Screen name="cart" options={{ title: "Корзина" }} />
         <Stack.Screen name="checkout" options={{ title: "Оформление" }} />
         <Stack.Screen name="success" options={{ headerShown: false, gestureEnabled: false }} />
+        <Stack.Screen name="filters" options={{ presentation: "formSheet", title: "Фильтры", sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true }} />
         <Stack.Screen name="theme" options={{ presentation: "formSheet", title: "Оформление приложения", sheetAllowedDetents: [0.5], sheetGrabberVisible: true }} />
       </Stack>
     </>
@@ -49,7 +51,9 @@ export default function RootLayout() {
       <ThemeProvider>
         <MenuProvider>
           <BasketProvider>
-            <Navigation />
+            <FilterProvider>
+              <Navigation />
+            </FilterProvider>
           </BasketProvider>
         </MenuProvider>
       </ThemeProvider>

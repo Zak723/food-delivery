@@ -59,8 +59,16 @@ function useBasketState() {
       .map(row => itemKey(row) === key ? { ...row, quantity: Math.min(99, row.quantity + delta) } : row)
       .filter(row => row.quantity > 0));
   }, []);
+  /** Same rule as the site: rows with the same variant and the same wishes join into one row. */
   const setNotes = useCallback((key: string, notes: string) => {
-    setItems(rows => rows.map(row => itemKey(row) === key ? { ...row, notes: notes.trim().slice(0, 300) } : row));
+    setItems(rows => {
+      const merged = new Map<string, BasketItem>();
+      for (const row of rows.map(row => itemKey(row) === key ? { ...row, notes: notes.trim().slice(0, 300) } : row)) {
+        const k = itemKey(row), existing = merged.get(k);
+        merged.set(k, existing ? { ...existing, quantity: Math.min(99, existing.quantity + row.quantity) } : row);
+      }
+      return [...merged.values()];
+    });
   }, []);
   const undoTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const clear = useCallback(() => {

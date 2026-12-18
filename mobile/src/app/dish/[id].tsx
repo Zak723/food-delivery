@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { menuAsset } from "@/lib/config";
 import { allergenNames, moneyLabel, portionLabel } from "@/lib/format";
 import { useBasket } from "@/state/basket";
+import { useFilters } from "@/state/filters";
 import { useMenu } from "@/state/menu";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { Icon } from "@/ui/icon";
@@ -19,7 +20,9 @@ export default function Dish() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const product = state.status === "ready" ? state.menu.products.find(p => p.id === id) : undefined;
-  const [variantId, setVariantId] = useState(product?.variants[0]?.id);
+  const { variantsOf } = useFilters();
+  // With diet filters on, the first fitting variant is preselected (others stay available).
+  const [variantId, setVariantId] = useState(product ? variantsOf(product)[0]?.id : undefined);
   const [quantity, setQuantity] = useState(1);
   const [notesOpen, setNotesOpen] = useState(false);
   const [notes, setNotes] = useState("");
