@@ -63,6 +63,9 @@ export function DishDetails({
   const showNotesInput = !phone || notesOpen;
   const plus = useRef<HTMLButtonElement>(null);
   useEffect(() => { setQuantity(Math.max(1, inBasket)); }, [variantId, inBasket]);
+  // A dish already in the basket can be taken down to 0 here, which removes it.
+  const minQuantity = inBasket ? 0 : 1;
+  const removing = inBasket > 0 && quantity === 0;
   const variant = product.variants.find((v) => v.id === variantId)!;
   const total = moneyLabel(variant.price_minor * quantity);
   const chooseVariant = (value: string) => {
@@ -147,10 +150,10 @@ export function DishDetails({
                 variant="ghost"
                 className="quantity-minus"
                 aria-label={t("Уменьшить количество", "Decrease quantity")}
-                disabled={quantity === 1}
+                disabled={quantity <= minQuantity}
                 onClick={() => {
-                  setQuantity((q) => q - 1);
-                  if (quantity === 2) plus.current?.focus();
+                  setQuantity((q) => Math.max(minQuantity, q - 1));
+                  if (quantity === minQuantity + 1) plus.current?.focus();
                 }}
               >
                 −
@@ -174,17 +177,20 @@ export function DishDetails({
           </div>
           <Button
             className="sheet-add"
-            data-long-price={total.length > 7 || undefined}
+            data-long-price={(!removing && total.length > 7) || undefined}
+            data-removing={removing || undefined}
             onClick={() => {
               basket.setVariantQuantity(product, variant, quantity, notes);
               onClose();
             }}
           >
-            <span>{inBasket ? t("Сохранить", "Save") : t("В корзину", "Add to basket")}</span>
-            <span aria-hidden="true">·</span>
-            <span id="sheet-price">
-              {total}
-            </span>
+            {removing ? <span>{t("Удалить из корзины", "Remove from basket")}</span> : <>
+              <span>{inBasket ? t("Сохранить", "Save") : t("В корзину", "Add to basket")}</span>
+              <span aria-hidden="true">·</span>
+              <span id="sheet-price">
+                {total}
+              </span>
+            </>}
           </Button>
         </div>
       }

@@ -279,6 +279,10 @@ html {
 .sheet-add:hover {
   filter:brightness(.93);
 }
+#dish-sheet .sheet-add[data-removing] {
+  background:var(--danger-soft);
+  color:var(--danger-soft-ink);
+}
 .sheet-add:active {
   transform:scale(.97);
 }

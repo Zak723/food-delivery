@@ -557,14 +557,29 @@ const { chromium } = require('playwright');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
     assert.equal(await page.getByLabel('Пожелания к блюду', { exact: true }).isVisible(), true);
     assert.equal(await page.locator('#dish-sheet .dish-notes-trigger').count(), 0);
-    await page.keyboard.press('Escape');
+    // A dish already in the basket can be removed with (−) from its sheet.
+    assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+    await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.locator('#dish-quantity').innerText(), '1');
+    await page.locator('#dish-sheet .quantity-minus').click();
+    assert.equal(await page.locator('#dish-quantity').innerText(), '0');
+    assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+    assert.equal(await page.locator('#dish-sheet .sheet-add').innerText(), 'Удалить из корзины');
+    await page.locator('#dish-sheet .quantity-plus').click();
+    assert.match(await page.locator('#dish-sheet .sheet-add').innerText(), /^Сохранить/);
+    await page.locator('#dish-sheet .quantity-minus').click();
+    await page.locator('#dish-sheet .sheet-add').click();
+    await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('.cart-badge:visible').count(), 0);
+    assert.equal(await page.locator('.order-button').isHidden(), true);
     await page.setViewportSize({ width: 414, height: 1000 });
     // Same option and trimmed wishes merge; different wishes stay separate.
     for (const [index, notes] of [' без лука ', 'без лука', 'Соус отдельно'].entries()) {
       await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
       assert.equal(await page.locator('#dish-quantity').innerText(), String(Math.max(1, index)));
-      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), index <= 1);
+      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), index === 0);
       assert.equal(await page.locator('#dish-sheet .quantity-plus').isVisible(), true);
       assert.equal(await page.locator('#dish-sheet #dish-notes').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'Добавить пожелание к блюду', exact: true }).isVisible(), true);
