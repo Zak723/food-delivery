@@ -8,7 +8,7 @@ import { getReceipt } from "@/state/receipt";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { Icon } from "@/ui/icon";
 import { Button, T } from "@/ui/kit";
-import { StitchBorder } from "@/ui/ornament";
+import { Ornament } from "@/ui/ornament";
 
 export default function Success() {
   useLanguage();
@@ -58,7 +58,7 @@ export default function Success() {
               <T size={14} style={{ color: theme.brandSoftInk }}>{t("Такой заказ уже был отправлен. Показываем его детали — повторно отправлять не стали.", "This order was already sent. Here are its details; it was not sent again.")}</T>
             </View>
           ) : null}
-          <StitchBorder width={Math.min(width - space[5] * 2, 280)} />
+          <Ornament width={Math.min(width - space[5] * 2, 280)} />
         </View>
 
         <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.line }]}>

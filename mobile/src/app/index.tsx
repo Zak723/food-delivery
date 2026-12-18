@@ -15,7 +15,7 @@ import { CartBar } from "@/ui/cart-bar";
 import { DishCard } from "@/ui/dish-card";
 import { Icon } from "@/ui/icon";
 import { Button, T, tap } from "@/ui/kit";
-import { StitchBorder } from "@/ui/ornament";
+import { Ornament } from "@/ui/ornament";
 
 export default function Catalog() {
   const language = useLanguage();
@@ -207,7 +207,7 @@ export default function Catalog() {
             );
           })}
         </ScrollView> : <View style={{ height: space[3] }} />}
-        <StitchBorder width={width} />
+        <Ornament width={width} />
       </View>
 
       <SectionList

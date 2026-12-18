@@ -10,6 +10,7 @@ import { useBasket } from "@/state/basket";
 import { useFilters } from "@/state/filters";
 import { useMenu } from "@/state/menu";
 import { font, radius, space, useTheme } from "@/state/theme";
+import { DishPlaceholder } from "@/ui/dish-placeholder";
 import { Icon } from "@/ui/icon";
 import { Button, Choice, RoundButton, SectionTitle, Stepper, T, tap } from "@/ui/kit";
 
@@ -28,7 +29,7 @@ export default function Dish() {
   const [quantity, setQuantity] = useState(1);
   const [notesOpen, setNotesOpen] = useState(false);
   const [notes, setNotes] = useState("");
-  const { height } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
 
   // Bottom sheet like the site's phone layout: up to 92% of the screen, closes by the backdrop, the cross or a swipe down.
   const slide = useRef(new Animated.Value(0)).current;
@@ -111,12 +112,14 @@ export default function Dish() {
         style={{ flexGrow: 0, flexShrink: 1 }} keyboardShouldPersistTaps="handled" scrollEventThrottle={16}
         onScroll={e => { atTop.current = e.nativeEvent.contentOffset.y <= 0; }}
       >
-        <View style={[styles.photo, { backgroundColor: theme.surfaceSunken }]}>
-          {image ? <Image source={menuAsset(image)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessibilityLabel={product.image_alt} /> : null}
-        </View>
+        {image ? (
+          <View style={[styles.photo, { backgroundColor: theme.surfaceSunken }]}>
+            <Image source={menuAsset(image)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessibilityLabel={product.image_alt} />
+          </View>
+        ) : <DishPlaceholder product={product} width={width} height={width * 10 / 16} radius={0} icon={88} />}
         <View style={[styles.handle, { backgroundColor: "rgba(0,0,0,0.25)" }]} />
         <View style={styles.close}>
-          <RoundButton icon="close" label={t("Закрыть", "Close")} onPress={close} />
+          <RoundButton icon="close" tone="raised" size={44} label={t("Закрыть", "Close")} onPress={close} />
         </View>
 
         <View style={styles.content}>

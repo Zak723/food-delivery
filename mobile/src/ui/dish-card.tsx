@@ -9,6 +9,7 @@ import type { Product } from "@/lib/types";
 import { useBasket } from "@/state/basket";
 import { useFilters } from "@/state/filters";
 import { font, radius, space, useTheme } from "@/state/theme";
+import { DishPlaceholder } from "./dish-placeholder";
 import { Icon } from "./icon";
 import { T, tap } from "./kit";
 
@@ -76,7 +77,7 @@ export const DishCard = memo(function DishCard({ product }: { product: Product }
             <View style={[styles.photo, { width: photo, height: photo, backgroundColor: theme.surfaceSunken }]}>
               <Image source={menuAsset(image)} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityLabel={product.image_alt} />
             </View>
-          ) : null}
+          ) : <DishPlaceholder product={product} width={photo} height={photo} radius={16} icon={Math.min(64, photo * 0.34)} />}
         </>
       )}
     </Pressable>

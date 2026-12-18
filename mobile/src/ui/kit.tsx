@@ -42,7 +42,7 @@ export function Button({ label, onPress, variant = "brand", disabled, icon, styl
 
 /** Round icon button. "sunken" = the site's .sheet-close; "plain" = the site's stepper buttons (.quantity-expanded button). */
 export function RoundButton({ icon, onPress, label, filled, size = 40, disabled, tone = "sunken" }: {
-  icon: IconName; onPress: () => void; label: string; filled?: boolean; size?: number; disabled?: boolean; tone?: "sunken" | "plain";
+  icon: IconName; onPress: () => void; label: string; filled?: boolean; size?: number; disabled?: boolean; tone?: "sunken" | "plain" | "raised";
 } & Pick<PressableProps, "disabled">) {
   const { theme } = useTheme();
   return (
@@ -51,7 +51,8 @@ export function RoundButton({ icon, onPress, label, filled, size = 40, disabled,
       onPress={() => { tap(); onPress(); }}
       style={({ pressed }) => ({
         width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center",
-        backgroundColor: filled ? theme.brandStrong : tone === "plain" ? (pressed && !disabled ? theme.line : "transparent") : pressed ? theme.line : theme.surfaceSunken,
+        backgroundColor: filled ? theme.brandStrong : tone === "plain" ? (pressed && !disabled ? theme.line : "transparent") : tone === "raised" ? (pressed ? theme.surfaceSunken : theme.surface) : pressed ? theme.line : theme.surfaceSunken,
+        ...(tone === "raised" ? { shadowColor: "#000", shadowOpacity: 0.08, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 2 } : null),
       })}
     >
       <Icon name={icon} size={size * 0.5} color={filled ? theme.onBrand : disabled ? theme.lineStrong : tone === "plain" ? theme.ink : theme.inkMuted} />
