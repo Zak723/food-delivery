@@ -22,6 +22,8 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_HOSTNAMES?: string;
+  /** "true" lets the mobile app (X-FD-Client: mobile-app) order without Origin and Turnstile, under a tighter IP limit. Off by default. */
+  MOBILE_ORDERS_ENABLED?: string;
 }
 function json(data: unknown, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
@@ -117,7 +119,15 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
       if (url.pathname !== "/api/orders") return json({ error: "not_found", message: "Не найдено." }, 404);
       if (request.method !== "POST") return json({ error: "method_not_allowed", message: "Используйте POST." }, 405);
       try {
-        if (request.headers.get("Origin") !== url.origin || request.headers.get("Sec-Fetch-Site") === "cross-site")
+        // The native app sends no Origin and cannot show Turnstile. A browser page on another site cannot use
+        // this path either: the custom header needs a CORS preflight, which this API never grants.
+        const mobile = request.headers.get("X-FD-Client") === "mobile-app";
+        if (mobile) {
+          if (env.MOBILE_ORDERS_ENABLED !== "true")
+            throw new OrderError(403, "mobile_disabled", "Заказ из приложения пока не включён. Оформите его на сайте.");
+          if (request.headers.has("Origin") || request.headers.get("Sec-Fetch-Site") === "cross-site")
+            throw new OrderError(403, "invalid_origin", "Оформите заказ в приложении или на сайте.");
+        } else if (request.headers.get("Origin") !== url.origin || request.headers.get("Sec-Fetch-Site") === "cross-site")
           throw new OrderError(403, "invalid_origin", "Оформите заказ на сайте.");
         if (request.headers.get("Content-Type")?.split(";")[0].trim() !== "application/json")
           throw new OrderError(415, "invalid_content_type", "Не удалось прочитать заказ.");
@@ -133,8 +143,12 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
         // A successful retry with its unguessable key needs no new challenge.
         // Rate-limit all other attempts before menu lookup and upstream verification.
         const byKey = await db.prepare("SELECT * FROM orders WHERE request_key = ?").bind(key).first<SavedOrder>();
-        if (!byKey || byKey.status !== "sent")
-          await limit(db, "ip:" + await hash(request.headers.get("CF-Connecting-IP") ?? "local"), timestamp, 600_000, 10, "Слишком много попыток с этого подключения. Попробуйте через 10 минут.");
+        if (!byKey || byKey.status !== "sent") {
+          const ip = await hash(request.headers.get("CF-Connecting-IP") ?? "local");
+          await limit(db, "ip:" + ip, timestamp, 600_000, 10, "Слишком много попыток с этого подключения. Попробуйте через 10 минут.");
+          // Without Turnstile, app orders get a tighter allowance per connection on top of the shared one.
+          if (mobile) await limit(db, "app-ip:" + ip, timestamp, 600_000, 4, "Слишком много попыток с этого подключения. Попробуйте через 10 минут.");
+        }
         const menuResponse = await env.ASSETS.fetch(new URL("/output/menu_delivery/menu.json", url));
         if (!menuResponse.ok) throw new Error("Menu unavailable");
         const order = canonicalOrder(input, await menuResponse.json() as Menu, clock);
@@ -146,7 +160,7 @@ export function createWorker(options: { telegramFetch?: typeof fetch; turnstileF
           if (response) return response;
           if (saved.status === "pending") throw new OrderError(409, "in_progress", "Заказ уже отправляется. Подождите и повторите проверку.");
         }
-        await verifyTurnstile(input.turnstile_token, turnstileConfig(env, url, options.allowLocalTestKeys), request, options.turnstileFetch ?? fetch);
+        if (!mobile) await verifyTurnstile(input.turnstile_token, turnstileConfig(env, url, options.allowLocalTestKeys), request, options.turnstileFetch ?? fetch);
         const identity = contactIdentity(order.customer.contact);
         const normal = (value: string) => value.trim().replace(/\s+/g, " ");
         const lines = new Map<string, number>();
