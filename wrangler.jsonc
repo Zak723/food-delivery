@@ -11,6 +11,7 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
+    "MOBILE_ORDERS_ENABLED": "true",
     "TELEGRAM_ENABLED": "true",
     "TURNSTILE_HOSTNAMES": "food.zakharlobanov.com"
   },
