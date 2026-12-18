@@ -166,6 +166,14 @@ html {
   color:var(--ink);
   font:400 16px/1.5 var(--font-sans);
 }
+.dish-notes-trigger {
+  min-height:44px;
+  padding:8px 0;
+  color:var(--select);
+  font-size:15px;
+  gap:8px;
+  white-space:normal;
+}
 .dish-notes input::placeholder {
   color:var(--ink-muted);
 }
