@@ -19,8 +19,8 @@ export function CartNotes({ item, onSave }: { item: BasketItem; onSave: (notes: 
         onPress={() => { tap(); setDraft(item.notes); setEditing(true); }}
         style={styles.trigger}
       >
-        <Icon name={item.notes ? "pencil" : "note"} size={16} color={theme.inkMuted} />
-        <T muted size={14} weight={item.notes ? "regular" : "medium"} style={{ flex: 1 }} numberOfLines={3}>
+        <Icon name={item.notes ? "pencil" : "note"} size={16} color={item.notes ? theme.inkMuted : theme.select} />
+        <T muted={!!item.notes} size={14} weight={item.notes ? "regular" : "medium"} style={[{ flex: 1 }, !item.notes && { color: theme.select }]} numberOfLines={3}>
           {item.notes ? `${t("Пожелание", "Request")}: ${item.notes}` : t("Добавить пожелание", "Add a request")}
         </T>
       </Pressable>
@@ -38,8 +38,8 @@ export function CartNotes({ item, onSave }: { item: BasketItem; onSave: (notes: 
         style={[styles.input, { color: theme.ink, borderColor: theme.line, backgroundColor: theme.bg, fontFamily: font.regular }]}
       />
       <View style={styles.actions}>
-        <Pressable accessibilityRole="button" onPress={() => save(draft)} style={[styles.action, { backgroundColor: theme.ink }]}>
-          <T weight="semibold" size={15} style={{ color: theme.bg }}>{t("Сохранить", "Save")}</T>
+        <Pressable accessibilityRole="button" onPress={() => save(draft)} style={[styles.action, { backgroundColor: theme.select }]}>
+          <T weight="semibold" size={15} style={{ color: theme.onBrand }}>{t("Сохранить", "Save")}</T>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => setEditing(false)} style={styles.action}>
           <T weight="medium" size={15}>{t("Отмена", "Cancel")}</T>

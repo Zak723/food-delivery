@@ -22,14 +22,15 @@ export function Button({ label, onPress, variant = "brand", disabled, icon, styl
   style?: StyleProp<ViewStyle>; accessibilityLabel?: string;
 }) {
   const { theme } = useTheme();
-  const bg = variant === "brand" ? theme.brand : "transparent";
-  const fg = variant === "brand" ? "#ffffff" : theme.ink;
+  // Site: primary pill actions (.sheet-add, .order-button, .checkout-submit…) are brand-strong with on-brand text.
+  const bg = variant === "brand" ? theme.brandStrong : "transparent";
+  const fg = variant === "brand" ? theme.onBrand : theme.ink;
   return (
     <Pressable
       accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} accessibilityState={{ disabled }}
       disabled={disabled} onPress={() => { tap(); onPress(); }}
       style={({ pressed }) => [styles.button, {
-        backgroundColor: bg, opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
+        backgroundColor: bg, opacity: disabled ? 0.5 : 1, transform: [{ scale: pressed && !disabled ? 0.97 : 1 }],
         borderWidth: variant === "outline" ? 1 : 0, borderColor: theme.lineStrong,
       }, style]}
     >
@@ -39,8 +40,9 @@ export function Button({ label, onPress, variant = "brand", disabled, icon, styl
   );
 }
 
-export function RoundButton({ icon, onPress, label, filled, size = 40, disabled }: {
-  icon: IconName; onPress: () => void; label: string; filled?: boolean; size?: number; disabled?: boolean;
+/** Round icon button. "sunken" = the site's .sheet-close; "plain" = the site's stepper buttons (.quantity-expanded button). */
+export function RoundButton({ icon, onPress, label, filled, size = 40, disabled, tone = "sunken" }: {
+  icon: IconName; onPress: () => void; label: string; filled?: boolean; size?: number; disabled?: boolean; tone?: "sunken" | "plain";
 } & Pick<PressableProps, "disabled">) {
   const { theme } = useTheme();
   return (
@@ -49,22 +51,22 @@ export function RoundButton({ icon, onPress, label, filled, size = 40, disabled 
       onPress={() => { tap(); onPress(); }}
       style={({ pressed }) => ({
         width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center",
-        backgroundColor: filled ? theme.brand : theme.surface, borderWidth: filled ? 0 : 1, borderColor: theme.line,
-        opacity: disabled ? 0.4 : pressed ? 0.75 : 1,
+        backgroundColor: filled ? theme.brandStrong : tone === "plain" ? (pressed && !disabled ? theme.line : "transparent") : pressed ? theme.line : theme.surfaceSunken,
       })}
     >
-      <Icon name={icon} size={size * 0.5} color={filled ? "#ffffff" : theme.ink} />
+      <Icon name={icon} size={size * 0.5} color={filled ? theme.onBrand : disabled ? theme.lineStrong : tone === "plain" ? theme.ink : theme.inkMuted} />
     </Pressable>
   );
 }
 
-export function Stepper({ value, onChange, min = 0, label }: { value: number; onChange: (delta: number) => void; min?: number; label: string }) {
+/** Site: dish sheet .sheet-quantity (54 px, inset line) and basket .cart-stepper (44 px, no line). */
+export function Stepper({ value, onChange, min = 0, label, large }: { value: number; onChange: (delta: number) => void; min?: number; label: string; large?: boolean }) {
   const { theme } = useTheme();
   return (
-    <View style={[styles.stepper, { backgroundColor: theme.surfaceSunken }]}>
-      <RoundButton icon="minus" size={36} label={`${t("Уменьшить количество", "Decrease quantity")}: ${label}`} disabled={value <= min} onPress={() => onChange(-1)} />
+    <View style={[styles.stepper, { backgroundColor: theme.surfaceSunken, borderColor: theme.line, borderWidth: large ? 1 : 0, height: large ? 54 : 44, paddingHorizontal: large ? 4 : 0 }]}>
+      <RoundButton icon="minus" size={44} tone="plain" label={`${t("Уменьшить количество", "Decrease quantity")}: ${label}`} disabled={value <= min} onPress={() => onChange(-1)} />
       <T weight="semibold" style={{ minWidth: 28, textAlign: "center" }} size={17}>{value}</T>
-      <RoundButton icon="plus" size={36} label={`${t("Увеличить количество", "Increase quantity")}: ${label}`} disabled={value >= 99} onPress={() => onChange(1)} />
+      <RoundButton icon="plus" size={44} tone="plain" label={`${t("Увеличить количество", "Increase quantity")}: ${label}`} disabled={value >= 99} onPress={() => onChange(1)} />
     </View>
   );
 }
@@ -94,5 +96,5 @@ export function SectionTitle({ children }: { children: React.ReactNode }) {
 
 const styles = StyleSheet.create({
   button: { minHeight: 54, borderRadius: radius.pill, paddingHorizontal: space[5], flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space[2] },
-  stepper: { flexDirection: "row", alignItems: "center", gap: space[2], borderRadius: radius.pill, padding: 4 },
+  stepper: { flexDirection: "row", alignItems: "center", gap: 2, borderRadius: radius.pill },
 });

@@ -132,27 +132,27 @@ export default function Catalog() {
           <Pressable
             accessibilityRole="button" accessibilityLabel={t("Доставка и оплата", "Delivery and payment")} hitSlop={8}
             onPress={() => { tap(); router.push("/info"); }}
-            style={[styles.iconButton, { backgroundColor: theme.surfaceSunken }]}
+            style={({ pressed }) => [styles.iconButton, { backgroundColor: pressed ? theme.surfaceSunken : theme.surface, borderWidth: 1, borderColor: theme.lineStrong }]}
           >
             <Icon name="info" color={theme.ink} size={20} />
           </Pressable>
           <Pressable
             accessibilityRole="button" accessibilityLabel={t("Сменить оформление", "Change theme")} hitSlop={8}
             onPress={() => { tap(); router.push("/theme"); }}
-            style={[styles.swatch, { borderColor: theme.line }]}
+            style={[styles.swatch, { borderColor: theme.lineStrong }]}
           >
             <View style={[styles.swatchHalf, { backgroundColor: theme.ornament1 }]} />
             <View style={[styles.swatchHalf, { backgroundColor: theme.ornament2 }]} />
           </Pressable>
           </View>
-          <View accessibilityRole="radiogroup" accessibilityLabel={t("Язык приложения", "App language")} style={[styles.languages, { backgroundColor: theme.surfaceSunken }]}>
+          <View accessibilityRole="radiogroup" accessibilityLabel={t("Язык приложения", "App language")} style={[styles.languages, { backgroundColor: theme.surface, borderWidth: 1, borderColor: theme.lineStrong }]}>
             {languages.map(item => {
               const on = item.id === language;
               return (
                 <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={item.name}
                   onPress={() => { tap(); setLanguage(item.id); }} hitSlop={4}
-                  style={[styles.language, on && { backgroundColor: theme.surface, borderColor: theme.line }]}>
-                  <T size={13} weight={on ? "bold" : "medium"} muted={!on}>{item.label}</T>
+                  style={[styles.language, on && { backgroundColor: theme.selectSoft }]}>
+                  <T size={13} weight="semibold" muted={!on} style={on ? { color: theme.selectSoftInk } : undefined}>{item.label}</T>
                 </Pressable>
               );
             })}
@@ -180,14 +180,14 @@ export default function Catalog() {
           accessibilityLabel={filters.selected.size ? `${t("Фильтры, выбрано", "Filters, selected")}: ${filters.selected.size}` : t("Фильтры", "Filters")}
           onPress={() => { tap(); router.push("/filters"); }}
           style={[styles.filterButton, {
-            backgroundColor: filters.selected.size ? theme.selectSoft : theme.surfaceSunken,
-            borderColor: filters.selected.size ? theme.select : "transparent",
+            backgroundColor: filters.selected.size ? theme.brandSoft : theme.surface,
+            borderColor: filters.selected.size ? theme.brandSoftInk : theme.lineStrong,
           }]}
         >
-          <Icon name="sliders" color={filters.selected.size ? theme.selectSoftInk : theme.ink} size={20} />
+          <Icon name="sliders" color={filters.selected.size ? theme.brandSoftInk : theme.ink} size={20} />
           {filters.selected.size ? (
-            <View style={[styles.filterCount, { backgroundColor: theme.select }]}>
-              <T size={12} weight="bold" style={{ color: theme.dark ? theme.bg : "#fff", lineHeight: 16 }}>{filters.selected.size}</T>
+            <View style={[styles.filterCount, { backgroundColor: theme.brandSoftInk }]}>
+              <T size={12} weight="bold" style={{ color: theme.brandSoft, lineHeight: 16 }}>{filters.selected.size}</T>
             </View>
           ) : null}
         </Pressable>
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   swatch: { width: 32, height: 32, borderRadius: 16, overflow: "hidden", flexDirection: "row", borderWidth: 2, transform: [{ rotate: "45deg" }] },
   swatchHalf: { flex: 1 },
   searchRow: { flexDirection: "row", alignItems: "center", gap: space[2], marginHorizontal: space[4], marginTop: space[3] },
-  filterButton: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", borderWidth: 1.5 },
+  filterButton: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", borderWidth: 1 },
   filterCount: { position: "absolute", top: -2, right: -2, minWidth: 18, height: 18, borderRadius: 9, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
   search: { flex: 1, flexDirection: "row", alignItems: "center", gap: space[2], borderRadius: radius.pill, paddingHorizontal: space[4], height: 44 },
   searchInput: { flex: 1, fontSize: 16, height: 44 },

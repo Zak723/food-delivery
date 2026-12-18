@@ -63,7 +63,7 @@ export default function Filters() {
           <View style={{ flex: 1 }} />
           <Pressable accessibilityRole="button" accessibilityLabel={t("Закрыть фильтры", "Close filters")} hitSlop={6}
             onPress={() => { tap(); close(); }} style={[styles.close, { backgroundColor: theme.surfaceSunken }]}>
-            <Icon name="close" size={20} color={theme.ink} />
+            <Icon name="close" size={20} color={theme.inkMuted} />
           </Pressable>
         </View>
         {noteOpen ? (
@@ -86,8 +86,8 @@ export default function Filters() {
                 onPress={() => { tap(); filters.toggle(diet.id); }}
                 style={({ pressed }) => [styles.option, pressed && { backgroundColor: theme.surfaceSunken }]}
               >
-                <View style={[styles.check, { borderColor: on ? theme.brand : theme.lineStrong, backgroundColor: on ? theme.brand : "transparent" }]}>
-                  {on ? <Icon name="check" size={14} strokeWidth={3} color="#ffffff" /> : null}
+                <View style={[styles.check, { borderColor: on ? theme.brand : theme.lineStrong, backgroundColor: on ? theme.brand : theme.surface }]}>
+                  {on ? <Icon name="check" size={14} strokeWidth={3} color={theme.onHero} /> : null}
                 </View>
                 <View style={{ flex: 1, gap: 2 }}>
                   <View style={styles.nameRow}>
@@ -109,14 +109,14 @@ export default function Filters() {
           <Pressable
             accessibilityRole="button" accessibilityState={{ disabled: !selected }} disabled={!selected}
             onPress={() => { tap(); filters.reset(); }}
-            style={({ pressed }) => [styles.reset, { borderColor: theme.lineStrong, opacity: !selected ? 0.45 : pressed ? 0.8 : 1 }]}
+            style={({ pressed }) => [styles.reset, { borderColor: theme.lineStrong, backgroundColor: theme.surface, opacity: !selected ? 0.5 : 1, transform: [{ scale: pressed && selected ? 0.97 : 1 }] }]}
           >
             <T weight="semibold" size={17} muted={!selected}>{t("Сбросить", "Reset")}</T>
           </Pressable>
           <Pressable
             accessibilityRole="button" accessibilityState={{ disabled: !count }} disabled={!count}
             onPress={() => { tap(); close(); }}
-            style={({ pressed }) => [styles.show, { backgroundColor: theme.brand, opacity: !count ? 0.5 : pressed ? 0.85 : 1 }]}
+            style={({ pressed }) => [styles.show, { backgroundColor: theme.brandStrong, opacity: !count ? 0.5 : 1, transform: [{ scale: pressed && count ? 0.97 : 1 }] }]}
           >
             <T size={17} style={{ color: "#ffffff", fontFamily: font.semibold }} numberOfLines={1}>
               {count ? `${t("Показать", "Show")} ${pluralDishes(count)}` : t("Нет подходящих блюд", "No matching dishes")}

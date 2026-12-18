@@ -181,7 +181,7 @@ export default function Dish() {
       </ScrollView>
 
       <View style={[styles.bottom, { paddingBottom: keyboard ? space[3] : Math.max(insets.bottom, space[3]), backgroundColor: theme.surface, borderTopColor: theme.line }]}>
-        <Stepper value={quantity} min={1} label={name} onChange={d => setQuantity(q => Math.max(1, Math.min(99, q + d)))} />
+        <Stepper large value={quantity} min={1} label={name} onChange={d => setQuantity(q => Math.max(1, Math.min(99, q + d)))} />
         <Button
           style={{ flex: 1 }}
           label={`${t("В корзину", "Add to basket")} · ${moneyLabel(variant.price_minor * quantity)}`}

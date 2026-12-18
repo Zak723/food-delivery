@@ -22,12 +22,12 @@ export function CartBar() {
         <Pressable
           accessibilityRole="button" accessibilityLabel={`${t("Корзина", "Basket")}: ${pluralDishes(basket.quantity)}, ${moneyLabel(basket.subtotal)}`}
           onPress={() => { tap(); router.push("/cart"); }}
-          style={({ pressed }) => [styles.bar, { backgroundColor: theme.brand, opacity: pressed ? 0.9 : 1 }]}
+          style={({ pressed }) => [styles.bar, { backgroundColor: theme.brandStrong, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
         >
-          <View style={styles.count}><T weight="bold" size={14} style={{ color: theme.brand }}>{basket.quantity}</T></View>
-          <T weight="semibold" size={17} style={{ color: "#fff", flex: 1 }}>{t("Посмотреть заказ", "View order")}</T>
-          <T weight="bold" size={17} style={{ color: "#fff" }}>{moneyLabel(basket.subtotal)}</T>
-          <Icon name="basket" color="#fff" size={22} />
+          <View style={[styles.count, { backgroundColor: theme.onBrand + "38" }]}><T weight="semibold" size={16} style={{ color: theme.onBrand }}>{basket.quantity}</T></View>
+          <T weight="semibold" size={16} style={{ color: theme.onBrand, flex: 1 }}>{t("Посмотреть заказ", "View order")}</T>
+          <T weight="semibold" size={16} style={{ color: theme.onBrand }}>{moneyLabel(basket.subtotal)}</T>
+          <Icon name="basket" color={theme.onBrand} size={20} />
         </Pressable>
       ) : (
         <View style={[styles.bar, { backgroundColor: theme.ink }]}>
@@ -47,5 +47,5 @@ const styles = StyleSheet.create({
     minHeight: 58, borderRadius: radius.pill, flexDirection: "row", alignItems: "center", gap: space[3], paddingHorizontal: space[4],
     shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 8,
   },
-  count: { minWidth: 28, height: 28, borderRadius: 14, backgroundColor: "#fff", alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
+  count: { minWidth: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
 });

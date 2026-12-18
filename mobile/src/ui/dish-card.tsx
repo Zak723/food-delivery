@@ -64,11 +64,11 @@ export const DishCard = memo(function DishCard({ product }: { product: Product }
                 accessibilityLabel={single ? `${t("Добавить в корзину: ", "Add to basket: ")}${name}` : `${t("Выбрать вариант: ", "Choose an option: ")}${name}`}
                 onPress={() => { tap(); if (single) basket.add(product, product.variants[0]); else open(); }}
                 style={({ pressed: own }) => [styles.add, {
-                  backgroundColor: own ? theme.brandStrong : pressed ? theme.brand : theme.brandSoft,
+                  backgroundColor: own ? theme.brandStrongPressed : pressed ? theme.brand : theme.brandSoft,
                   transform: [{ scale: own ? 0.97 : 1 }],
                 }]}
               >
-                {({ pressed: own }) => <Icon name="plus" size={20} strokeWidth={2.25} color={own || pressed ? "#ffffff" : theme.brandSoftInk} />}
+                {({ pressed: own }) => <Icon name="plus" size={20} strokeWidth={2.25} color={own ? theme.onBrand : pressed ? theme.onHero : theme.brandSoftInk} />}
               </Pressable>
             </View>
           </View>

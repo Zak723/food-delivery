@@ -27,7 +27,7 @@ export default function Cart() {
         <Icon name="basket" color={theme.inkMuted} size={40} strokeWidth={1.5} />
         <T weight="semibold" size={20}>{t("Корзина пуста", "Your basket is empty")}</T>
         <T muted>{t("Выберите что-нибудь вкусное из меню.", "Choose something tasty from the menu.")}</T>
-        <Button label={t("К меню", "Back to menu")} variant="outline" onPress={() => router.back()} />
+        <Button label={t("К меню", "Back to menu")} onPress={() => router.back()} />
       </View>
     );
   }
@@ -35,9 +35,12 @@ export default function Cart() {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <Stack.Screen options={{
         headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel={t("Очистить", "Clear")} hitSlop={10}
-            onPress={() => { tap(); basket.clear(); router.back(); }}>
-            <Icon name="trash" color={theme.inkMuted} size={22} />
+          // Site: «Очистить» is a small danger-soft pill (#order-sheet .cart-clear).
+          <Pressable accessibilityRole="button" accessibilityLabel={t("Очистить корзину", "Clear basket")} hitSlop={6}
+            onPress={() => { tap(); basket.clear(); router.back(); }}
+            style={({ pressed }) => ({ flexDirection: "row", alignItems: "center", gap: 6, height: 36, paddingLeft: 12, paddingRight: 14, borderRadius: 999, backgroundColor: theme.dangerSoft, transform: [{ scale: pressed ? 0.97 : 1 }] })}>
+            <Icon name="trash" color={theme.dangerSoftInk} size={18} />
+            <T size={14} weight="semibold" style={{ color: theme.dangerSoftInk, lineHeight: 18 }}>{t("Очистить", "Clear")}</T>
           </Pressable>
         ),
       }} />
