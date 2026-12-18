@@ -28,6 +28,15 @@ const { chromium } = require('playwright');
     ...(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {}),
     });
     const page = await browser.newPage({ viewport: { width: 414, height: 1000 }, reducedMotion: 'reduce' });
+    // On phones the dish sheet shows an "Add a request" button first; it reveals the field.
+    async function openDishNotes(p) {
+      const trigger = p.locator('#dish-sheet .dish-notes-trigger');
+      if (await trigger.count()) {
+        await trigger.click();
+        await p.waitForFunction(() => document.activeElement?.id === 'dish-notes');
+      }
+      return p.locator('#dish-sheet #dish-notes');
+    }
     const errors = [];
     let apiMode = 'unconfigured';
     let securityMode = 'ready';
@@ -139,7 +148,7 @@ const { chromium } = require('playwright');
     assert.equal(await themeTrigger.getAttribute('aria-label'), 'Тема оформления: Рушник');
     await themeTrigger.click();
     const themeOptions = page.locator('.theme-options button');
-    assert.deepEqual(await themeOptions.allTextContents(), ['Рушник', 'Гжель', 'Хохлома', 'Лён']);
+    assert.deepEqual(await themeOptions.allTextContents(), ['Рушник', 'Гжель', 'Хохлома']);
     assert.equal(await themeOptions.first().getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: 'Хохлома', exact: true }).click();
     await page.locator('.theme-options').waitFor({ state: 'hidden' });
@@ -158,6 +167,11 @@ const { chromium } = require('playwright');
       const innerRight = await page.locator('.site-header-inner').evaluate(node => node.getBoundingClientRect().right - parseFloat(getComputedStyle(node).paddingRight));
       assert.equal(Math.abs(trigger.x + trigger.width - innerRight) < 1, true);
     }
+    // The removed Linen theme, still saved by earlier visitors, falls back to Rushnik.
+    await page.evaluate(() => localStorage.setItem('fd-theme', 'len'));
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'rushnik');
+    assert.equal(await themeTrigger.getAttribute('aria-label'), 'Тема оформления: Рушник');
     await page.evaluate(() => localStorage.removeItem('fd-theme'));
     await page.reload();
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'rushnik');
@@ -543,18 +557,63 @@ const { chromium } = require('playwright');
     assert.equal(await page.evaluate(() => !!document.activeElement.closest('#dish-sheet')), true);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Открыть блюдо: Солянка');
+    // Desktop keeps the always-open requests field; phones get the button instead.
+    await page.setViewportSize({ width: 1280, height: 1000 });
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.getByLabel('Пожелания к блюду', { exact: true }).isVisible(), true);
+    assert.equal(await page.locator('#dish-sheet .dish-notes-trigger').count(), 0);
+    // A dish already in the basket can be removed with (−) from its sheet.
+    assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+    await page.getByLabel('Пожелания к блюду', { exact: true }).fill('Погорячее');
+    await page.locator('#dish-sheet .sheet-add').click();
+    await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
+    await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
+    assert.equal(await page.locator('#dish-quantity').innerText(), '1');
+    // The saved request is visible in the sheet and can be edited or deleted there.
+    const savedNote = page.locator('#dish-sheet .saved-note');
+    assert.equal(await savedNote.locator('.saved-note-text').innerText(), 'Пожелание: Погорячее');
+    await savedNote.getByRole('button', { name: 'Изменить пожелание', exact: true }).click();
+    await savedNote.getByLabel('Пожелания к блюду', { exact: true }).fill('Отменить');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#dish-sheet').isVisible(), true);
+    assert.equal(await savedNote.locator('.saved-note-text').innerText(), 'Пожелание: Погорячее');
+    await savedNote.getByRole('button', { name: 'Изменить пожелание', exact: true }).click();
+    await savedNote.getByLabel('Пожелания к блюду', { exact: true }).fill('Очень горячо');
+    await savedNote.getByRole('button', { name: 'Сохранить', exact: true }).click();
+    assert.equal(await savedNote.locator('.saved-note-text').innerText(), 'Пожелание: Очень горячо');
+    await savedNote.getByRole('button', { name: 'Удалить пожелание', exact: true }).click();
+    assert.equal(await savedNote.count(), 0);
+    await page.locator('#dish-sheet .quantity-minus').click();
+    assert.equal(await page.locator('#dish-quantity').innerText(), '0');
+    assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+    assert.equal(await page.locator('#dish-sheet .sheet-add').innerText(), 'Удалить из корзины');
+    await page.locator('#dish-sheet .quantity-plus').click();
+    assert.match(await page.locator('#dish-sheet .sheet-add').innerText(), /^Сохранить/);
+    await page.locator('#dish-sheet .quantity-minus').click();
+    await page.locator('#dish-sheet .sheet-add').click();
+    await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('.cart-badge:visible').count(), 0);
+    assert.equal(await page.locator('.order-button').isHidden(), true);
+    await page.setViewportSize({ width: 414, height: 1000 });
     // Same option and trimmed wishes merge; different wishes stay separate.
     for (const [index, notes] of [' без лука ', 'без лука', 'Соус отдельно'].entries()) {
       await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
       assert.equal(await page.locator('#dish-quantity').innerText(), String(Math.max(1, index)));
-      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), index <= 1);
+      assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), index === 0);
       assert.equal(await page.locator('#dish-sheet .quantity-plus').isVisible(), true);
-      assert.equal(await page.getByLabel('Пожелания к блюду').inputValue(), '');
+      assert.equal(await page.locator('#dish-sheet #dish-notes').count(), 0);
+      // Saved requests show in the sheet; a new one only for added portions.
+      assert.equal(await page.getByRole('button', { name: 'Добавить пожелание к блюду', exact: true }).isVisible(), !index);
+      assert.equal(await page.locator('#dish-sheet .saved-note').count(), index ? 1 : 0);
+      if (index) {
+        assert.equal(await page.locator('#dish-sheet .saved-note-text').innerText(), 'Пожелание: без лука');
+        assert.match(await page.locator('#dish-sheet .dish-notes-hint').innerText(), /увеличьте количество/);
+      }
       const insideBadges = page.locator('#dish-sheet .cart-badge:visible');
       assert.equal(await insideBadges.count(), index ? 1 : 0);
       if (index) assert.equal(await insideBadges.innerText(), String(index));
       if (index) await page.locator('#dish-sheet .quantity-plus').click();
-      await page.getByLabel('Пожелания к блюду').fill(notes);
+      await (await openDishNotes(page)).fill(notes);
       if (!index) {
         await page.getByLabel('Пожелания к блюду').press('Tab');
         assert.equal(await page.locator('#dish-sheet .quantity-plus').evaluate(node => node === document.activeElement), true);
@@ -571,7 +630,7 @@ const { chromium } = require('playwright');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
     assert.equal(await page.locator('#dish-quantity').innerText(), '2');
     await page.locator('#dish-sheet .quantity-plus').click();
-    await page.getByLabel('Пожелания к блюду').fill('Соус отдельно');
+    await (await openDishNotes(page)).fill('Соус отдельно');
     await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('.order-button').click();
     assert.equal(await page.locator('.cart-item').count(), 2);
@@ -612,7 +671,7 @@ const { chromium } = require('playwright');
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
     assert.equal(await page.locator('#dish-sheet .cart-badge:visible').innerText(), '2');
     await page.locator('#dish-sheet .quantity-plus').click();
-    await page.getByLabel('Пожелания к блюду', { exact: true }).fill('Соус отдельно');
+    await (await openDishNotes(page)).fill('Соус отдельно');
     await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('.order-button').click();
     await page.locator('.cart-continue').click();
@@ -848,7 +907,8 @@ const { chromium } = require('playwright');
     await mobile.waitForFunction(() => !document.querySelector('#q').disabled);
     const mobileSheet = mobile.locator('#dish-sheet');
     await openMobileDish('Борщ');
-    const mobileNotes = mobileSheet.locator('#dish-notes');
+    assert.equal(await mobileSheet.locator('#dish-notes').count(), 0);
+    const mobileNotes = await openDishNotes(mobile);
     assert.equal(await mobileNotes.getAttribute('enterkeyhint'), 'next');
     await mobileNotes.fill('Без лука');
     await mobileNotes.press('Enter');
@@ -882,9 +942,9 @@ const { chromium } = require('playwright');
     await swipe(mobileSheet.locator('#sheet-title'), 0, 180);
     await mobileSheet.waitFor({ state: 'hidden' });
     await openMobileDish('Борщ');
-    await swipe(mobileSheet.locator('#dish-notes'), 0, 100);
+    await swipe(mobileSheet.locator('.dish-notes-trigger'), 0, 100);
     assert.equal(await mobileSheet.isVisible(), true);
-    await mobileSheet.locator('#dish-notes').fill('Без лука');
+    await (await openDishNotes(mobile)).fill('Без лука');
     await mobileSheet.locator('.sheet-add').tap();
     await mobile.locator('.order-button').tap();
     const mobileCart = mobile.locator('#order-sheet');
