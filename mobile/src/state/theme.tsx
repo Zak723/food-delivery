@@ -27,14 +27,6 @@ export const themes = {
     danger: "#f2867a", dangerSoft: "#3d1d19", dangerSoftInk: "#f6a399", success: "#9fd18f", successSoft: "#22321e",
     ornament1: "#c8321e", ornament2: "#e0a526", heroInk: "#f0c04e", heroAccent: "#1a1210", warningSoft: "#3a2d12", warningSoftInk: "#f1c46a", overlay: "rgba(0,0,0,0.65)",
   },
-  len: {
-    name: "Лён", dark: false,
-    bg: "#fbf6ee", surface: "#ffffff", surfaceSunken: "#f3ebdf", line: "#e6dccd", lineStrong: "#9a8672",
-    ink: "#2a1d16", inkMuted: "#6b5848", brand: "#e2581c", brandStrong: "#b8410c", brandStrongPressed: "#b8410c", onBrand: "#ffffff", onHero: "#ffffff",
-    brandSoft: "#fde3d3", brandSoftInk: "#a63a0a", select: "#3d6b35", selectSoft: "#e3eddb", selectSoftInk: "#3d6b35",
-    danger: "#b3261e", dangerSoft: "#f9e1dc", dangerSoftInk: "#a3221b", success: "#3d6b35", successSoft: "#e3eddb",
-    ornament1: "#b3261e", ornament2: "#3d6b35", heroInk: "#ffffff", heroAccent: "#1f3d1a", warningSoft: "#fbecc8", warningSoftInk: "#7a4f00", overlay: "rgba(42,29,22,0.5)",
-  },
 } as const;
 export type ThemeId = keyof typeof themes;
 export type Theme = (typeof themes)[ThemeId];

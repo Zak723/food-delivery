@@ -7,7 +7,8 @@ import { Icon } from "@/ui/icon";
 import { Choice, T, tap } from "@/ui/kit";
 import { t as tr, useLanguage } from "@/state/language";
 
-const english = { rushnik: "Rushnyk", gzhel: "Gzhel", khokhloma: "Khokhloma", len: "Linen" } as const;
+// Three themes in one row (the «Лён» theme was removed).
+const english = { rushnik: "Rushnyk", gzhel: "Gzhel", khokhloma: "Khokhloma" } as const;
 
 /** Theme picker: a bottom sheet as tall as its content (plus the bottom safe area), like the filter sheet. */
 export default function ThemePicker() {
@@ -69,8 +70,8 @@ const styles = StyleSheet.create({
   sheet: { position: "absolute", left: 0, right: 0, bottom: 0, borderTopLeftRadius: 22, borderTopRightRadius: 22 },
   head: { flexDirection: "row", alignItems: "center", gap: space[3], paddingHorizontal: space[5], paddingTop: space[5], paddingBottom: space[3] },
   close: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: space[3], paddingHorizontal: space[4] },
-  cell: { width: "47%", flexGrow: 1 },
+  grid: { flexDirection: "row", gap: space[2], paddingHorizontal: space[4] },
+  cell: { flex: 1 },
   preview: { height: 56, borderRadius: 10, borderWidth: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
   dot: { width: 18, height: 18, borderRadius: 9 },
 });
