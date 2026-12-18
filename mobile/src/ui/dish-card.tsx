@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { menuAsset } from "@/lib/config";
@@ -9,7 +9,8 @@ import type { Product } from "@/lib/types";
 import { useBasket } from "@/state/basket";
 import { useFilters } from "@/state/filters";
 import { font, radius, space, useTheme } from "@/state/theme";
-import { RoundButton, T } from "./kit";
+import { Icon } from "./icon";
+import { T, tap } from "./kit";
 
 export function variantsLine(product: Product, variants = product.variants) {
   if (product.variants.length < 2) return portionLabel(product.variants[0]?.portion ?? null);
@@ -22,55 +23,72 @@ export function priceLine(product: Product, variants = product.variants) {
   return prices.some(p => p !== min) ? `${t("от", "from")} ${moneyLabel(min)}` : moneyLabel(min);
 }
 
+/** Same composition as the site's catalog card (components.css / design.css): text left, square photo right. */
 export const DishCard = memo(function DishCard({ product }: { product: Product }) {
   useLanguage();
   const { theme } = useTheme();
   const router = useRouter();
   const basket = useBasket();
+  const { width } = useWindowDimensions();
   const inBasket = basket.byProduct.get(product.id) ?? 0;
   const variants = useFilters().variantsOf(product);
-  const single = variants.length === 1;
+  const single = product.variants.length === 1;
   const open = () => router.push({ pathname: "/dish/[id]", params: { id: product.id } });
-  const composition = product.ingredient_estimate?.items.map(word).join(", ");
   const name = dishName(product.id, product.name);
+  const ingredients = product.ingredient_estimate?.items.map(word).join(", ");
+  const names = variants.map(v => word(v.name));
+  const summary = product.variants.length > 1
+    ? [...names.slice(0, 3), ...(names.length > 3 ? [t(`ещё ${names.length - 3}`, `${names.length - 3} more`)] : [])].join(" · ")
+    : ingredients ? ingredients[0].toLocaleUpperCase("ru") + ingredients.slice(1) : t("Состав уточняется", "Ingredients to be confirmed");
+  const photo = Math.max(112, Math.min(160, width * 0.32));
+  const image = product.image_small_url;
   return (
     <Pressable
-      onPress={open} accessibilityRole="button" accessibilityLabel={`${name}, ${priceLine(product, variants)}`}
-      style={({ pressed }) => [styles.card, { backgroundColor: pressed ? theme.surfaceSunken : "transparent" }]}
+      onPress={open} accessibilityRole="button" accessibilityLabel={`${t("Открыть блюдо: ", "Open dish: ")}${name}`}
+      style={({ pressed }) => [styles.card, { columnGap: width <= 380 ? 14 : 20, backgroundColor: pressed ? theme.surfaceSunken : "transparent" }]}
     >
-      <View style={[styles.photo, { backgroundColor: theme.surfaceSunken }]}>
-        {product.image_small_url ? (
-          <Image source={menuAsset(product.image_small_url)} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityLabel={product.image_alt} />
-        ) : (
-          <T weight="semibold" size={28} muted style={{ fontFamily: font.script }}>{name.slice(0, 1)}</T>
-        )}
-        {inBasket > 0 && (
-          <View style={[styles.badge, { backgroundColor: theme.brand }]}>
-            <T size={13} weight="bold" style={{ color: "#fff" }}>{inBasket}</T>
+      {({ pressed }) => (
+        <>
+          <View style={styles.body}>
+            <T weight="semibold" size={22} style={{ lineHeight: 27.5 }}>{name}</T>
+            <T muted size={14} numberOfLines={2} style={{ lineHeight: 21 }}>{summary}</T>
+            <View style={styles.priceRow}>
+              <T weight="medium" size={20} style={{ lineHeight: 26 }}>{priceLine(product, variants)}</T>
+              {inBasket > 0 ? (
+                <View style={[styles.badge, { backgroundColor: theme.brandStrong }]} accessibilityLabel={`${t("В корзине: ", "In basket: ")}${inBasket}`}>
+                  <T size={12} weight="semibold" style={{ color: theme.onBrand, lineHeight: 16 }}>{inBasket}</T>
+                </View>
+              ) : null}
+              <Pressable
+                accessibilityRole="button" hitSlop={4}
+                accessibilityLabel={single ? `${t("Добавить в корзину: ", "Add to basket: ")}${name}` : `${t("Выбрать вариант: ", "Choose an option: ")}${name}`}
+                onPress={() => { tap(); if (single) basket.add(product, product.variants[0]); else open(); }}
+                style={({ pressed: own }) => [styles.add, {
+                  backgroundColor: own ? theme.brandStrong : pressed ? theme.brand : theme.brandSoft,
+                  transform: [{ scale: own ? 0.97 : 1 }],
+                }]}
+              >
+                {({ pressed: own }) => <Icon name="plus" size={20} strokeWidth={2.25} color={own || pressed ? "#ffffff" : theme.brandSoftInk} />}
+              </Pressable>
+            </View>
           </View>
-        )}
-      </View>
-      <View style={styles.body}>
-        <T weight="semibold" size={17} numberOfLines={2}>{name}</T>
-        <T muted size={14} numberOfLines={1}>{variantsLine(product, variants)}</T>
-        {composition ? <T muted size={13} numberOfLines={2} style={{ marginTop: 2 }}>{composition}</T> : null}
-        <View style={styles.footer}>
-          <T weight="bold" size={16}>{priceLine(product, variants)}</T>
-          <RoundButton
-            icon="plus" filled size={36}
-            label={single ? `${t("Добавить в корзину", "Add to basket")}: ${name}` : `${t("Выбрать вариант", "Choose an option")}: ${name}`}
-            onPress={() => (single ? basket.add(product, variants[0]) : open())}
-          />
-        </View>
-      </View>
+          {image ? (
+            <View style={[styles.photo, { width: photo, height: photo, backgroundColor: theme.surfaceSunken }]}>
+              <Image source={menuAsset(image)} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} accessibilityLabel={product.image_alt} />
+            </View>
+          ) : null}
+        </>
+      )}
     </Pressable>
   );
 });
 
 const styles = StyleSheet.create({
-  card: { flexDirection: "row", gap: space[4], padding: space[3], borderRadius: radius.xl },
-  photo: { width: 112, height: 112, borderRadius: radius.lg, overflow: "hidden", alignItems: "center", justifyContent: "center" },
-  badge: { position: "absolute", top: 6, left: 6, minWidth: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
-  body: { flex: 1, gap: 2 },
-  footer: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: "auto", paddingTop: space[2] },
+  // The pressed plate bleeds 16 px past the text column, as the site's hover plate does.
+  card: { flexDirection: "row", alignItems: "center", paddingVertical: 20, marginHorizontal: -16, paddingHorizontal: 16, borderRadius: 32 },
+  body: { flex: 1, gap: 6, minWidth: 0 },
+  priceRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  badge: { borderRadius: 10, paddingHorizontal: 6 },
+  add: { width: 44, height: 44, borderRadius: 22, marginLeft: "auto", alignItems: "center", justifyContent: "center" },
+  photo: { borderRadius: 16, overflow: "hidden" },
 });

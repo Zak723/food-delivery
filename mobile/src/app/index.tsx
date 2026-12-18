@@ -165,7 +165,7 @@ export default function Catalog() {
         <View style={[styles.search, { backgroundColor: theme.surfaceSunken }]}>
           <Icon name="search" color={theme.inkMuted} size={18} />
           <TextInput
-            value={query} onChangeText={setQuery} placeholder={t("Борщ, блины, пельмени…", "Borscht, pancakes, dumplings…")} placeholderTextColor={theme.inkMuted}
+            value={query} onChangeText={setQuery} placeholder={t("Найти самое вкусное", "Find something tasty")} placeholderTextColor={theme.inkMuted}
             style={[styles.searchInput, { color: theme.ink, fontFamily: font.regular }]} returnKeyType="search" clearButtonMode="while-editing"
             accessibilityLabel={t("Поиск блюда", "Search dishes")} autoCorrect={false}
           />
@@ -226,7 +226,7 @@ export default function Catalog() {
         scrollEventThrottle={16}
         viewabilityConfig={{ itemVisiblePercentThreshold: 50 }}
         style={{ flex: 1 }}
-        contentContainerStyle={{ paddingHorizontal: space[2], paddingBottom: 120 + insets.bottom + measured }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 120 + insets.bottom + measured }}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         onScrollToIndexFailed={info => {
@@ -274,6 +274,6 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, fontSize: 16, height: 44 },
   chips: { gap: space[2], paddingHorizontal: space[4], paddingVertical: space[3] },
   chip: { flexDirection: "row", alignItems: "center", gap: 6, height: 38, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1 },
-  sectionHeader: { paddingHorizontal: space[3], paddingTop: space[5], paddingBottom: space[1] },
+  sectionHeader: { paddingHorizontal: 0, paddingTop: space[5], paddingBottom: space[1] },
   notice: { margin: space[3], padding: space[3], borderRadius: radius.md },
 });
