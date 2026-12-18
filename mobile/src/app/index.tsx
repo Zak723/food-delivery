@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
+import { Animated, Easing, type NativeScrollEvent, type NativeSyntheticEvent } from "react-native";
 import { ActivityIndicator, Pressable, ScrollView, SectionList, StyleSheet, TextInput, View, useWindowDimensions, type ListViewToken, type ScrollViewInstance } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -30,6 +31,30 @@ export default function Catalog() {
   const chips = useRef<ScrollViewInstance>(null);
   const chipX = useRef(new Map<string, number>());
   const pending = useRef<number | null>(null);
+
+  // Header on scroll, as on the site (assets/hooks/use-header.ts): the title row hides after 8 px of scrolling
+  // down and comes back on any 8 px scroll up or near the top; search and categories always stay.
+  const headerHeight = useRef(0);
+  const shown = useRef(new Animated.Value(1)).current;
+  const scrollState = useRef({ visible: true, lastY: 0, direction: 0, travel: 0 });
+  const [measured, setMeasured] = useState(0);
+  const showHeader = useCallback((visible: boolean) => {
+    if (scrollState.current.visible === visible) return;
+    scrollState.current.visible = visible;
+    Animated.timing(shown, { toValue: visible ? 1 : 0, duration: 180, easing: Easing.out(Easing.quad), useNativeDriver: false }).start();
+  }, [shown]);
+  const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+    const y = Math.max(0, Math.min(contentOffset.y, contentSize.height - layoutMeasurement.height));
+    const state = scrollState.current;
+    const delta = y - state.lastY;
+    state.lastY = y;
+    if (y <= headerHeight.current) { showHeader(true); state.direction = 0; state.travel = 0; return; }
+    if (Math.abs(delta) < 1) return;
+    if (state.direction !== Math.sign(delta)) { state.direction = Math.sign(delta); state.travel = 0; }
+    state.travel += Math.abs(delta);
+    if (state.travel >= 8) { showHeader(state.direction < 0); state.travel = 0; }
+  }, [showHeader]);
 
   const index = useMemo(() => (state.status === "ready" ? searchIndex(state.menu) : new Map()), [state, language]);
   const sections = useMemo(() => {
@@ -80,7 +105,14 @@ export default function Catalog() {
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={{ paddingTop: insets.top, backgroundColor: theme.bg, zIndex: 1 }}>
-        <View style={styles.topRow}>
+        <Animated.View style={measured ? {
+          height: shown.interpolate({ inputRange: [0, 1], outputRange: [0, measured] }),
+          opacity: shown, overflow: "hidden",
+        } : undefined}>
+        <View style={styles.topRow} onLayout={e => {
+          const h = Math.round(e.nativeEvent.layout.height);
+          if (h && h !== headerHeight.current) { headerHeight.current = h; setMeasured(h); }
+        }}>
           <View style={{ flex: 1 }}>
             <T size={26} style={{ fontFamily: font.script, color: theme.brand, lineHeight: 38 }} numberOfLines={1} adjustsFontSizeToFit>{t("Славянская кухня", "Slavic cuisine")}</T>
             <T size={13} muted weight="medium" style={{ marginTop: -4 }}>{t("от Инны Высочин", "by Inna Vysochin")}</T>
@@ -118,6 +150,7 @@ export default function Catalog() {
           </View>
 
         </View>
+        </Animated.View>
         <View style={styles.searchRow}>
         <View style={[styles.search, { backgroundColor: theme.surfaceSunken }]}>
           <Icon name="search" color={theme.inkMuted} size={18} />
@@ -179,6 +212,8 @@ export default function Catalog() {
         )}
         stickySectionHeadersEnabled={false}
         onViewableItemsChanged={onViewable}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
         viewabilityConfig={{ itemVisiblePercentThreshold: 50 }}
         contentContainerStyle={{ paddingHorizontal: space[2], paddingBottom: 120 + insets.bottom }}
         keyboardDismissMode="on-drag"
