@@ -31,8 +31,8 @@ export function CartBar() {
         </Pressable>
       ) : (
         <View style={[styles.bar, { backgroundColor: theme.ink }]}>
-          <T size={16} style={{ color: theme.bg, flex: 1 }}>{t("Корзина очищена", "Basket cleared")}</T>
-          <Pressable accessibilityRole="button" onPress={() => { tap(); basket.undoClear(); }} hitSlop={10}>
+          <T size={16} style={{ color: theme.bg }}>{t("Корзина очищена", "Basket cleared")} ·</T>
+          <Pressable accessibilityRole="button" onPress={() => { tap(); basket.undoClear(); }} hitSlop={10} style={{ flex: 1 }}>
             <T weight="semibold" size={16} style={{ color: theme.bg, fontFamily: font.bold, textDecorationLine: "underline" }}>{t("Вернуть", "Undo")}</T>
           </Pressable>
         </View>

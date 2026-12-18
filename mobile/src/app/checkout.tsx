@@ -152,7 +152,7 @@ export default function Checkout() {
           </View>
         ) : null}
         <Button
-          label={sending ? t("Отправляем…", "Sending…") : total !== null ? `${t("Заказать", "Place order")} · ${moneyLabel(total)}` : t("Заказать", "Place order")}
+          label={`${sending ? t("Отправляем…", "Sending…") : t("Оформить заказ", "Place order")} · ${moneyLabel(total ?? basket.subtotal)}`}
           icon="send" disabled={sending || !basket.items.length} onPress={submit}
         />
         <T muted size={13} style={{ textAlign: "center" }}>{t("Заказ придёт на кухню. Повар свяжется с вами, чтобы подтвердить время.", "The order goes to the kitchen. The cook will contact you to confirm the time.")}</T>

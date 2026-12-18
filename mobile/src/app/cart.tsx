@@ -69,7 +69,7 @@ export default function Cart() {
         </View>
       </ScrollView>
       <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, space[3]), backgroundColor: theme.bg }]}>
-        <Button label={t("Оформить заказ", "Checkout")} onPress={() => router.push("/checkout")} />
+        <Button label={`${t("Оформить заказ", "Checkout")} · ${moneyLabel(basket.subtotal)}`} onPress={() => router.push("/checkout")} />
       </View>
     </View>
   );
