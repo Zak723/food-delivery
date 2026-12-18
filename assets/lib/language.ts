@@ -37,7 +37,8 @@ export function initLanguage() {
 }
 export function applyLanguage(id: Language, save = true) {
   language = id;
-  document.documentElement.lang = id;
+  // The mobile app shares this module and has no document.
+  if (typeof document !== "undefined") document.documentElement.lang = id;
   listeners.forEach((listener) => listener());
   if (!save) return;
   try {

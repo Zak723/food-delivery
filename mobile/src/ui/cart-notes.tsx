@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import type { BasketItem } from "@/lib/types";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { Icon } from "./icon";
+import { t } from "@/state/language";
 import { T, tap } from "./kit";
 
 /** Add, edit or delete the wish for a basket row, as in the site's cart. */
@@ -14,13 +15,13 @@ export function CartNotes({ item, onSave }: { item: BasketItem; onSave: (notes: 
     return (
       <Pressable
         accessibilityRole="button" hitSlop={6}
-        accessibilityLabel={item.notes ? `Изменить пожелание: ${item.notes}` : "Добавить пожелание к блюду"}
+        accessibilityLabel={item.notes ? `${t("Изменить пожелание", "Edit request")}: ${item.notes}` : t("Добавить пожелание к блюду", "Add a request for this dish")}
         onPress={() => { tap(); setDraft(item.notes); setEditing(true); }}
         style={styles.trigger}
       >
         <Icon name={item.notes ? "pencil" : "note"} size={16} color={theme.inkMuted} />
         <T muted size={14} weight={item.notes ? "regular" : "medium"} style={{ flex: 1 }} numberOfLines={3}>
-          {item.notes ? `Пожелание: ${item.notes}` : "Добавить пожелание"}
+          {item.notes ? `${t("Пожелание", "Request")}: ${item.notes}` : t("Добавить пожелание", "Add a request")}
         </T>
       </Pressable>
     );
@@ -29,22 +30,22 @@ export function CartNotes({ item, onSave }: { item: BasketItem; onSave: (notes: 
   return (
     <View style={{ gap: space[2], marginTop: space[2] }}>
       {item.quantity > 1 ? (
-        <T muted size={13}>Пожелание относится ко всем порциям в этой строке — {item.quantity} шт. Для разных пожеланий добавьте блюдо отдельной строкой из меню.</T>
+        <T muted size={13}>{t(`Пожелание относится ко всем порциям в этой строке — ${item.quantity} шт. Для разных пожеланий добавьте блюдо отдельной строкой из меню.`, `The request applies to all ${item.quantity} portions in this row. For different requests, add the dish from the menu as a separate row.`)}</T>
       ) : null}
       <TextInput
         value={draft} onChangeText={setDraft} maxLength={300} autoFocus multiline
-        placeholder="Например, без лука" placeholderTextColor={theme.inkMuted} accessibilityLabel="Пожелание к блюду"
+        placeholder={t("Например, без лука", "For example, no onion")} placeholderTextColor={theme.inkMuted} accessibilityLabel={t("Пожелания к блюду", "Dish requests")}
         style={[styles.input, { color: theme.ink, borderColor: theme.line, backgroundColor: theme.bg, fontFamily: font.regular }]}
       />
       <View style={styles.actions}>
         <Pressable accessibilityRole="button" onPress={() => save(draft)} style={[styles.action, { backgroundColor: theme.ink }]}>
-          <T weight="semibold" size={15} style={{ color: theme.bg }}>Сохранить</T>
+          <T weight="semibold" size={15} style={{ color: theme.bg }}>{t("Сохранить", "Save")}</T>
         </Pressable>
         <Pressable accessibilityRole="button" onPress={() => setEditing(false)} style={styles.action}>
-          <T weight="medium" size={15}>Отмена</T>
+          <T weight="medium" size={15}>{t("Отмена", "Cancel")}</T>
         </Pressable>
         {item.notes ? (
-          <Pressable accessibilityRole="button" accessibilityLabel="Удалить пожелание" onPress={() => save("")} style={[styles.action, { marginLeft: "auto" }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t("Удалить пожелание", "Delete request")} onPress={() => save("")} style={[styles.action, { marginLeft: "auto" }]}>
             <Icon name="trash" size={18} color={theme.inkMuted} />
           </Pressable>
         ) : null}

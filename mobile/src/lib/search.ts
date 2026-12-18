@@ -1,24 +1,21 @@
-import type { Product } from "./types";
+import { searchEntry, searchRanked, type SearchEntry } from "@shared/search";
+import { dishDescription, dishName, word } from "@/state/language";
+import type { AppMenu, Product } from "./types";
 
-const normalize = (value: string) => value.toLocaleLowerCase("ru").replaceAll("ё", "е");
-// Russian letters typed on an English keyboard layout ("ищкщ" → "борщ" and back).
-const en = "`qwertyuiop[]asdfghjkl;'zxcvbnm,.";
-const ru = "ёйцукенгшщзхъфывапролджэячсмитьбю";
-const swap = (value: string) => [...value].map(ch => {
-  const i = en.indexOf(ch);
-  if (i >= 0) return ru[i];
-  const j = ru.indexOf(ch);
-  return j >= 0 ? en[j] : ch;
-}).join("");
+const both = (ru: string, shown: string) => (ru === shown ? ru : `${shown} ${ru}`);
 
-function haystack(product: Product) {
-  return normalize([product.name, ...product.variants.map(v => v.name), ...(product.ingredient_estimate?.items ?? [])].join(" "));
+/** Same fields and ranking as the site's catalog search: typos forgiven, English keyboard layout read as Russian. */
+export function searchIndex(menu: AppMenu) {
+  return new Map<string, SearchEntry>(menu.products.map(product => [product.id, searchEntry([
+    both(product.name, dishName(product.id, product.name)),
+    product.variants.map(v => both(v.name, word(v.name))).join(" "),
+    [
+      ...(product.ingredient_estimate?.items ?? []).map(item => both(item, word(item))),
+      ...product.category_ids.map(id => word(menu.categories.find(c => c.id === id)?.name ?? "")),
+    ].join(" "),
+    dishDescription(product),
+  ])]));
 }
-/** Every word of the query must appear in the dish name, its variants or its typical ingredients. */
-export function searchProducts(products: Product[], query: string) {
-  const words = normalize(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return products;
-  const match = (ws: string[]) => products.filter(p => { const h = haystack(p); return ws.every(w => h.includes(w)); });
-  const found = match(words);
-  return found.length ? found : match(words.map(swap));
+export function searchProducts(products: Product[], query: string, index: Map<string, SearchEntry>) {
+  return query.trim() ? searchRanked(query, products, product => index.get(product.id)!) : products;
 }

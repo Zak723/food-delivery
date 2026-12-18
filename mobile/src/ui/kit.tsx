@@ -1,12 +1,13 @@
-import { Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from "react-native";
+import { Pressable, StyleSheet, Text, View, type PressableProps, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from "react-native";
 import * as Haptics from "expo-haptics";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { Icon, type IconName } from "./icon";
+import { t } from "@/state/language";
 
 export const tap = () => { Haptics.selectionAsync().catch(() => {}); };
 
-export function T({ style, muted, weight = "regular", size = 16, children, ...rest }: {
-  style?: StyleProp<TextStyle>; muted?: boolean; weight?: keyof typeof font; size?: number; children: React.ReactNode; numberOfLines?: number;
+export function T({ style, muted, weight = "regular", size = 16, children, ...rest }: Omit<TextProps, "style"> & {
+  style?: StyleProp<TextStyle>; muted?: boolean; weight?: keyof typeof font; size?: number; children: React.ReactNode;
 }) {
   const { theme } = useTheme();
   return (
@@ -61,9 +62,9 @@ export function Stepper({ value, onChange, min = 0, label }: { value: number; on
   const { theme } = useTheme();
   return (
     <View style={[styles.stepper, { backgroundColor: theme.surfaceSunken }]}>
-      <RoundButton icon="minus" size={36} label={`Убрать одну порцию: ${label}`} disabled={value <= min} onPress={() => onChange(-1)} />
+      <RoundButton icon="minus" size={36} label={`${t("Уменьшить количество", "Decrease quantity")}: ${label}`} disabled={value <= min} onPress={() => onChange(-1)} />
       <T weight="semibold" style={{ minWidth: 28, textAlign: "center" }} size={17}>{value}</T>
-      <RoundButton icon="plus" size={36} label={`Добавить порцию: ${label}`} disabled={value >= 99} onPress={() => onChange(1)} />
+      <RoundButton icon="plus" size={36} label={`${t("Увеличить количество", "Increase quantity")}: ${label}`} disabled={value >= 99} onPress={() => onChange(1)} />
     </View>
   );
 }

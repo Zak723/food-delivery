@@ -6,6 +6,9 @@ import { moneyLabel } from "@/lib/format";
 import { sendOrder, type CheckoutRequest } from "@/lib/order";
 import { deliveryDays, deliveryTimeNote, hasAddressDetails, parseCustomerContact, resolveZone } from "@/lib/shared";
 import { useBasket } from "@/state/basket";
+import { setReceipt } from "@/state/receipt";
+import { t, timeNoteLabel, useLanguage, word } from "@/state/language";
+import { Measures } from "@/ui/measures";
 import { useMenu } from "@/state/menu";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { Button, Choice, SectionTitle, T } from "@/ui/kit";
@@ -29,6 +32,7 @@ function Field({ label, error, ...input }: TextInputProps & { label: string; err
 }
 
 export default function Checkout() {
+  const language = useLanguage();
   const { theme } = useTheme();
   const { state } = useMenu();
   const basket = useBasket();
@@ -36,7 +40,7 @@ export default function Checkout() {
   const insets = useSafeAreaInsets();
   const scroll = useRef<ScrollViewInstance>(null);
   const zones = state.status === "ready" ? state.menu.service.delivery_zones : [];
-  const days = useMemo(() => deliveryDays(), []);
+  const days = useMemo(() => deliveryDays(), [language]);
 
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -51,13 +55,13 @@ export default function Checkout() {
   const zone = resolveZone(address, zones);
   const parsedContact = parseCustomerContact(contact);
   const errors = {
-    contact: !contact.trim() ? "Укажите телефон или Telegram для связи."
-      : !parsedContact ? "Введите номер с кодом страны или имя в Telegram, например username." : "",
-    address: !address.trim() ? "Укажите адрес доставки."
-      : !zone ? "Укажите населённый пункт или ближайший город: Никосия, Ларнака, Лимассол или Пафос."
-      : !hasAddressDetails(address) ? "Добавьте улицу, дом и при необходимости квартиру." : "",
-    date: days.some(d => d.value === date) ? "" : "Выберите день доставки.",
-    payment: payment ? "" : "Выберите способ оплаты.",
+    contact: !contact.trim() ? t("Укажите телефон или Telegram для связи.", "Enter a phone number or Telegram so we can contact you.")
+      : !parsedContact ? t("Введите номер телефона с кодом страны или имя Telegram, например username.", "Enter a phone number with the country code or a Telegram name, for example username.") : "",
+    address: !address.trim() ? t("Укажите адрес доставки.", "Enter the delivery address.")
+      : !zone ? t("Укажите населённый пункт или ближайший город: Никосия, Ларнака, Лимассол или Пафос.", "Enter your town or village, or the nearest city: Nicosia, Larnaca, Limassol or Paphos.")
+      : !hasAddressDetails(address) ? t("Добавьте улицу, дом и при необходимости квартиру.", "Add the street, building and, if needed, the flat.") : "",
+    date: days.some(d => d.value === date) ? "" : t("Выберите день доставки.", "Choose a delivery day."),
+    payment: payment ? "" : t("Выберите способ оплаты.", "Choose a payment method."),
   };
   const valid = Object.values(errors).every(e => !e);
   const total = zone ? basket.subtotal + zone.fee_minor : null;
@@ -79,11 +83,12 @@ export default function Checkout() {
     setSending(true);
     try {
       const result = await sendOrder(request);
+      setReceipt(result);
       basket.completeOrder();
       router.dismissAll();
-      router.push({ pathname: "/success", params: { id: result.id, tracking: result.trackingUrl ?? "", total: String(request.total_minor), date } });
+      router.push("/success");
     } catch (error) {
-      setSendError(error instanceof Error ? error.message : "Не удалось отправить заказ.");
+      setSendError(error instanceof Error ? error.message : t("Не удалось отправить заказ.", "The order could not be sent."));
     } finally {
       setSending(false);
     }
@@ -94,18 +99,18 @@ export default function Checkout() {
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={100}>
       <ScrollView ref={scroll} contentContainerStyle={{ padding: space[4], gap: space[5], paddingBottom: space[7] + insets.bottom }} keyboardShouldPersistTaps="handled">
         <View style={{ gap: space[4] }}>
-          <Field label="Имя" value={name} onChangeText={setName} placeholder="Как к вам обращаться" autoComplete="name" textContentType="name" maxLength={80} />
-          <Field label="Телефон или Telegram" value={contact} onChangeText={setContact} placeholder="+357 99 123456 или @username"
+          <Field label={t("Ваше имя (необязательно)", "Your name (optional)")} value={name} onChangeText={setName} placeholder={t("Как к вам обращаться", "What should we call you")} autoComplete="name" textContentType="name" maxLength={80} />
+          <Field label={t("Телефон или Telegram", "Phone or Telegram")} value={contact} onChangeText={setContact} placeholder={t("+357 … или username", "+357 … or username")}
             autoComplete="tel" textContentType="telephoneNumber" autoCapitalize="none" autoCorrect={false} error={show("contact")} maxLength={100} />
-          <Field label="Адрес доставки" value={address} onChangeText={setAddress} placeholder="Лимассол, ул. Макариу 12, кв. 4"
+          <Field label={t("Куда доставить", "Delivery address")} value={address} onChangeText={setAddress} placeholder={t("Город или деревня, улица, дом, квартира", "Town or village, street, building, flat")}
             autoComplete="street-address" textContentType="fullStreetAddress" error={show("address")} maxLength={500} />
           {zone ? (
-            <T size={14} style={{ color: theme.success, marginTop: -space[2] }}>Зона доставки: {zone.city} · {moneyLabel(zone.fee_minor)}</T>
+            <T size={14} style={{ color: theme.success, marginTop: -space[2] }}>{t("Доставка", "Delivery")} · {word(zone.city)} · {moneyLabel(zone.fee_minor)}</T>
           ) : null}
         </View>
 
         <View>
-          <SectionTitle>День доставки</SectionTitle>
+          <SectionTitle>{t("Когда доставить", "Delivery day")}</SectionTitle>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space[2] }} accessibilityRole="radiogroup">
             {days.map(day => (
               <Choice key={day.value} selected={day.value === date} onPress={() => setDate(day.value)} label={day.label} style={styles.day}>
@@ -115,29 +120,30 @@ export default function Checkout() {
               </Choice>
             ))}
           </ScrollView>
-          <T muted size={14} style={{ marginTop: space[2] }}>{deliveryTimeNote}.</T>
+          <T muted size={14} style={{ marginTop: space[2] }}>{timeNoteLabel(deliveryTimeNote)}.</T>
           {show("date") ? <T size={14} style={{ color: theme.danger, marginTop: 4 }}>{errors.date}</T> : null}
         </View>
 
         <View accessibilityRole="radiogroup">
-          <SectionTitle>Оплата при получении</SectionTitle>
+          <SectionTitle>{t("Способ оплаты", "Payment method")}</SectionTitle>
           <View style={{ gap: space[2] }}>
-            <Choice selected={payment === "revolut"} onPress={() => setPayment("revolut")} label="Револют">
-              <T weight="semibold">Револют <T muted>· @innav97</T></T>
+            <Choice selected={payment === "revolut"} onPress={() => setPayment("revolut")} label={t("Револют", "Revolut")}>
+              <T weight="semibold">{t("Револют", "Revolut")} <T muted>· @innav97</T></T>
             </Choice>
-            <Choice selected={payment === "cash"} onPress={() => setPayment("cash")} label="Наличные курьеру">
-              <T weight="semibold">Наличные курьеру</T>
+            <Choice selected={payment === "cash"} onPress={() => setPayment("cash")} label={t("Наличные курьеру", "Cash to the courier")}>
+              <T weight="semibold">{t("Наличные курьеру", "Cash to the courier")}</T>
             </Choice>
           </View>
           {show("payment") ? <T size={14} style={{ color: theme.danger, marginTop: 4 }}>{errors.payment}</T> : null}
         </View>
 
-        <Field label="Пожелания к заказу" value={wishes} onChangeText={setWishes} placeholder="Необязательно" multiline maxLength={500} />
+        <Field label={t("Пожелания", "Requests")} value={wishes} onChangeText={setWishes} placeholder={t("Например, позвоните перед доставкой", "For example, call before delivery")} multiline maxLength={500} />
 
         <View style={[styles.summary, { backgroundColor: theme.surfaceSunken }]}>
-          <View style={styles.line}><T muted>Блюда</T><T>{moneyLabel(basket.subtotal)}</T></View>
-          <View style={styles.line}><T muted>Доставка</T><T>{zone ? moneyLabel(zone.fee_minor) : "по адресу"}</T></View>
-          <View style={styles.line}><T weight="bold" size={18}>Итого</T><T weight="bold" size={18}>{total !== null ? moneyLabel(total) : "—"}</T></View>
+          <View style={styles.line}><T muted>{t("Стоимость блюд", "Dishes")}</T><T>{moneyLabel(basket.subtotal)}</T></View>
+          <View style={styles.line}><T muted>{t("Стоимость доставки", "Delivery fee")}</T><T>{zone ? moneyLabel(zone.fee_minor) : t("Укажите адрес", "Enter the address")}</T></View>
+          <Measures items={basket.items} />
+          <View style={styles.line}><T weight="bold" size={18}>{t("Итого с доставкой", "Total with delivery")}</T><T weight="bold" size={18}>{total !== null ? moneyLabel(total) : "—"}</T></View>
         </View>
 
         {sendError ? (
@@ -146,10 +152,10 @@ export default function Checkout() {
           </View>
         ) : null}
         <Button
-          label={sending ? "Отправляем…" : total !== null ? `Заказать · ${moneyLabel(total)}` : "Заказать"}
+          label={sending ? t("Отправляем…", "Sending…") : total !== null ? `${t("Заказать", "Place order")} · ${moneyLabel(total)}` : t("Заказать", "Place order")}
           icon="send" disabled={sending || !basket.items.length} onPress={submit}
         />
-        <T muted size={13} style={{ textAlign: "center" }}>Заказ придёт на кухню. Повар свяжется с вами, чтобы подтвердить время.</T>
+        <T muted size={13} style={{ textAlign: "center" }}>{t("Заказ придёт на кухню. Повар свяжется с вами, чтобы подтвердить время.", "The order goes to the kitchen. The cook will contact you to confirm the time.")}</T>
       </ScrollView>
     </KeyboardAvoidingView>
   );

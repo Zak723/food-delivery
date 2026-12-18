@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { moneyLabel, pluralDishes } from "@/lib/format";
+import { t, useLanguage } from "@/state/language";
 import { useBasket } from "@/state/basket";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { Icon } from "./icon";
@@ -9,6 +10,7 @@ import { T, tap } from "./kit";
 
 /** Floats over the menu while the basket has dishes, like the site's "Посмотреть заказ". */
 export function CartBar() {
+  useLanguage();
   const { theme } = useTheme();
   const basket = useBasket();
   const router = useRouter();
@@ -18,20 +20,20 @@ export function CartBar() {
     <View pointerEvents="box-none" style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, space[3]) }]}>
       {basket.quantity ? (
         <Pressable
-          accessibilityRole="button" accessibilityLabel={`Корзина: ${pluralDishes(basket.quantity)} на ${moneyLabel(basket.subtotal)}`}
+          accessibilityRole="button" accessibilityLabel={`${t("Корзина", "Basket")}: ${pluralDishes(basket.quantity)}, ${moneyLabel(basket.subtotal)}`}
           onPress={() => { tap(); router.push("/cart"); }}
           style={({ pressed }) => [styles.bar, { backgroundColor: theme.brand, opacity: pressed ? 0.9 : 1 }]}
         >
           <View style={styles.count}><T weight="bold" size={14} style={{ color: theme.brand }}>{basket.quantity}</T></View>
-          <T weight="semibold" size={17} style={{ color: "#fff", flex: 1 }}>Посмотреть заказ</T>
+          <T weight="semibold" size={17} style={{ color: "#fff", flex: 1 }}>{t("Посмотреть заказ", "View order")}</T>
           <T weight="bold" size={17} style={{ color: "#fff" }}>{moneyLabel(basket.subtotal)}</T>
           <Icon name="basket" color="#fff" size={22} />
         </Pressable>
       ) : (
         <View style={[styles.bar, { backgroundColor: theme.ink }]}>
-          <T size={16} style={{ color: theme.bg, flex: 1 }}>Корзина очищена</T>
+          <T size={16} style={{ color: theme.bg, flex: 1 }}>{t("Корзина очищена", "Basket cleared")}</T>
           <Pressable accessibilityRole="button" onPress={() => { tap(); basket.undoClear(); }} hitSlop={10}>
-            <T weight="semibold" size={16} style={{ color: theme.bg, fontFamily: font.bold, textDecorationLine: "underline" }}>Вернуть</T>
+            <T weight="semibold" size={16} style={{ color: theme.bg, fontFamily: font.bold, textDecorationLine: "underline" }}>{t("Вернуть", "Undo")}</T>
           </Pressable>
         </View>
       )}

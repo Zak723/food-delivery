@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { menuAsset } from "@/lib/config";
 import { allergenNames, moneyLabel, portionLabel } from "@/lib/format";
+import { dishDescription, dishName, t, useLanguage, word } from "@/state/language";
 import { useBasket } from "@/state/basket";
 import { useFilters } from "@/state/filters";
 import { useMenu } from "@/state/menu";
@@ -14,6 +15,7 @@ import { Button, Choice, RoundButton, SectionTitle, Stepper, T, tap } from "@/ui
 
 export default function Dish() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  useLanguage();
   const { theme } = useTheme();
   const { state } = useMenu();
   const basket = useBasket();
@@ -30,14 +32,17 @@ export default function Dish() {
   if (!product || state.status !== "ready") {
     return (
       <View style={[styles.center, { backgroundColor: theme.bg }]}>
-        <T>Блюдо не найдено</T>
-        <Button label="К меню" variant="outline" onPress={() => router.back()} />
+        <T>{t("Блюдо не найдено", "Dish not found")}</T>
+        <Button label={t("К меню", "Back to menu")} variant="outline" onPress={() => router.back()} />
       </View>
     );
   }
   const variant = product.variants.find(v => v.id === variantId) ?? product.variants[0];
   const allergens = allergenNames(variant, state.menu);
   const image = product.image_url ?? product.image_small_url;
+  const name = dishName(product.id, product.name);
+  const description = dishDescription(product);
+  const inBasket = basket.items.filter(i => i.variant_id === variant.id).reduce((sum, i) => sum + i.quantity, 0);
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
@@ -46,28 +51,28 @@ export default function Dish() {
           {image ? <Image source={menuAsset(image)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessibilityLabel={product.image_alt} /> : null}
         </View>
         <View style={styles.close}>
-          <RoundButton icon="close" label="Закрыть" onPress={() => router.back()} />
+          <RoundButton icon="close" label={t("Закрыть", "Close")} onPress={() => router.back()} />
         </View>
 
         <View style={styles.content}>
-          <T weight="bold" size={28} style={{ lineHeight: 34 }}>{product.name}</T>
-          {product.description ? <T muted size={16}>{product.description}</T> : null}
+          <T weight="bold" size={28} style={{ lineHeight: 34 }}>{name}</T>
+          {description ? <T muted size={16}>{description}</T> : null}
           {product.ingredient_estimate?.items.length ? (
             <T size={15} muted>
-              <T size={15} weight="semibold">Состав: </T>
-              {product.ingredient_estimate.items.join(", ")}
+              <T size={15} weight="semibold">{t("Состав:", "Ingredients:")} </T>
+              {product.ingredient_estimate.items.map(word).join(", ")}
             </T>
           ) : null}
 
           {product.variants.length > 1 ? (
             <View accessibilityRole="radiogroup" style={{ marginTop: space[3] }}>
-              <SectionTitle>Вариант</SectionTitle>
+              <SectionTitle>{t("Выберите вариант", "Choose an option")}</SectionTitle>
               <View style={{ gap: space[2] }}>
                 {product.variants.map(v => (
-                  <Choice key={v.id} selected={v.id === variant.id} onPress={() => setVariantId(v.id)} label={`${v.name}, ${moneyLabel(v.price_minor)}`}>
+                  <Choice key={v.id} selected={v.id === variant.id} onPress={() => setVariantId(v.id)} label={`${word(v.name)}, ${moneyLabel(v.price_minor)}`}>
                     <View style={styles.variantRow}>
                       <View style={{ flex: 1 }}>
-                        <T weight="bold" size={17}>{v.name}</T>
+                        <T weight="bold" size={17}>{word(v.name)}</T>
                         <T muted size={14} weight="semibold">{portionLabel(v.portion)}</T>
                       </View>
                       <T weight="bold" size={17}>{moneyLabel(v.price_minor)}</T>
@@ -85,33 +90,39 @@ export default function Dish() {
 
           <View style={[styles.allergens, { backgroundColor: theme.surfaceSunken }]}>
             <T size={14} muted>
-              <T size={14} weight="semibold" muted>Аллергены: </T>
-              {allergens.length ? allergens.join(", ") : "состав нужно уточнить"}
+              <T size={14} weight="semibold" muted>{t("Аллергены: ", "Allergens: ")}</T>
+              {allergens.length ? allergens.join(", ") : t("состав нужно уточнить", "ingredients to be confirmed")}
             </T>
-            <T size={12} muted style={{ marginTop: 4 }}>Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.</T>
+            <T size={12} muted style={{ marginTop: 4 }}>{t("Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.", "Estimated from a typical recipe, not confirmed by the kitchen. If you have an allergy, check with the cook.")}</T>
           </View>
 
+          {inBasket ? (
+            <View style={[styles.inBasket, { backgroundColor: theme.successSoft }]}>
+              <Icon name="check" size={16} color={theme.success} />
+              <T size={14} weight="medium" style={{ color: theme.success }}>{t("В корзине: ", "In basket: ")}{inBasket}</T>
+            </View>
+          ) : null}
           {notesOpen ? (
             <TextInput
               value={notes} onChangeText={setNotes} maxLength={300} multiline autoFocus
-              placeholder="Например: без лука, сметану отдельно" placeholderTextColor={theme.inkMuted}
-              accessibilityLabel="Пожелание к блюду"
+              placeholder={t("Например, соус отдельно", "For example, sauce on the side")} placeholderTextColor={theme.inkMuted}
+              accessibilityLabel={t("Пожелания к блюду", "Dish requests")}
               style={[styles.notes, { color: theme.ink, borderColor: theme.line, backgroundColor: theme.surface, fontFamily: font.regular }]}
             />
           ) : (
             <Pressable accessibilityRole="button" onPress={() => { tap(); setNotesOpen(true); }} style={styles.addNote}>
               <Icon name="note" color={theme.inkMuted} size={18} />
-              <T muted size={15} weight="medium">Добавить пожелание к блюду</T>
+              <T muted size={15} weight="medium">{t("Добавить пожелание к блюду", "Add a request for this dish")}</T>
             </Pressable>
           )}
         </View>
       </ScrollView>
 
       <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, space[3]), backgroundColor: theme.bg, borderTopColor: theme.line }]}>
-        <Stepper value={quantity} min={1} label={product.name} onChange={d => setQuantity(q => Math.max(1, Math.min(99, q + d)))} />
+        <Stepper value={quantity} min={1} label={name} onChange={d => setQuantity(q => Math.max(1, Math.min(99, q + d)))} />
         <Button
           style={{ flex: 1 }}
-          label={`В корзину · ${moneyLabel(variant.price_minor * quantity)}`}
+          label={`${t("В корзину", "Add to basket")} · ${moneyLabel(variant.price_minor * quantity)}`}
           onPress={() => { basket.add(product, variant, quantity, notes); router.back(); }}
         />
       </View>
@@ -125,6 +136,7 @@ const styles = StyleSheet.create({
   close: { position: "absolute", top: space[4], right: space[4] },
   content: { padding: space[5], gap: space[3] },
   variantRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space[3] },
+  inBasket: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: radius.pill, paddingHorizontal: space[3], paddingVertical: 6 },
   allergens: { borderRadius: radius.md, padding: space[3], marginTop: space[2] },
   addNote: { flexDirection: "row", alignItems: "center", gap: space[2], paddingVertical: space[2] },
   notes: { minHeight: 80, borderWidth: 1, borderRadius: radius.md, padding: space[3], fontSize: 16, textAlignVertical: "top" },

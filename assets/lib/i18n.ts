@@ -1,6 +1,6 @@
 // English texts for menu data. menu.json, the basket and orders stay Russian (the kitchen
 // reads them); only what the guest sees is translated. Missing entries fall back to Russian.
-import english from "@/content/menu.en.json";
+import english from "../content/menu.en.json"; // relative: also used by the mobile app
 import { deliveryTimeNote } from "./delivery";
 import { t } from "./language";
 import type { Product } from "./types";

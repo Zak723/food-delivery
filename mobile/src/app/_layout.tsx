@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as SplashScreen from "expo-splash-screen";
@@ -10,12 +10,14 @@ import { BasketProvider } from "@/state/basket";
 import { FilterProvider } from "@/state/filters";
 import { MenuProvider } from "@/state/menu";
 import { font, ThemeProvider, useTheme } from "@/state/theme";
+import { restoreLanguage, t, useLanguage } from "@/state/language";
 import { useOverTheAirUpdates } from "@/lib/updates";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Navigation() {
   const { theme } = useTheme();
+  useLanguage();
   useEffect(() => { SystemUI.setBackgroundColorAsync(theme.bg).catch(() => {}); }, [theme.bg]);
   useOverTheAirUpdates();
   const header = {
@@ -32,11 +34,12 @@ function Navigation() {
       <Stack screenOptions={header}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
         <Stack.Screen name="dish/[id]" options={{ presentation: "modal", headerShown: false }} />
-        <Stack.Screen name="cart" options={{ title: "Корзина" }} />
-        <Stack.Screen name="checkout" options={{ title: "Оформление" }} />
+        <Stack.Screen name="cart" options={{ title: t("Корзина", "Basket") }} />
+        <Stack.Screen name="checkout" options={{ title: t("Оформление заказа", "Checkout") }} />
         <Stack.Screen name="success" options={{ headerShown: false, gestureEnabled: false }} />
-        <Stack.Screen name="filters" options={{ presentation: "formSheet", title: "Фильтры", sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true }} />
-        <Stack.Screen name="theme" options={{ presentation: "formSheet", title: "Оформление приложения", sheetAllowedDetents: [0.5], sheetGrabberVisible: true }} />
+        <Stack.Screen name="filters" options={{ presentation: "formSheet", title: t("Фильтры", "Filters"), sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true }} />
+        <Stack.Screen name="info" options={{ title: t("Доставка и оплата", "Delivery and payment") }} />
+        <Stack.Screen name="theme" options={{ presentation: "formSheet", title: t("Оформление приложения", "App theme"), sheetAllowedDetents: [0.5], sheetGrabberVisible: true }} />
       </Stack>
     </>
   );
@@ -44,8 +47,11 @@ function Navigation() {
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_700Bold, Pacifico_400Regular });
-  useEffect(() => { if (loaded || error) SplashScreen.hideAsync().catch(() => {}); }, [loaded, error]);
-  if (!loaded && !error) return null;
+  const [languageReady, setLanguageReady] = useState(false);
+  useEffect(() => { restoreLanguage().finally(() => setLanguageReady(true)); }, []);
+  const ready = (loaded || !!error) && languageReady;
+  useEffect(() => { if (ready) SplashScreen.hideAsync().catch(() => {}); }, [ready]);
+  if (!ready) return null;
   return (
     <SafeAreaProvider>
       <ThemeProvider>

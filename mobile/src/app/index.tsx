@@ -4,7 +4,8 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { menuAsset } from "@/lib/config";
-import { searchProducts } from "@/lib/search";
+import { searchIndex, searchProducts } from "@/lib/search";
+import { languages, setLanguage, t, useLanguage, word } from "@/state/language";
 import type { Product } from "@/lib/types";
 import { useFilters } from "@/state/filters";
 import { useMenu } from "@/state/menu";
@@ -16,6 +17,7 @@ import { Button, T, tap } from "@/ui/kit";
 import { StitchBorder } from "@/ui/ornament";
 
 export default function Catalog() {
+  const language = useLanguage();
   const { theme } = useTheme();
   const { state, reload } = useMenu();
   const insets = useSafeAreaInsets();
@@ -29,14 +31,17 @@ export default function Catalog() {
   const chipX = useRef(new Map<string, number>());
   const pending = useRef<number | null>(null);
 
+  const index = useMemo(() => (state.status === "ready" ? searchIndex(state.menu) : new Map()), [state, language]);
   const sections = useMemo(() => {
     if (state.status !== "ready") return [];
     const fitting = filters.fitting;
-    const products = searchProducts(state.menu.products, query).filter(p => !fitting || fitting.has(p.id));
+    const products = searchProducts(state.menu.products, query, index).filter(p => !fitting || fitting.has(p.id));
+    // With a query, results keep the search ranking in one list, like the site.
+    if (query.trim()) return products.length ? [{ category: { id: "results", name: t("Результаты поиска", "Search results"), icon_svg: "" }, data: products }] : [];
     return state.menu.categories
       .map(category => ({ category, data: products.filter(p => p.category_ids[0] === category.id) }))
       .filter(section => section.data.length);
-  }, [state, query, filters.fitting]);
+  }, [state, query, filters.fitting, index, language]);
 
   const onViewable = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
     const first = viewableItems.find(v => v.section)?.section as { category: { id: string } } | undefined;
@@ -65,9 +70,9 @@ export default function Catalog() {
   if (state.status === "error") {
     return (
       <View style={[styles.center, { backgroundColor: theme.bg, padding: space[5], gap: space[4] }]}>
-        <T weight="semibold" size={20} style={{ textAlign: "center" }}>Не удалось загрузить меню</T>
-        <T muted style={{ textAlign: "center" }}>Проверьте подключение к интернету.</T>
-        <Button label="Повторить" onPress={reload} />
+        <T weight="semibold" size={20} style={{ textAlign: "center" }}>{t("Не удалось загрузить меню", "The menu could not be loaded")}</T>
+        <T muted style={{ textAlign: "center" }}>{t("Проверьте подключение к интернету.", "Check your internet connection.")}</T>
+        <Button label={t("Повторить", "Try again")} onPress={reload} />
       </View>
     );
   }
@@ -76,33 +81,60 @@ export default function Catalog() {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <View style={{ paddingTop: insets.top, backgroundColor: theme.bg, zIndex: 1 }}>
         <View style={styles.topRow}>
-          <T size={26} style={{ fontFamily: font.script, color: theme.brand, lineHeight: 40, flex: 1 }} numberOfLines={1}>Славянская кухня</T>
+          <View style={{ flex: 1 }}>
+            <T size={26} style={{ fontFamily: font.script, color: theme.brand, lineHeight: 38 }} numberOfLines={1} adjustsFontSizeToFit>{t("Славянская кухня", "Slavic cuisine")}</T>
+            <T size={13} muted weight="medium" style={{ marginTop: -4 }}>{t("от Инны Высочин", "by Inna Vysochin")}</T>
+          </View>
+          <View style={{ alignItems: "flex-end", gap: space[2] }}>
+          <View style={{ flexDirection: "row", gap: space[2] }}>
           <Pressable
-            accessibilityRole="button" accessibilityLabel="Сменить оформление" hitSlop={8}
+            accessibilityRole="button" accessibilityLabel={t("Доставка и оплата", "Delivery and payment")} hitSlop={8}
+            onPress={() => { tap(); router.push("/info"); }}
+            style={[styles.iconButton, { backgroundColor: theme.surfaceSunken }]}
+          >
+            <Icon name="info" color={theme.ink} size={20} />
+          </Pressable>
+          <Pressable
+            accessibilityRole="button" accessibilityLabel={t("Сменить оформление", "Change theme")} hitSlop={8}
             onPress={() => { tap(); router.push("/theme"); }}
             style={[styles.swatch, { borderColor: theme.line }]}
           >
             <View style={[styles.swatchHalf, { backgroundColor: theme.ornament1 }]} />
             <View style={[styles.swatchHalf, { backgroundColor: theme.ornament2 }]} />
           </Pressable>
+          </View>
+          <View accessibilityRole="radiogroup" accessibilityLabel={t("Язык приложения", "App language")} style={[styles.languages, { backgroundColor: theme.surfaceSunken }]}>
+            {languages.map(item => {
+              const on = item.id === language;
+              return (
+                <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={item.name}
+                  onPress={() => { tap(); setLanguage(item.id); }} hitSlop={4}
+                  style={[styles.language, on && { backgroundColor: theme.surface, borderColor: theme.line }]}>
+                  <T size={13} weight={on ? "bold" : "medium"} muted={!on}>{item.label}</T>
+                </Pressable>
+              );
+            })}
+          </View>
+          </View>
+
         </View>
         <View style={styles.searchRow}>
         <View style={[styles.search, { backgroundColor: theme.surfaceSunken }]}>
           <Icon name="search" color={theme.inkMuted} size={18} />
           <TextInput
-            value={query} onChangeText={setQuery} placeholder="Борщ, блины, пельмени…" placeholderTextColor={theme.inkMuted}
+            value={query} onChangeText={setQuery} placeholder={t("Борщ, блины, пельмени…", "Borscht, pancakes, dumplings…")} placeholderTextColor={theme.inkMuted}
             style={[styles.searchInput, { color: theme.ink, fontFamily: font.regular }]} returnKeyType="search" clearButtonMode="while-editing"
-            accessibilityLabel="Поиск по меню" autoCorrect={false}
+            accessibilityLabel={t("Поиск блюда", "Search dishes")} autoCorrect={false}
           />
           {query ? (
-            <Pressable accessibilityRole="button" accessibilityLabel="Очистить поиск" onPress={() => setQuery("")} hitSlop={10}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t("Очистить поиск", "Clear search")} onPress={() => setQuery("")} hitSlop={10}>
               <Icon name="close" color={theme.inkMuted} size={18} />
             </Pressable>
           ) : null}
         </View>
         <Pressable
           accessibilityRole="button" hitSlop={4}
-          accessibilityLabel={filters.selected.size ? `Фильтры, выбрано: ${filters.selected.size}` : "Фильтры"}
+          accessibilityLabel={filters.selected.size ? `${t("Фильтры, выбрано", "Filters, selected")}: ${filters.selected.size}` : t("Фильтры", "Filters")}
           onPress={() => { tap(); router.push("/filters"); }}
           style={[styles.filterButton, {
             backgroundColor: filters.selected.size ? theme.selectSoft : theme.surfaceSunken,
@@ -117,7 +149,7 @@ export default function Catalog() {
           ) : null}
         </Pressable>
         </View>
-        <ScrollView ref={chips} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+        {!query.trim() ? <ScrollView ref={chips} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {sections.map(({ category }) => {
             const selected = (active ?? sections[0]?.category.id) === category.id;
             return (
@@ -127,11 +159,11 @@ export default function Catalog() {
                 style={[styles.chip, { backgroundColor: selected ? theme.ink : theme.surface, borderColor: selected ? theme.ink : theme.line }]}
               >
                 <Image source={menuAsset(category.icon_svg)} style={{ width: 18, height: 18 }} tintColor={selected ? theme.bg : theme.ink} />
-                <T size={15} weight="medium" style={{ color: selected ? theme.bg : theme.ink }}>{category.name}</T>
+                <T size={15} weight="medium" style={{ color: selected ? theme.bg : theme.ink }}>{word(category.name)}</T>
               </Pressable>
             );
           })}
-        </ScrollView>
+        </ScrollView> : <View style={{ height: space[3] }} />}
         <StitchBorder width={width} />
       </View>
 
@@ -142,7 +174,7 @@ export default function Catalog() {
         renderItem={({ item }) => <DishCard product={item} />}
         renderSectionHeader={({ section }) => (
           <View style={[styles.sectionHeader, { backgroundColor: theme.bg }]}>
-            <T weight="bold" size={22}>{section.category.name}</T>
+            <T weight="bold" size={22}>{section.category.id === "results" ? section.category.name : word(section.category.name)}</T>
           </View>
         )}
         stickySectionHeadersEnabled={false}
@@ -159,16 +191,16 @@ export default function Catalog() {
         }}
         ListHeaderComponent={state.stale ? (
           <Pressable onPress={reload} style={[styles.notice, { backgroundColor: theme.brandSoft }]}>
-            <T size={14} style={{ color: theme.brandSoftInk }}>Показано сохранённое меню. Нажмите, чтобы обновить.</T>
+            <T size={14} style={{ color: theme.brandSoftInk }}>{t("Показано сохранённое меню. Нажмите, чтобы обновить.", "Showing the saved menu. Tap to refresh.")}</T>
           </Pressable>
         ) : undefined}
         ListEmptyComponent={
           <View style={{ padding: space[6], alignItems: "center", gap: space[3] }}>
-            <T weight="semibold" size={18}>Ничего не нашлось</T>
+            <T weight="semibold" size={18}>{t("Ничего не нашлось", "Nothing found")}</T>
             <T muted style={{ textAlign: "center" }}>
-              {filters.selected.size ? "С такими фильтрами блюд нет. Попробуйте убрать часть фильтров." : "Попробуйте другое название блюда или ингредиент."}
+              {filters.selected.size ? t("Попробуйте другой запрос или уберите часть фильтров.", "Try another search or remove some filters.") : t("Попробуйте другое название или ингредиент.", "Try another name or ingredient.")}
             </T>
-            {filters.selected.size ? <Button label="Сбросить фильтры" variant="outline" onPress={filters.reset} /> : null}
+            {filters.selected.size ? <Button label={t("Сбросить фильтры", "Reset filters")} variant="outline" onPress={filters.reset} /> : null}
           </View>
         }
       />
@@ -179,7 +211,10 @@ export default function Catalog() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  topRow: { flexDirection: "row", alignItems: "center", paddingHorizontal: space[4], paddingTop: space[2], gap: space[3] },
+  topRow: { flexDirection: "row", alignItems: "flex-start", paddingHorizontal: space[4], paddingTop: space[2], gap: space[3] },
+  languages: { flexDirection: "row", borderRadius: radius.pill, padding: 2 },
+  language: { minWidth: 34, height: 28, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, borderWidth: 1, borderColor: "transparent" },
+  iconButton: { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
   swatch: { width: 32, height: 32, borderRadius: 16, overflow: "hidden", flexDirection: "row", borderWidth: 2, transform: [{ rotate: "45deg" }] },
   swatchHalf: { flex: 1 },
   searchRow: { flexDirection: "row", alignItems: "center", gap: space[2], marginHorizontal: space[4], marginTop: space[3] },

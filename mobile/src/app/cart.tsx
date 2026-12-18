@@ -1,7 +1,9 @@
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { moneyLabel, portionLabel } from "@/lib/format";
+import { moneyLabel, portionLabel, variantName } from "@/lib/format";
+import { dishName, t, useLanguage } from "@/state/language";
+import { Measures } from "@/ui/measures";
 import { itemKey, useBasket } from "@/state/basket";
 import { useMenu } from "@/state/menu";
 import { radius, space, useTheme } from "@/state/theme";
@@ -10,6 +12,7 @@ import { CartNotes } from "@/ui/cart-notes";
 import { Button, Stepper, T, tap } from "@/ui/kit";
 
 export default function Cart() {
+  useLanguage();
   const { theme } = useTheme();
   const basket = useBasket();
   const { state } = useMenu();
@@ -22,8 +25,9 @@ export default function Cart() {
     return (
       <View style={[styles.empty, { backgroundColor: theme.bg }]}>
         <Icon name="basket" color={theme.inkMuted} size={40} strokeWidth={1.5} />
-        <T weight="semibold" size={20}>В корзине пока пусто</T>
-        <Button label="Выбрать блюда" variant="outline" onPress={() => router.back()} />
+        <T weight="semibold" size={20}>{t("Корзина пуста", "Your basket is empty")}</T>
+        <T muted>{t("Выберите что-нибудь вкусное из меню.", "Choose something tasty from the menu.")}</T>
+        <Button label={t("К меню", "Back to menu")} variant="outline" onPress={() => router.back()} />
       </View>
     );
   }
@@ -31,7 +35,7 @@ export default function Cart() {
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <Stack.Screen options={{
         headerRight: () => (
-          <Pressable accessibilityRole="button" accessibilityLabel="Очистить корзину" hitSlop={10}
+          <Pressable accessibilityRole="button" accessibilityLabel={t("Очистить", "Clear")} hitSlop={10}
             onPress={() => { tap(); basket.clear(); router.back(); }}>
             <Icon name="trash" color={theme.inkMuted} size={22} />
           </Pressable>
@@ -44,27 +48,28 @@ export default function Cart() {
             <View key={key} style={[styles.row, { backgroundColor: theme.surface, borderColor: theme.line }]}>
               <View style={styles.rowTop}>
                 <View style={{ flex: 1, gap: 2 }}>
-                  <T weight="semibold" size={16}>{item.product_name}</T>
-                  <T muted size={14}>{item.variant_name !== "Порция" ? `${item.variant_name} · ` : ""}{portionLabel(item.portion)}</T>
+                  <T weight="semibold" size={16}>{dishName(item.product_id, item.product_name)}</T>
+                  <T muted size={14}>{variantName(item.variant_name) ? `${variantName(item.variant_name)} · ` : ""}{portionLabel(item.portion)}</T>
                   <T weight="bold" size={16} style={{ marginTop: space[1] }}>{moneyLabel(item.price_minor * item.quantity)}</T>
                 </View>
-                <Stepper value={item.quantity} label={item.product_name} onChange={d => basket.change(key, d)} />
+                <Stepper value={item.quantity} label={dishName(item.product_id, item.product_name)} onChange={d => basket.change(key, d)} />
               </View>
               <CartNotes item={item} onSave={notes => basket.setNotes(key, notes)} />
             </View>
           );
         })}
         <View style={[styles.summary, { borderTopColor: theme.line }]}>
-          <View style={styles.line}><T muted>Блюда</T><T weight="semibold">{moneyLabel(basket.subtotal)}</T></View>
+          <View style={styles.line}><T muted>{t("Стоимость блюд", "Dishes")}</T><T weight="semibold">{moneyLabel(basket.subtotal)}</T></View>
           <View style={styles.line}>
-            <T muted>Доставка</T>
-            <T muted>{fees.length ? fees.map(moneyLabel).join(" или ") : "—"}</T>
+            <T muted>{t("Доставка", "Delivery")}</T>
+            <T muted>{fees.length ? fees.map(moneyLabel).join(t(" или ", " or ")) : "—"}</T>
           </View>
-          <T muted size={13}>Стоимость доставки зависит от города, её посчитаем на следующем шаге.</T>
+          <T muted size={13}>{t("Стоимость доставки зависит от города, её посчитаем на следующем шаге.", "The delivery fee depends on the town; it is calculated at the next step.")}</T>
+          <Measures items={basket.items} />
         </View>
       </ScrollView>
       <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, space[3]), backgroundColor: theme.bg }]}>
-        <Button label="Оформить заказ" onPress={() => router.push("/checkout")} />
+        <Button label={t("Оформить заказ", "Checkout")} onPress={() => router.push("/checkout")} />
       </View>
     </View>
   );
