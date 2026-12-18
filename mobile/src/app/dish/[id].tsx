@@ -79,7 +79,21 @@ export default function Dish() {
   const image = product.image_url ?? product.image_small_url;
   const name = dishName(product.id, product.name);
   const description = dishDescription(product);
-  const inBasket = basket.items.filter(i => i.variant_id === variant.id).reduce((sum, i) => sum + i.quantity, 0);
+  const countOf = (variantId: string) => basket.items.filter(i => i.variant_id === variantId).reduce((sum, i) => sum + i.quantity, 0);
+  // Same small counter as on the site (.cart-badge): theme brand-strong, next to the price.
+  const price = (v: typeof variant, size: number) => {
+    const count = countOf(v.id);
+    return (
+      <View style={styles.priceRow}>
+        <T weight="bold" size={size}>{moneyLabel(v.price_minor)}</T>
+        {count ? (
+          <View style={[styles.badge, { backgroundColor: theme.brandStrong }]} accessibilityLabel={`${t("В корзине: ", "In basket: ")}${count}`}>
+            <T size={12} weight="semibold" style={{ color: theme.onBrand, lineHeight: 16 }}>{count}</T>
+          </View>
+        ) : null}
+      </View>
+    );
+  };
 
   return (
     <View style={StyleSheet.absoluteFill}>
@@ -126,7 +140,7 @@ export default function Dish() {
                         <T weight="bold" size={17}>{word(v.name)}</T>
                         <T muted size={14} weight="semibold">{portionLabel(v.portion)}</T>
                       </View>
-                      <T weight="bold" size={17}>{moneyLabel(v.price_minor)}</T>
+                      {price(v, 17)}
                     </View>
                     <T muted size={12} style={{ lineHeight: 18, marginTop: 6 }}>{allergenText(v)}</T>
                   </Choice>
@@ -136,7 +150,7 @@ export default function Dish() {
           ) : (
             <View>
               <View style={styles.variantRow}>
-                <T weight="bold" size={18}>{moneyLabel(variant.price_minor)}</T>
+                {price(variant, 18)}
                 <T muted size={14} weight="semibold">{portionLabel(variant.portion)}</T>
               </View>
               <T muted size={12} style={{ lineHeight: 18, marginTop: 6 }}>{allergenText(variant)}</T>
@@ -147,12 +161,6 @@ export default function Dish() {
             <T size={12} muted>{t("Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.", "Estimated from a typical recipe, not confirmed by the kitchen. If you have an allergy, check with the cook.")}</T>
           </View>
 
-          {inBasket ? (
-            <View style={[styles.inBasket, { backgroundColor: theme.successSoft }]}>
-              <Icon name="check" size={16} color={theme.success} />
-              <T size={14} weight="medium" style={{ color: theme.success }}>{t("В корзине: ", "In basket: ")}{inBasket}</T>
-            </View>
-          ) : null}
           {notesOpen ? (
             <TextInput
               value={notes} onChangeText={setNotes} maxLength={300} multiline autoFocus
@@ -190,7 +198,8 @@ const styles = StyleSheet.create({
   close: { position: "absolute", top: space[4], right: space[4] },
   content: { padding: space[5], gap: space[3] },
   variantRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space[3] },
-  inBasket: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: radius.pill, paddingHorizontal: space[3], paddingVertical: 6 },
+  priceRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  badge: { borderRadius: 10, paddingHorizontal: 6, minWidth: 16, alignItems: "center" },
   addNote: { flexDirection: "row", alignItems: "center", gap: space[2], paddingVertical: space[2] },
   notes: { minHeight: 80, borderWidth: 1, borderRadius: radius.md, padding: space[3], fontSize: 16, textAlignVertical: "top" },
   bottom: { flexDirection: "row", alignItems: "center", gap: space[3], paddingHorizontal: space[4], paddingTop: space[3], borderTopWidth: StyleSheet.hairlineWidth },
