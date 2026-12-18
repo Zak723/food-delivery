@@ -559,10 +559,25 @@ const { chromium } = require('playwright');
     assert.equal(await page.locator('#dish-sheet .dish-notes-trigger').count(), 0);
     // A dish already in the basket can be removed with (−) from its sheet.
     assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
+    await page.getByLabel('Пожелания к блюду', { exact: true }).fill('Погорячее');
     await page.locator('#dish-sheet .sheet-add').click();
     await page.locator('#dish-sheet').waitFor({ state: 'hidden' });
     await page.getByRole('button', { name: 'Открыть блюдо: Солянка', exact: true }).click();
     assert.equal(await page.locator('#dish-quantity').innerText(), '1');
+    // The saved request is visible in the sheet and can be edited or deleted there.
+    const savedNote = page.locator('#dish-sheet .saved-note');
+    assert.equal(await savedNote.locator('.saved-note-text').innerText(), 'Пожелание: Погорячее');
+    await savedNote.getByRole('button', { name: 'Изменить пожелание', exact: true }).click();
+    await savedNote.getByLabel('Пожелания к блюду', { exact: true }).fill('Отменить');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#dish-sheet').isVisible(), true);
+    assert.equal(await savedNote.locator('.saved-note-text').innerText(), 'Пожелание: Погорячее');
+    await savedNote.getByRole('button', { name: 'Изменить пожелание', exact: true }).click();
+    await savedNote.getByLabel('Пожелания к блюду', { exact: true }).fill('Очень горячо');
+    await savedNote.getByRole('button', { name: 'Сохранить', exact: true }).click();
+    assert.equal(await savedNote.locator('.saved-note-text').innerText(), 'Пожелание: Очень горячо');
+    await savedNote.getByRole('button', { name: 'Удалить пожелание', exact: true }).click();
+    assert.equal(await savedNote.count(), 0);
     await page.locator('#dish-sheet .quantity-minus').click();
     assert.equal(await page.locator('#dish-quantity').innerText(), '0');
     assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), true);
@@ -582,7 +597,13 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('#dish-sheet .quantity-minus').isDisabled(), index === 0);
       assert.equal(await page.locator('#dish-sheet .quantity-plus').isVisible(), true);
       assert.equal(await page.locator('#dish-sheet #dish-notes').count(), 0);
-      assert.equal(await page.getByRole('button', { name: 'Добавить пожелание к блюду', exact: true }).isVisible(), true);
+      // Saved requests show in the sheet; a new one only for added portions.
+      assert.equal(await page.getByRole('button', { name: 'Добавить пожелание к блюду', exact: true }).isVisible(), !index);
+      assert.equal(await page.locator('#dish-sheet .saved-note').count(), index ? 1 : 0);
+      if (index) {
+        assert.equal(await page.locator('#dish-sheet .saved-note-text').innerText(), 'Пожелание: без лука');
+        assert.match(await page.locator('#dish-sheet .dish-notes-hint').innerText(), /увеличьте количество/);
+      }
       const insideBadges = page.locator('#dish-sheet .cart-badge:visible');
       assert.equal(await insideBadges.count(), index ? 1 : 0);
       if (index) assert.equal(await insideBadges.innerText(), String(index));
