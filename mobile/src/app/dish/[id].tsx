@@ -25,8 +25,10 @@ export default function Dish() {
   const product = state.status === "ready" ? state.menu.products.find(p => p.id === id) : undefined;
   const { variantsOf } = useFilters();
   // With diet filters on, the first fitting variant is preselected (others stay available).
-  const [variantId, setVariantId] = useState(product ? variantsOf(product)[0]?.id : undefined);
-  const [quantity, setQuantity] = useState(1);
+  const countOf = (variantId: string) => basket.items.filter(i => i.variant_id === variantId).reduce((sum, i) => sum + i.quantity, 0);
+  // As on the site: open on the variant already in the basket, else the first one that fits the filters.
+  const [variantId, setVariantId] = useState(product ? (product.variants.find(v => countOf(v.id) > 0) ?? variantsOf(product)[0])?.id : undefined);
+  const [quantity, setQuantity] = useState(() => Math.max(1, variantId ? countOf(variantId) : 0));
   const [notesOpen, setNotesOpen] = useState(false);
   const [notes, setNotes] = useState("");
   const { height, width } = useWindowDimensions();
@@ -80,7 +82,10 @@ export default function Dish() {
   const image = product.image_url ?? product.image_small_url;
   const name = dishName(product.id, product.name);
   const description = dishDescription(product);
-  const countOf = (variantId: string) => basket.items.filter(i => i.variant_id === variantId).reduce((sum, i) => sum + i.quantity, 0);
+  const inBasket = countOf(variant.id);
+  const chooseVariant = (id: string) => { setVariantId(id); setNotes(""); setNotesOpen(false); setQuantity(Math.max(1, countOf(id))); };
+  // Requests can only go with portions being added; the ones already in the basket are edited in the basket.
+  const notesLocked = inBasket > 0 && quantity <= inBasket;
   // Same small counter as on the site (.cart-badge): theme brand-strong, under the price, level with the portion.
   const price = (v: typeof variant, size: number) => {
     const count = countOf(v.id);
@@ -137,7 +142,7 @@ export default function Dish() {
               <SectionTitle>{t("Выберите вариант", "Choose an option")}</SectionTitle>
               <View style={{ gap: space[2] }}>
                 {product.variants.map(v => (
-                  <Choice key={v.id} selected={v.id === variant.id} onPress={() => setVariantId(v.id)} label={`${word(v.name)}, ${moneyLabel(v.price_minor)}`}>
+                  <Choice key={v.id} selected={v.id === variant.id} onPress={() => chooseVariant(v.id)} label={`${word(v.name)}, ${moneyLabel(v.price_minor)}`}>
                     <View style={styles.variantRow}>
                       <View style={{ flex: 1 }}>
                         <T weight="bold" size={17}>{word(v.name)}</T>
@@ -167,7 +172,9 @@ export default function Dish() {
             <T size={12} muted>{t("Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.", "Estimated from a typical recipe, not confirmed by the kitchen. If you have an allergy, check with the cook.")}</T>
           </View>
 
-          {notesOpen ? (
+          {notesLocked ? (
+            <T muted size={13} style={{ lineHeight: 19 }}>{t("Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе.", "To add portions with requests, increase the quantity. Requests for portions already added can be changed in the order.")}</T>
+          ) : notesOpen ? (
             <TextInput
               value={notes} onChangeText={setNotes} maxLength={300} multiline autoFocus
               placeholder={t("Например, соус отдельно", "For example, sauce on the side")} placeholderTextColor={theme.inkMuted}
@@ -180,15 +187,21 @@ export default function Dish() {
               <T muted size={15} weight="medium">{t("Добавить пожелание к блюду", "Add a request for this dish")}</T>
             </Pressable>
           )}
+          {inBasket > 0 && quantity > inBasket ? (
+            <T muted size={13} style={{ lineHeight: 19 }}>{t("Пожелания относятся только к добавляемым порциям.", "Requests apply only to the portions you are adding.")}</T>
+          ) : null}
         </View>
       </ScrollView>
 
       <View style={[styles.bottom, { paddingBottom: keyboard ? space[3] : Math.max(insets.bottom, space[3]), backgroundColor: theme.surface, borderTopColor: theme.line }]}>
-        <Stepper large value={quantity} min={1} label={name} onChange={d => setQuantity(q => Math.max(1, Math.min(99, q + d)))} />
+        {/* Already in the basket: (−) can go down to 0, and the button then removes the dish. */}
+        <Stepper large value={quantity} min={inBasket ? 0 : 1} label={name} onChange={d => setQuantity(q => Math.max(inBasket ? 0 : 1, Math.min(99, q + d)))} />
         <Button
           style={{ flex: 1 }}
-          label={`${t("В корзину", "Add to basket")} · ${moneyLabel(variant.price_minor * quantity)}`}
-          onPress={() => { basket.add(product, variant, quantity, notes); close(); }}
+          label={quantity === 0
+            ? t("Удалить из корзины", "Remove from basket")
+            : `${inBasket ? t("Сохранить", "Save") : t("В корзину", "Add to basket")} · ${moneyLabel(variant.price_minor * quantity)}`}
+          onPress={() => { basket.setVariantQuantity(product, variant, quantity, notesLocked ? "" : notes); close(); }}
         />
       </View>
       </Animated.View>

@@ -217,7 +217,11 @@ export default function Catalog() {
         renderItem={({ item }) => <DishCard product={item} />}
         renderSectionHeader={({ section }) => (
           <View style={[styles.sectionHeader, { backgroundColor: theme.bg }]}>
-            <T weight="bold" size={22}>{section.category.id === "results" ? section.category.name : word(section.category.name)}</T>
+            {/* Site .category-heading: 30 px category icon in ink, 12 px gap, 23 px title on phones. */}
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+              {section.category.icon_svg ? <Image source={menuAsset(section.category.icon_svg)} style={{ width: 30, height: 30 }} tintColor={theme.ink} /> : null}
+              <T weight="bold" size={23} style={{ lineHeight: 30, flexShrink: 1 }}>{section.category.id === "results" ? section.category.name : word(section.category.name)}</T>
+            </View>
           </View>
         )}
         stickySectionHeadersEnabled={false}

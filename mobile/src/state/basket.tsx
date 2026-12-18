@@ -60,6 +60,23 @@ function useBasketState() {
       .filter(row => row.quantity > 0));
   }, []);
   /** Same rule as the site: rows with the same variant and the same wishes join into one row. */
+  /** Same as the site's setVariantQuantity: the dish sheet sets how many portions of a variant are in the basket (0 removes it). */
+  const setVariantQuantity = useCallback((product: Product, variant: Variant, target: number, notes = "") => {
+    const current = items.filter(row => row.variant_id === variant.id).reduce((sum, row) => sum + row.quantity, 0);
+    if (target > current) add(product, variant, target - current, notes);
+    else if (target < current) {
+      setItems(rows => {
+        let remove = Math.max(0, rows.filter(row => row.variant_id === variant.id).reduce((sum, row) => sum + row.quantity, 0) - target);
+        // Remove the newest portions first, keeping requests on the rows that stay.
+        return rows.slice().reverse().map(row => {
+          if (row.variant_id !== variant.id || !remove) return row;
+          const reduction = Math.min(row.quantity, remove);
+          remove -= reduction;
+          return { ...row, quantity: row.quantity - reduction };
+        }).reverse().filter(row => row.quantity > 0);
+      });
+    }
+  }, [items, add]);
   const setNotes = useCallback((key: string, notes: string) => {
     setItems(rows => {
       const merged = new Map<string, BasketItem>();
@@ -86,7 +103,7 @@ function useBasketState() {
     for (const item of items) map.set(item.product_id, (map.get(item.product_id) ?? 0) + item.quantity);
     return map;
   }, [items]);
-  return { items, quantity, subtotal, byProduct, add, change, setNotes, clear, undoClear, canUndo: !!cleared, completeOrder };
+  return { items, quantity, subtotal, byProduct, add, change, setVariantQuantity, setNotes, clear, undoClear, canUndo: !!cleared, completeOrder };
 }
 
 const BasketContext = createContext<ReturnType<typeof useBasketState> | null>(null);
