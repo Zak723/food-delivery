@@ -31,6 +31,7 @@ export default function Catalog() {
   const chips = useRef<ScrollViewInstance>(null);
   const chipX = useRef(new Map<string, number>());
   const pending = useRef<number | null>(null);
+  const jumpUntil = useRef(0);
 
   // Header on scroll, as on the site (assets/hooks/use-header.ts): the title row hides after 8 px of scrolling
   // down and comes back on any 8 px scroll up or near the top; search and categories always stay.
@@ -38,10 +39,12 @@ export default function Catalog() {
   const shown = useRef(new Animated.Value(1)).current;
   const scrollState = useRef({ visible: true, lastY: 0, direction: 0, travel: 0 });
   const [measured, setMeasured] = useState(0);
+  /** Height of the screen area below the status bar. */
+  const [areaHeight, setAreaHeight] = useState(0);
   const showHeader = useCallback((visible: boolean) => {
     if (scrollState.current.visible === visible) return;
     scrollState.current.visible = visible;
-    Animated.timing(shown, { toValue: visible ? 1 : 0, duration: 180, easing: Easing.out(Easing.quad), useNativeDriver: false }).start();
+    Animated.timing(shown, { toValue: visible ? 1 : 0, duration: 180, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
   }, [shown]);
   const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
@@ -70,7 +73,8 @@ export default function Catalog() {
 
   const onViewable = useRef(({ viewableItems }: { viewableItems: ListViewToken[] }) => {
     const first = viewableItems.find(v => v.section)?.section as { category: { id: string } } | undefined;
-    if (!first) return;
+    // A category tap scrolls the list; keep the tapped chip until that scroll settles.
+    if (!first || Date.now() < jumpUntil.current) return;
     setActive(current => {
       if (current !== first.category.id) {
         const x = chipX.current.get(first.category.id);
@@ -85,8 +89,9 @@ export default function Catalog() {
     if (index < 0) return;
     tap();
     setActive(id);
+    jumpUntil.current = Date.now() + 900;
     pending.current = index;
-    list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 48, animated: true });
+    list.current?.scrollToLocation({ sectionIndex: index, itemIndex: 0, viewOffset: 0, animated: true });
   }, [sections]);
 
   if (state.status === "loading") {
@@ -104,11 +109,16 @@ export default function Catalog() {
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <View style={{ paddingTop: insets.top, backgroundColor: theme.bg, zIndex: 1 }}>
-        <Animated.View style={measured ? {
-          height: shown.interpolate({ inputRange: [0, 1], outputRange: [0, measured] }),
-          opacity: shown, overflow: "hidden",
-        } : undefined}>
+      {/* Like the site's sticky header: on scroll down the title row slides up out of view, search and
+          categories stay. The top block and the list move together and the list never changes size, so
+          the scroll position stays steady. */}
+      <View style={{ flex: 1, marginTop: insets.top, overflow: "hidden" }} onLayout={e => setAreaHeight(Math.round(e.nativeEvent.layout.height))}>
+      <Animated.View style={{
+        height: areaHeight ? areaHeight + measured : "100%",
+        transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-measured, 0] }) }],
+      }}>
+      <View style={{ backgroundColor: theme.bg, zIndex: 2 }}>
+        <Animated.View style={{ opacity: shown }}>
         <View style={styles.topRow} onLayout={e => {
           const h = Math.round(e.nativeEvent.layout.height);
           if (h && h !== headerHeight.current) { headerHeight.current = h; setMeasured(h); }
@@ -215,14 +225,15 @@ export default function Catalog() {
         onScroll={onScroll}
         scrollEventThrottle={16}
         viewabilityConfig={{ itemVisiblePercentThreshold: 50 }}
-        contentContainerStyle={{ paddingHorizontal: space[2], paddingBottom: 120 + insets.bottom }}
+        style={{ flex: 1 }}
+        contentContainerStyle={{ paddingHorizontal: space[2], paddingBottom: 120 + insets.bottom + measured }}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         onScrollToIndexFailed={info => {
           // The target section is not rendered yet: jump close to it, then retry once it has rendered.
           list.current?.getScrollResponder()?.scrollTo({ y: info.averageItemLength * info.index, animated: false });
           const target = pending.current;
-          setTimeout(() => { if (target !== null) list.current?.scrollToLocation({ sectionIndex: target, itemIndex: 0, viewOffset: 48, animated: true }); }, 120);
+          setTimeout(() => { if (target !== null) list.current?.scrollToLocation({ sectionIndex: target, itemIndex: 0, viewOffset: 0, animated: true }); }, 120);
         }}
         ListHeaderComponent={state.stale ? (
           <Pressable onPress={reload} style={[styles.notice, { backgroundColor: theme.brandSoft }]}>
@@ -239,6 +250,9 @@ export default function Catalog() {
           </View>
         }
       />
+      </Animated.View>
+      </View>
+      <View style={[styles.statusBar, { height: insets.top, backgroundColor: theme.bg }]} />
       <CartBar />
     </View>
   );
@@ -246,6 +260,7 @@ export default function Catalog() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  statusBar: { position: "absolute", top: 0, left: 0, right: 0, zIndex: 3 },
   topRow: { flexDirection: "row", alignItems: "flex-start", paddingHorizontal: space[4], paddingTop: space[2], gap: space[3] },
   languages: { flexDirection: "row", borderRadius: radius.pill, padding: 2 },
   language: { minWidth: 34, height: 28, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", paddingHorizontal: 6, borderWidth: 1, borderColor: "transparent" },
