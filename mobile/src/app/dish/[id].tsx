@@ -80,7 +80,7 @@ export default function Dish() {
   const name = dishName(product.id, product.name);
   const description = dishDescription(product);
   const countOf = (variantId: string) => basket.items.filter(i => i.variant_id === variantId).reduce((sum, i) => sum + i.quantity, 0);
-  // Same small counter as on the site (.cart-badge): theme brand-strong, next to the price.
+  // Same small counter as on the site (.cart-badge): theme brand-strong, under the price, level with the portion.
   const price = (v: typeof variant, size: number) => {
     const count = countOf(v.id);
     return (
@@ -150,8 +150,11 @@ export default function Dish() {
           ) : (
             <View>
               <View style={styles.variantRow}>
+                <View style={{ flex: 1 }}>
+                  <T weight="bold" size={18}>{word(variant.name)}</T>
+                  <T muted size={14} weight="semibold">{portionLabel(variant.portion)}</T>
+                </View>
                 {price(variant, 18)}
-                <T muted size={14} weight="semibold">{portionLabel(variant.portion)}</T>
               </View>
               <T muted size={12} style={{ lineHeight: 18, marginTop: 6 }}>{allergenText(variant)}</T>
             </View>
@@ -197,8 +200,8 @@ const styles = StyleSheet.create({
   photo: { width: "100%", aspectRatio: 16 / 10, overflow: "hidden" },
   close: { position: "absolute", top: space[4], right: space[4] },
   content: { padding: space[5], gap: space[3] },
-  variantRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space[3] },
-  priceRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  variantRow: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", gap: space[3] },
+  priceRow: { alignItems: "flex-end", gap: 2, alignSelf: "flex-start" },
   badge: { borderRadius: 10, paddingHorizontal: 6, minWidth: 16, alignItems: "center" },
   addNote: { flexDirection: "row", alignItems: "center", gap: space[2], paddingVertical: space[2] },
   notes: { minHeight: 80, borderWidth: 1, borderRadius: radius.md, padding: space[3], fontSize: 16, textAlignVertical: "top" },
