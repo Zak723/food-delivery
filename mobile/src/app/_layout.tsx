@@ -37,7 +37,7 @@ function Navigation() {
         <Stack.Screen name="cart" options={{ title: t("Корзина", "Basket") }} />
         <Stack.Screen name="checkout" options={{ title: t("Оформление заказа", "Checkout") }} />
         <Stack.Screen name="success" options={{ headerShown: false, gestureEnabled: false }} />
-        <Stack.Screen name="filters" options={{ presentation: "formSheet", title: t("Фильтры", "Filters"), sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true }} />
+        <Stack.Screen name="filters" options={{ presentation: "transparentModal", animation: "fade", headerShown: false, contentStyle: { backgroundColor: "transparent" } }} />
         <Stack.Screen name="info" options={{ title: t("Доставка и оплата", "Delivery and payment") }} />
         <Stack.Screen name="theme" options={{ presentation: "formSheet", title: t("Оформление приложения", "App theme"), sheetAllowedDetents: [0.5], sheetGrabberVisible: true }} />
       </Stack>

@@ -9,7 +9,7 @@ export const themes = {
     ink: "#1c1917", inkMuted: "#5c534c", brand: "#b3141b", brandStrong: "#1c1917", onBrand: "#ffffff",
     brandSoft: "#f3e7c9", brandSoftInk: "#6e5210", select: "#1c1917", selectSoft: "#f3e7c9", selectSoftInk: "#6e5210",
     danger: "#b3141b", dangerSoft: "#f8dcdc", dangerSoftInk: "#8f1015", success: "#3d6b35", successSoft: "#e3eddb",
-    ornament1: "#b3141b", ornament2: "#1c1917", heroInk: "#ffffff", heroAccent: "#f0c04e", overlay: "rgba(28,25,23,0.5)",
+    ornament1: "#b3141b", ornament2: "#1c1917", heroInk: "#ffffff", heroAccent: "#f0c04e", warningSoft: "#fbecc8", warningSoftInk: "#7a4f00", overlay: "rgba(28,25,23,0.5)",
   },
   gzhel: {
     name: "Гжель", dark: false,
@@ -17,7 +17,7 @@ export const themes = {
     ink: "#0f2147", inkMuted: "#44557a", brand: "#1d4e9e", brandStrong: "#163d7d", onBrand: "#ffffff",
     brandSoft: "#fde6d8", brandSoftInk: "#a6400f", select: "#1d4e9e", selectSoft: "#e9eef7", selectSoftInk: "#1d4e9e",
     danger: "#b3261e", dangerSoft: "#f9e1dc", dangerSoftInk: "#a3221b", success: "#2f6b3a", successSoft: "#e0efe2",
-    ornament1: "#1d4e9e", ornament2: "#7ea3d8", heroInk: "#ffffff", heroAccent: "#9cc0f0", overlay: "rgba(15,33,71,0.5)",
+    ornament1: "#1d4e9e", ornament2: "#7ea3d8", heroInk: "#ffffff", heroAccent: "#9cc0f0", warningSoft: "#fbecc8", warningSoftInk: "#7a4f00", overlay: "rgba(15,33,71,0.5)",
   },
   khokhloma: {
     name: "Хохлома", dark: true,
@@ -25,7 +25,7 @@ export const themes = {
     ink: "#f6ead3", inkMuted: "#cdbb9d", brand: "#c8321e", brandStrong: "#e0a526", onBrand: "#1a1210",
     brandSoft: "#3d2a10", brandSoftInk: "#f0c04e", select: "#e0a526", selectSoft: "#3d2a10", selectSoftInk: "#f0c04e",
     danger: "#f2867a", dangerSoft: "#3d1d19", dangerSoftInk: "#f6a399", success: "#9fd18f", successSoft: "#22321e",
-    ornament1: "#c8321e", ornament2: "#e0a526", heroInk: "#f0c04e", heroAccent: "#1a1210", overlay: "rgba(0,0,0,0.65)",
+    ornament1: "#c8321e", ornament2: "#e0a526", heroInk: "#f0c04e", heroAccent: "#1a1210", warningSoft: "#3a2d12", warningSoftInk: "#f1c46a", overlay: "rgba(0,0,0,0.65)",
   },
   len: {
     name: "Лён", dark: false,
@@ -33,7 +33,7 @@ export const themes = {
     ink: "#2a1d16", inkMuted: "#6b5848", brand: "#e2581c", brandStrong: "#b8410c", onBrand: "#ffffff",
     brandSoft: "#fde3d3", brandSoftInk: "#a63a0a", select: "#3d6b35", selectSoft: "#e3eddb", selectSoftInk: "#3d6b35",
     danger: "#b3261e", dangerSoft: "#f9e1dc", dangerSoftInk: "#a3221b", success: "#3d6b35", successSoft: "#e3eddb",
-    ornament1: "#b3261e", ornament2: "#3d6b35", heroInk: "#ffffff", heroAccent: "#1f3d1a", overlay: "rgba(42,29,22,0.5)",
+    ornament1: "#b3261e", ornament2: "#3d6b35", heroInk: "#ffffff", heroAccent: "#1f3d1a", warningSoft: "#fbecc8", warningSoftInk: "#7a4f00", overlay: "rgba(42,29,22,0.5)",
   },
 } as const;
 export type ThemeId = keyof typeof themes;
