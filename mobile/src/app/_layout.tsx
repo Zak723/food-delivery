@@ -40,7 +40,7 @@ function Navigation() {
         <Stack.Screen name="success" options={{ headerShown: false, gestureEnabled: false }} />
         <Stack.Screen name="filters" options={{ presentation: "transparentModal", animation: "fade", headerShown: false, contentStyle: { backgroundColor: "transparent" } }} />
         <Stack.Screen name="info" options={{ title: t("Доставка и оплата", "Delivery and payment") }} />
-        <Stack.Screen name="theme" options={{ presentation: "formSheet", title: t("Оформление приложения", "App theme"), sheetAllowedDetents: [0.5], sheetGrabberVisible: true }} />
+        <Stack.Screen name="theme" options={{ presentation: "transparentModal", animation: "none", headerShown: false, contentStyle: { backgroundColor: "transparent" } }} />
       </Stack>
     </>
   );
