@@ -7,6 +7,7 @@ import { useFonts, Geist_400Regular, Geist_500Medium, Geist_600SemiBold, Geist_7
 import { Pacifico_400Regular } from "@expo-google-fonts/pacifico";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { BasketProvider } from "@/state/basket";
+import { CheckoutDraftProvider } from "@/state/checkout-draft";
 import { FilterProvider } from "@/state/filters";
 import { MenuProvider } from "@/state/menu";
 import { font, ThemeProvider, useTheme } from "@/state/theme";
@@ -58,7 +59,9 @@ export default function RootLayout() {
         <MenuProvider>
           <BasketProvider>
             <FilterProvider>
-              <Navigation />
+              <CheckoutDraftProvider>
+                <Navigation />
+              </CheckoutDraftProvider>
             </FilterProvider>
           </BasketProvider>
         </MenuProvider>

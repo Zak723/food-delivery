@@ -7,6 +7,7 @@ import { sendOrder, type CheckoutRequest } from "@/lib/order";
 import { deliveryDays, deliveryTimeNote, hasAddressDetails, parseCustomerContact, resolveZone } from "@/lib/shared";
 import { useBasket } from "@/state/basket";
 import { setReceipt } from "@/state/receipt";
+import { useCheckoutDraft } from "@/state/checkout-draft";
 import { t, timeNoteLabel, useLanguage, word } from "@/state/language";
 import { Measures } from "@/ui/measures";
 import { useMenu } from "@/state/menu";
@@ -42,12 +43,13 @@ export default function Checkout() {
   const zones = state.status === "ready" ? state.menu.service.delivery_zones : [];
   const days = useMemo(() => deliveryDays(), [language]);
 
-  const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
-  const [address, setAddress] = useState("");
-  const [date, setDate] = useState("");
-  const [payment, setPayment] = useState<"" | "revolut" | "cash">("");
-  const [wishes, setWishes] = useState("");
+  const { draft, update, clear: clearDraft } = useCheckoutDraft();
+  const { name, contact, address, payment, wishes } = draft;
+  // A saved day that has passed is dropped; the guest picks again.
+  const date = days.some(d => d.value === draft.date) ? draft.date : "";
+  const setName = (v: string) => update("name", v), setContact = (v: string) => update("contact", v);
+  const setAddress = (v: string) => update("address", v), setWishes = (v: string) => update("wishes", v);
+  const setDate = (v: string) => update("date", v), setPayment = (v: "revolut" | "cash") => update("payment", v);
   const [attempted, setAttempted] = useState(false);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
@@ -85,6 +87,7 @@ export default function Checkout() {
       const result = await sendOrder(request);
       setReceipt(result);
       basket.completeOrder();
+      clearDraft();
       router.dismissAll();
       router.push("/success");
     } catch (error) {
