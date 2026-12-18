@@ -34,7 +34,7 @@ function Navigation() {
       <StatusBar style={theme.dark ? "light" : "dark"} />
       <Stack screenOptions={header}>
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="dish/[id]" options={{ presentation: "modal", headerShown: false }} />
+        <Stack.Screen name="dish/[id]" options={{ presentation: "transparentModal", animation: "none", headerShown: false, contentStyle: { backgroundColor: "transparent" } }} />
         <Stack.Screen name="cart" options={{ title: t("Корзина", "Basket") }} />
         <Stack.Screen name="checkout" options={{ title: t("Оформление заказа", "Checkout") }} />
         <Stack.Screen name="success" options={{ headerShown: false, gestureEnabled: false }} />

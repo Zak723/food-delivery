@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, Easing, Keyboard, PanResponder, Platform, Pressable, ScrollView, StyleSheet, TextInput, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -28,6 +28,40 @@ export default function Dish() {
   const [quantity, setQuantity] = useState(1);
   const [notesOpen, setNotesOpen] = useState(false);
   const [notes, setNotes] = useState("");
+  const { height } = useWindowDimensions();
+
+  // Bottom sheet like the site's phone layout: up to 92% of the screen, closes by the backdrop, the cross or a swipe down.
+  const slide = useRef(new Animated.Value(0)).current;
+  const drag = useRef(new Animated.Value(0)).current;
+  const closing = useRef(false);
+  const atTop = useRef(true);
+  useEffect(() => {
+    Animated.timing(slide, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  }, [slide]);
+  const close = () => {
+    if (closing.current) return;
+    closing.current = true;
+    Keyboard.dismiss();
+    Animated.timing(slide, { toValue: 0, duration: 180, easing: Easing.in(Easing.cubic), useNativeDriver: true }).start(() => router.back());
+  };
+  const closeRef = useRef(close);
+  closeRef.current = close;
+  const pan = useRef(PanResponder.create({
+    // Take the gesture only when the content is scrolled to the top and the finger moves down.
+    onMoveShouldSetPanResponderCapture: (_, g) => atTop.current && g.dy > 8 && Math.abs(g.dy) > Math.abs(g.dx) * 1.5,
+    onPanResponderMove: (_, g) => drag.setValue(Math.max(0, g.dy)),
+    onPanResponderRelease: (_, g) => {
+      if (g.dy > 120 || g.vy > 0.9) closeRef.current();
+      else Animated.spring(drag, { toValue: 0, useNativeDriver: true, bounciness: 4 }).start();
+    },
+    onPanResponderTerminate: () => Animated.spring(drag, { toValue: 0, useNativeDriver: true }).start(),
+  })).current;
+  const [keyboard, setKeyboard] = useState(0);
+  useEffect(() => {
+    const show = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow", e => setKeyboard(e.endCoordinates.height));
+    const hide = Keyboard.addListener(Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide", () => setKeyboard(0));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
 
   if (!product || state.status !== "ready") {
     return (
@@ -38,26 +72,43 @@ export default function Dish() {
     );
   }
   const variant = product.variants.find(v => v.id === variantId) ?? product.variants[0];
-  const allergens = allergenNames(variant, state.menu);
+  const allergenText = (v: typeof variant) => {
+    const names = allergenNames(v, state.menu);
+    return t("Аллергены: ", "Allergens: ") + (names.join(", ") || t("состав нужно уточнить", "ingredients to be confirmed"));
+  };
   const image = product.image_url ?? product.image_small_url;
   const name = dishName(product.id, product.name);
   const description = dishDescription(product);
   const inBasket = basket.items.filter(i => i.variant_id === variant.id).reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 140 + insets.bottom }} keyboardShouldPersistTaps="handled">
+    <View style={StyleSheet.absoluteFill}>
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: theme.overlay, opacity: slide }]}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityLabel={t("Закрыть", "Close")} />
+      </Animated.View>
+      <Animated.View
+        accessibilityViewIsModal {...pan.panHandlers}
+        style={[styles.sheet, {
+          backgroundColor: theme.surface, maxHeight: (height - keyboard) * 0.92, marginBottom: keyboard,
+          transform: [{ translateY: Animated.add(slide.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }), drag) }],
+        }]}
+      >
+      <ScrollView
+        style={{ flexGrow: 0, flexShrink: 1 }} keyboardShouldPersistTaps="handled" scrollEventThrottle={16}
+        onScroll={e => { atTop.current = e.nativeEvent.contentOffset.y <= 0; }}
+      >
         <View style={[styles.photo, { backgroundColor: theme.surfaceSunken }]}>
           {image ? <Image source={menuAsset(image)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessibilityLabel={product.image_alt} /> : null}
         </View>
+        <View style={[styles.handle, { backgroundColor: "rgba(0,0,0,0.25)" }]} />
         <View style={styles.close}>
-          <RoundButton icon="close" label={t("Закрыть", "Close")} onPress={() => router.back()} />
+          <RoundButton icon="close" label={t("Закрыть", "Close")} onPress={close} />
         </View>
 
         <View style={styles.content}>
           <T weight="bold" size={28} style={{ lineHeight: 34 }}>{name}</T>
           {description ? <T muted size={16}>{description}</T> : null}
-          {product.ingredient_estimate?.items.length ? (
+          {product.variants.length === 1 && product.ingredient_estimate?.items.length ? (
             <T size={15} muted>
               <T size={15} weight="semibold">{t("Состав:", "Ingredients:")} </T>
               {product.ingredient_estimate.items.map(word).join(", ")}
@@ -77,23 +128,23 @@ export default function Dish() {
                       </View>
                       <T weight="bold" size={17}>{moneyLabel(v.price_minor)}</T>
                     </View>
+                    <T muted size={12} style={{ lineHeight: 18, marginTop: 6 }}>{allergenText(v)}</T>
                   </Choice>
                 ))}
               </View>
             </View>
           ) : (
-            <View style={styles.variantRow}>
-              <T weight="bold" size={18}>{moneyLabel(variant.price_minor)}</T>
-              <T muted size={14} weight="semibold">{portionLabel(variant.portion)}</T>
+            <View>
+              <View style={styles.variantRow}>
+                <T weight="bold" size={18}>{moneyLabel(variant.price_minor)}</T>
+                <T muted size={14} weight="semibold">{portionLabel(variant.portion)}</T>
+              </View>
+              <T muted size={12} style={{ lineHeight: 18, marginTop: 6 }}>{allergenText(variant)}</T>
             </View>
           )}
 
-          <View style={[styles.allergens, { backgroundColor: theme.surfaceSunken }]}>
-            <T size={14} muted>
-              <T size={14} weight="semibold" muted>{t("Аллергены: ", "Allergens: ")}</T>
-              {allergens.length ? allergens.join(", ") : t("состав нужно уточнить", "ingredients to be confirmed")}
-            </T>
-            <T size={12} muted style={{ marginTop: 4 }}>{t("Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.", "Estimated from a typical recipe, not confirmed by the kitchen. If you have an allergy, check with the cook.")}</T>
+          <View>
+            <T size={12} muted>{t("Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.", "Estimated from a typical recipe, not confirmed by the kitchen. If you have an allergy, check with the cook.")}</T>
           </View>
 
           {inBasket ? (
@@ -118,27 +169,29 @@ export default function Dish() {
         </View>
       </ScrollView>
 
-      <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, space[3]), backgroundColor: theme.bg, borderTopColor: theme.line }]}>
+      <View style={[styles.bottom, { paddingBottom: keyboard ? space[3] : Math.max(insets.bottom, space[3]), backgroundColor: theme.surface, borderTopColor: theme.line }]}>
         <Stepper value={quantity} min={1} label={name} onChange={d => setQuantity(q => Math.max(1, Math.min(99, q + d)))} />
         <Button
           style={{ flex: 1 }}
           label={`${t("В корзину", "Add to basket")} · ${moneyLabel(variant.price_minor * quantity)}`}
-          onPress={() => { basket.add(product, variant, quantity, notes); router.back(); }}
+          onPress={() => { basket.add(product, variant, quantity, notes); close(); }}
         />
       </View>
+      </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: space[4] },
+  sheet: { position: "absolute", left: 0, right: 0, bottom: 0, borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: "hidden" },
+  handle: { position: "absolute", top: 8, alignSelf: "center", width: 40, height: 5, borderRadius: 3 },
   photo: { width: "100%", aspectRatio: 16 / 10, overflow: "hidden" },
   close: { position: "absolute", top: space[4], right: space[4] },
   content: { padding: space[5], gap: space[3] },
   variantRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space[3] },
   inBasket: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", borderRadius: radius.pill, paddingHorizontal: space[3], paddingVertical: 6 },
-  allergens: { borderRadius: radius.md, padding: space[3], marginTop: space[2] },
   addNote: { flexDirection: "row", alignItems: "center", gap: space[2], paddingVertical: space[2] },
   notes: { minHeight: 80, borderWidth: 1, borderRadius: radius.md, padding: space[3], fontSize: 16, textAlignVertical: "top" },
-  bottom: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", alignItems: "center", gap: space[3], paddingHorizontal: space[4], paddingTop: space[3], borderTopWidth: StyleSheet.hairlineWidth },
+  bottom: { flexDirection: "row", alignItems: "center", gap: space[3], paddingHorizontal: space[4], paddingTop: space[3], borderTopWidth: StyleSheet.hairlineWidth },
 });
