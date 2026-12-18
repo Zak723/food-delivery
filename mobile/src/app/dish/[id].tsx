@@ -157,7 +157,8 @@ export default function Dish() {
               </View>
             </View>
           ) : (
-            <View>
+            // Site: the single variant is a list row with a line on top (base.css li), separating it from «Состав».
+            <View style={{ borderTopWidth: 1, borderTopColor: theme.line, paddingTop: space[3], marginTop: space[3] }}>
               <View style={styles.variantRow}>
                 <View style={{ flex: 1 }}>
                   <T weight="bold" size={18}>{word(variant.name)}</T>
