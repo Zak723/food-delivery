@@ -2,7 +2,6 @@ export const themes = [
   { id: "rushnik", name: "Рушник", en: "Rushnyk", swatch: ["#b3141b", "#1c1917"] },
   { id: "gzhel", name: "Гжель", en: "Gzhel", swatch: ["#1d4e9e", "#7ea3d8"] },
   { id: "khokhloma", name: "Хохлома", en: "Khokhloma", swatch: ["#e0a526", "#1a1210"] },
-  { id: "len", name: "Лён", en: "Linen", swatch: ["#e2581c", "#3d6b35"] },
 ] as const;
 export type ThemeId = (typeof themes)[number]["id"];
 export const defaultTheme: ThemeId = "rushnik";

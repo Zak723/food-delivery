@@ -148,7 +148,7 @@ const { chromium } = require('playwright');
     assert.equal(await themeTrigger.getAttribute('aria-label'), 'Тема оформления: Рушник');
     await themeTrigger.click();
     const themeOptions = page.locator('.theme-options button');
-    assert.deepEqual(await themeOptions.allTextContents(), ['Рушник', 'Гжель', 'Хохлома', 'Лён']);
+    assert.deepEqual(await themeOptions.allTextContents(), ['Рушник', 'Гжель', 'Хохлома']);
     assert.equal(await themeOptions.first().getAttribute('aria-pressed'), 'true');
     await page.getByRole('button', { name: 'Хохлома', exact: true }).click();
     await page.locator('.theme-options').waitFor({ state: 'hidden' });
@@ -167,6 +167,11 @@ const { chromium } = require('playwright');
       const innerRight = await page.locator('.site-header-inner').evaluate(node => node.getBoundingClientRect().right - parseFloat(getComputedStyle(node).paddingRight));
       assert.equal(Math.abs(trigger.x + trigger.width - innerRight) < 1, true);
     }
+    // The removed Linen theme, still saved by earlier visitors, falls back to Rushnik.
+    await page.evaluate(() => localStorage.setItem('fd-theme', 'len'));
+    await page.reload();
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'rushnik');
+    assert.equal(await themeTrigger.getAttribute('aria-label'), 'Тема оформления: Рушник');
     await page.evaluate(() => localStorage.removeItem('fd-theme'));
     await page.reload();
     await page.waitForFunction(() => document.documentElement.dataset.theme === 'rushnik');
