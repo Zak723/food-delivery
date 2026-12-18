@@ -89,6 +89,6 @@ const styles = StyleSheet.create({
   body: { flex: 1, gap: 6, minWidth: 0 },
   priceRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   badge: { borderRadius: 10, paddingHorizontal: 6 },
-  add: { width: 44, height: 44, borderRadius: 22, marginLeft: "auto", alignItems: "center", justifyContent: "center" },
+  add: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
   photo: { borderRadius: 16, overflow: "hidden" },
 });
