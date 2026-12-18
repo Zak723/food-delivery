@@ -6,11 +6,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { menuAsset } from "@/lib/config";
 import { allergenNames, moneyLabel, portionLabel } from "@/lib/format";
 import { dishDescription, dishName, t, useLanguage, word } from "@/state/language";
-import { useBasket } from "@/state/basket";
+import { itemKey, useBasket } from "@/state/basket";
 import { useFilters } from "@/state/filters";
 import { useMenu } from "@/state/menu";
 import { font, radius, space, useTheme } from "@/state/theme";
 import { DishPlaceholder } from "@/ui/dish-placeholder";
+import { SavedNote } from "@/ui/saved-note";
 import { Icon } from "@/ui/icon";
 import { Button, Choice, RoundButton, SectionTitle, Stepper, T, tap } from "@/ui/kit";
 
@@ -172,8 +173,11 @@ export default function Dish() {
             <T size={12} muted>{t("Оценка по типовому рецепту, не подтверждена кухней. При аллергии уточните у повара.", "Estimated from a typical recipe, not confirmed by the kitchen. If you have an allergy, check with the cook.")}</T>
           </View>
 
+          {basket.items.filter(i => i.variant_id === variant.id && i.notes).map(i => (
+            <SavedNote key={itemKey(i)} item={i} portions={i.quantity < inBasket ? i.quantity : undefined} onSave={value => basket.setNotes(itemKey(i), value)} />
+          ))}
           {notesLocked ? (
-            <T muted size={13} style={{ lineHeight: 19 }}>{t("Для добавления порций с пожеланиями увеличьте количество. Пожелания к уже добавленным порциям можно изменить в заказе.", "To add portions with requests, increase the quantity. Requests for portions already added can be changed in the order.")}</T>
+            <T muted size={13} style={{ lineHeight: 19 }}>{t("Чтобы добавить порции с другим пожеланием, увеличьте количество.", "To add portions with another request, increase the quantity.")}</T>
           ) : notesOpen ? (
             <TextInput
               value={notes} onChangeText={setNotes} maxLength={300} multiline autoFocus
